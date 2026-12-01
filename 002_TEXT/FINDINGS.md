@@ -59,247 +59,262 @@ Scripts: `002_import_json.py` (JSON → Dialoc XML) →
 
 ---
 
-## 3. Открытый вопрос: почему нельзя просто добавить "Ukrainian" как язык
+## 3. Open question: why "Ukrainian" can't just be added as a language
 
-Пробовали `--mode add-ua` (добавить `<translatedText><language>Ukrainian</language>`
-как новый блок) — список языков в меню **не меняется**. Разгадка нашлась при
-разборе стороннего арабского фан-патча (see below): у них тоже не вышло
-добавить "Arabic" как отдельный язык — они грубой силой затёрли **все 12**
-существующих языковых слотов одинаковым арабским текстом.
+Tried `--mode add-ua` (adding `<translatedText><language>Ukrainian</language>`
+as a new block) — the language list in the menu **doesn't change**. The
+answer turned up while analyzing a third-party Arabic fan patch (see
+below): they also couldn't add "Arabic" as a separate language — they
+brute-forced it by overwriting **all 12** existing language slots with
+the same Arabic text.
 
-**Вывод: список языков в меню НЕ читается динамически из тегов `<language>`
-в Dialoc.** Он зашит где-то отдельно (вероятно, `DT_Options_Text` или
-аналог, живущий в скомпилированном IoStore-ассете, недоступном для
-редактирования тем же способом, что и XML). Если бы список читался из
-Dialoc — арабы бы просто добавили один новый тег, а не портили все 12.
+**Conclusion: the language list in the menu is NOT read dynamically from
+the `<language>` tags in Dialoc.** It's hardcoded somewhere separate
+(probably `DT_Options_Text` or an equivalent, living in a compiled
+IoStore asset that can't be edited the same way as the XML). If the list
+were read from Dialoc, the Arabic patch authors would have just added one
+new tag instead of overwriting all 12.
 
-**Практическое решение (используется сейчас):** затираем содержимое
-выбранного языкового слота украинским текстом + переименовываем
-надпись `UI_Language_<Язык>` (напр. "Polski" → "Українська") во **всех 12**
-языковых блоках разом (это отдельная строка-самоназвание, показывается
-одинаково независимо от текущего языка интерфейса). Релизы 0.3/0.4 бьют
-в Polish, но с 2026-09-24 это уже не хардкод — `002_import_json.py`
-принимает `--target-language <любой из 12>`, выбор какой слот жертвовать
-теперь за пользователем (см. докстринг скрипта — там же важное
-предупреждение про покрытие шрифтом кириллицы для разных языков).
+**Practical solution (currently in use):** overwrite the contents of the
+chosen language slot with Ukrainian text + rename the
+`UI_Language_<Language>` label (e.g. "Polski" → "Українська") across
+**all 12** language blocks at once (this is a separate self-name string,
+shown the same way regardless of the current interface language).
+Releases 0.3/0.4 target Polish, but since 2026-09-24 this is no longer
+hardcoded — `002_import_json.py` accepts `--target-language <any of the
+12>`, so which slot gets sacrificed is now up to the user (see the
+script's docstring — it also has an important warning about Cyrillic
+font coverage for different languages).
 
-### 3.1. Разбор трёх сторонних фан-патчей (тайский + 2 арабских), 2026-09-24
+### 3.1. Breakdown of three third-party fan patches (Thai + 2 Arabic), 2026-09-24
 
-Пользователь принёс три готовых патча для сравнения:
-`TownfallThai_MOD_P` (`~mods`), `3BADIOH_P` (`~mods`, арабский), и полный
-патч архивов `pakchunk0`/`pakchunk1-Windows.pak` (тоже арабский, кладётся
-поверх оригинальных файлов игры вместо через `~mods`). Все три используют
-**ровно ту же базовую технику**, что и мы (подмена `.dloc` + подмена
-payload у `.ufont`, те же виртуальные пути) — независимое подтверждение,
-что наш путь — не изобретение велосипеда, а фактический стандарт в этом
-фан-коммьюнити.
+The user brought three finished patches for comparison:
+`TownfallThai_MOD_P` (`~mods`), `3BADIOH_P` (`~mods`, Arabic), and a full
+`pakchunk0`/`pakchunk1-Windows.pak` archive patch (also Arabic, placed
+directly over the game's original files instead of via `~mods`). All
+three use **exactly the same base technique** we do (swapping `.dloc` +
+swapping the `.ufont` payload, the same virtual paths) — independent
+confirmation that our approach isn't reinventing the wheel, it's the de
+facto standard in this fan community.
 
-**Тайский патч — другая стратегия со шрифтами.** Вместо точечной замены
-24 "узких" декоративных шрифтов (как у нас) они заменили **абсолютно все**
-файлы в `UI/Fonts/` (~46 штук, включая `Noto_Sans_OS`, который мы оставили
-нетронутым) на **один шрифт `Noto Sans Thai Looped`** везде. Грубее, зато
-надёжнее — не нужно решать, какие конкретно шрифты "узкие", а какие уже
-покрывают нужный скрипт.
+**The Thai patch — a different font strategy.** Instead of surgically
+replacing the 24 "narrow" decorative fonts (like we do) they replaced
+**absolutely every** file in `UI/Fonts/` (~46 of them, including
+`Noto_Sans_OS`, which we left untouched) with **one font, `Noto Sans Thai
+Looped`**, everywhere. Cruder, but more reliable — no need to figure out
+which fonts specifically are "narrow" and which already cover the needed
+script.
 
-**Арабский `3BADIOH_P` — третий вариант выбора слота, которого не было в
-нашем списке.** Они не трогают ни один из 12 `<translatedText>`, а
-переписывают напрямую **`<sourceText>`** (сам английский оригинал).
-Проверено: `Attack_Grunts_Line0` → `<sourceText><localisedText>أُوه`.
-Жертвуют английским, а не одним из переводов.
+**Arabic `3BADIOH_P` — a third slot-choice option that wasn't on our
+list.** They don't touch any of the 12 `<translatedText>` blocks, and
+instead rewrite **`<sourceText>`** directly (the English original
+itself). Confirmed: `Attack_Grunts_Line0` →
+`<sourceText><localisedText>أُوه`. They sacrifice English rather than one
+of the translations.
 
-**Арабский, полный патч архивов — подтверждает наш вывод №3 выше.**
-Реальный арабский текст залит во **все 12** `<translatedText>`-слотов
-одновременно, ни одного нового `<language>Arabic</language>` — то есть
-`add-ua` был тупиком и для них тоже, независимое подтверждение.
+**Arabic, full archive patch — confirms our conclusion #3 above.** The
+real Arabic text is poured into **all 12** `<translatedText>` slots
+simultaneously, with no new `<language>Arabic</language>` at all —
+meaning `add-ua` was a dead end for them too, independent confirmation.
 
-**ИСПРАВЛЕНИЕ (2026-09-24, тот же день):** вывод выше был **неверным** —
-проверка только TrueType `name`-таблицы (family/full/postscript name) не
-поймала подмену, потому что автор патча сохранил оригинальное имя
-"Merriweather" в метаданных, при этом реально склеив/домержив в файл
-арабские глифы. Пользователь поймал ошибку по скриншоту FModel (видны
-все папки шрифтов с реальным числом файлов в `~mods`-паке). Перепроверено
-по размеру файла и побайтовому сравнению: `Merriweather-Regular.ufont` у
-`3BADIOH_P` — 286 348 байт против 149 128 у настоящего ванильного
-(почти вдвое больше, отличается с первого байта). Разбор таблицы `cmap`
-подтвердил: у арабского варианта добавлено **253 кодпоинта в диапазоне
-U+0600–06FF** (арабский блок) поверх исходного латиница+кириллица
-покрытия — то есть шрифт реально домержен, а не просто переименован.
-Арабский текст в `3BADIOH_P`, по всей видимости, действительно
-рендерится корректно (насколько это возможно без проверки RTL/шейпинга
-на уровне движка — сам факт наличия глифов подтверждён однозначно).
-Файлы обеих демонстраций пересмотра лежат в памяти сессии, не в репо.
+**CORRECTION (2026-09-24, same day):** the conclusion above was **wrong**
+— checking only the TrueType `name` table (family/full/postscript name)
+missed the substitution, because the patch author kept the original
+"Merriweather" name in the metadata while actually merging Arabic glyphs
+into the file. The user caught the mistake from an FModel screenshot
+(showing all the font folders with the real file count in the `~mods`
+pak). Re-checked via file size and a byte-by-byte comparison:
+`Merriweather-Regular.ufont` in `3BADIOH_P` is 286,348 bytes vs. 149,128
+for the real vanilla one (almost twice as large, differs from the very
+first byte). Parsing the `cmap` table confirmed: the Arabic variant has
+**253 added codepoints in the U+0600–06FF range** (the Arabic block) on
+top of the original Latin+Cyrillic coverage — meaning the font was
+genuinely merged, not just renamed. The Arabic text in `3BADIOH_P`
+apparently does render correctly (as far as that can be confirmed without
+checking RTL/shaping at the engine level — the mere presence of the
+glyphs is unambiguously confirmed). The files from both review passes
+live in session memory, not in the repo.
 
-**Побочная находка, важная для НАШЕГО собственного `004_font_patch.py`:**
-во время этой перепроверки тем же `cmap`-скриптом были прогнаны и
-ванильные файлы из списка `FONT_REPLACEMENTS`, которые мы патчим как
-"узкие, без кириллицы". Результат разошёлся с докстрингом скрипта.
-Полная проверка (2026-09-24, все 24 файла из `FONT_REPLACEMENTS`, не
-только по одному весу на семейство — веса внутри семейства дают
-одинаковый результат, разброса не найдено):
+**A side finding that matters for OUR OWN `004_font_patch.py`:** during
+this re-check, the same `cmap` script was also run against the vanilla
+files in the `FONT_REPLACEMENTS` list that we patch as "narrow, no
+Cyrillic". The result didn't match the script's docstring. Full check
+(2026-09-24, all 24 files in `FONT_REPLACEMENTS`, not just one weight per
+family — weights within a family gave identical results, no variance
+found):
 
-| Шрифт (vanilla, все веса) | Блок U+0400–04FF | і/ї/є/ґ | Наш вывод |
+| Font (vanilla, all weights) | U+0400–04FF block | і/ї/є/ґ | Our conclusion |
 |---|---|---|---|
-| Merriweather (Regular/Italic/Bold/BoldItalic/Black) | 222/256 | все есть | **патчить не нужно** |
-| Vollkorn (Regular/Italic/Semibold) | 220/256 | все есть | **патчить не нужно** |
-| Caveat (Regular/SemiBold) | 220/256 | все есть | **патчить не нужно** |
-| Roboto_Slab (Light/Regular/Bold/Black) | 255/256 | все есть | **патчить не нужно** |
-| LinLibertine_RZ / RZI | 207/256 | все есть | **патчить не нужно** |
-| Cambo-Regular | 0/256 | нет | патчить нужно (как и думали) |
-| CharlesWright1935 | 0/256 | нет | патчить нужно (как и думали) |
-| Newsreader_14pt (Regular/Italic/Bold/ExtraBold) | 0/256 | нет | патчить нужно (как и думали) |
-| VP_Type Pixel Hi-Res / Pixel Pro Medium | 0/256 | нет | патчить нужно (как и думали) |
+| Merriweather (Regular/Italic/Bold/BoldItalic/Black) | 222/256 | all present | **no patch needed** |
+| Vollkorn (Regular/Italic/Semibold) | 220/256 | all present | **no patch needed** |
+| Caveat (Regular/SemiBold) | 220/256 | all present | **no patch needed** |
+| Roboto_Slab (Light/Regular/Bold/Black) | 255/256 | all present | **no patch needed** |
+| LinLibertine_RZ / RZI | 207/256 | all present | **no patch needed** |
+| Cambo-Regular | 0/256 | none | patch needed (as expected) |
+| CharlesWright1935 | 0/256 | none | patch needed (as expected) |
+| Newsreader_14pt (Regular/Italic/Bold/ExtraBold) | 0/256 | none | patch needed (as expected) |
+| VP_Type Pixel Hi-Res / Pixel Pro Medium | 0/256 | none | patch needed (as expected) |
 
-Итого из 24 файлов в `FONT_REPLACEMENTS` реально нужны замены только для
-**10** (Cambo, CharlesWright, все 4 веса Newsreader_OS, оба VP_Type
-pixel-файла) — 4 шрифтовых семейства из 8. Остальные **14** (Merriweather
-×5, Vollkorn ×3, Caveat ×2, Roboto_Slab ×4, LinLibertine ×2) уже
-покрывают кириллицу в ваниле и патчатся зря.
+So out of the 24 files in `FONT_REPLACEMENTS`, replacement is actually
+needed for only **10** (Cambo, CharlesWright, all 4 weights of
+Newsreader_OS, both VP_Type pixel files) — 4 font families out of 8. The
+remaining **14** (Merriweather ×5, Vollkorn ×3, Caveat ×2, Roboto_Slab
+×4, LinLibertine ×2) already cover Cyrillic in vanilla and are being
+patched for no reason.
 
-Похоже, часть Google Fonts, используемых игрой (Merriweather, Vollkorn,
-Caveat, Roboto Slab, LinLibertine), уже поставляются с полным покрытием
-кириллицы "из коробки" — вывод в докстринге `004_font_patch.py` ("None
-of those have Cyrillic") был сделан по структурному признаку (нет
-отдельной папки под язык), а не по реальной проверке `cmap`, и оказался
-неверным для 14 из 24 патчащихся файлов. На готовый мод это не ломающе
-(Tinos тоже с полной кириллицей, так что подмена рабочая шрифтов на
-рабочие — не баг), но список можно сократить вдвое — сейчас патчатся
-файлы, которым это не требовалось, что лишь без нужды меняет их
-визуальный стиль на Tinos. Не тронуто пока — требует решения
-пользователя, патчить список `FONT_REPLACEMENTS` или оставить как есть.
+It looks like some of the Google Fonts the game uses (Merriweather,
+Vollkorn, Caveat, Roboto Slab, LinLibertine) already ship with full
+Cyrillic coverage "out of the box" — the conclusion in
+`004_font_patch.py`'s docstring ("None of those have Cyrillic") was based
+on a structural signal (no dedicated language folder), not an actual
+`cmap` check, and turned out to be wrong for 14 of the 24 patched files.
+This isn't breaking for the finished mod (Tinos also has full Cyrillic,
+so swapping a working font for another working font isn't a bug), but
+the list could be cut in half — right now files that didn't need it are
+being patched, which just needlessly changes their visual style to
+Tinos. Left untouched for now — needs a decision from the user on
+whether to trim the `FONT_REPLACEMENTS` list or leave it as is.
 
-### 3.2. Полная картина по шрифтам после перепроверки, 2026-09-24
+### 3.2. The full font picture after the re-check, 2026-09-24
 
-**Арабский `3BADIOH_P` — домержено АБСОЛЮТНО ВСЕ 46 файлов шрифтов** в
-паке (Cambo, Caveat, CharlesWright, LinLibertine, Merriweather, все 8
-весов Noto_Sans_OS, все 8 Noto_Serif_OS, Newsreader_OS, Roboto_Slab,
-Russian/Tinos + пиксельный, DotGothic, оба VP_Type pixel, Vollkorn) — в
-каждом ровно одинаковые +253 кодпоинта арабского блока (U+0600–06FF)
-поверх исходного набора. То есть их стратегия — не точечная (как у нас,
-24 файла), а "патчим вообще все шрифты подряд", как и тайский патч, но
-не заменой на один универсальный шрифт (как у тайцев), а честным
-домержом глифов в каждый оригинальный файл с сохранением его стиля.
+**Arabic `3BADIOH_P` — ABSOLUTELY ALL 46 font files merged** in the pak
+(Cambo, Caveat, CharlesWright, LinLibertine, Merriweather, all 8 weights
+of Noto_Sans_OS, all 8 of Noto_Serif_OS, Newsreader_OS, Roboto_Slab,
+Russian/Tinos + the pixel one, DotGothic, both VP_Type pixel files,
+Vollkorn) — each with exactly the same +253 codepoints of the Arabic
+block (U+0600–06FF) added on top of the original set. So their strategy
+isn't surgical (like ours, 24 files), but "patch literally every font",
+like the Thai patch — but not by replacing with one universal font (like
+the Thai patch), rather by honestly merging glyphs into each original
+file while keeping its style.
 
-**В `3BADIOH_P` текст лежит в `<sourceText>`** (см. раздел 3, пункт 2) —
-то есть привязки к конкретному языковому слоту интерфейса нет вообще,
-арабский показывается независимо от выбранного в игре языка.
+**In `3BADIOH_P` the text lives in `<sourceText>`** (see section 3, point
+2) — meaning there's no binding to any specific interface language slot
+at all, Arabic is shown regardless of the language selected in-game.
 
-**Проверка польского + западноевропейской группы языков (Polish,
+**Checking Polish + the Western European language group (Polish,
 English, French, German, Spanish, Italian, LatinAmericanSpanish,
-BrazilianPortuguese — 71 уникальный спецсимвол на всех вместе) по тем же
-24 файлам `FONT_REPLACEMENTS`:** только **Cambo** (58/71 — не хватает
-12/18 польских: ą,ć,ę,ś,ź,ż + Ÿ/ÿ) и **CharlesWright1935** (1/71 —
-практически ничего) реально не тянут эту группу языков. Все остальные 22
-файла — **включая оба VP_Type pixel и весь Newsreader_OS**, у которых
-кириллицы нет вообще (0/256) — полностью покрывают всю латинскую
-диакритику этих 7 языков. Логично: это латиница с диакритикой (Latin
-Extended-A + Latin-1 Supplement), а не отдельный скрипт как кириллица,
-так что "нет кириллицы" ≠ "нет польского/французского/etc".
+BrazilianPortuguese — 71 unique special characters across all of them)
+against the same 24 `FONT_REPLACEMENTS` files:** only **Cambo** (58/71 —
+missing 12/18 Polish characters: ą,ć,ę,ś,ź,ż + Ÿ/ÿ) and
+**CharlesWright1935** (1/71 — practically nothing) genuinely can't handle
+this language group. All other 22 files — **including both VP_Type pixel
+fonts and the whole Newsreader_OS family**, which have no Cyrillic at all
+(0/256) — fully cover all the Latin diacritics for these 7 languages.
+Makes sense: this is Latin with diacritics (Latin Extended-A + Latin-1
+Supplement), not a separate script like Cyrillic, so "no Cyrillic" ≠ "no
+Polish/French/etc.".
 
-**В `Dialoc_Base.dloc` НЕТ ни одной ссылки на шрифт** — ни `font`, ни
-`language→font`-маппинга, ничего, только текст (`sourceText` +
-12×`translatedText`). Привязка шрифта к виджету зашита в скомпилированных
-UMG/Slate-ассетах (не текстовый конфиг, недоступно нашему пайплайну).
-Для языков с отдельными шрифтовыми папками (Russian/Japanese/Korean/
-Chinese-*) переключение идёт, по всей видимости, через встроенный в
-UE5 механизм per-culture Composite Font (тоже не читаемый конфиг). Polish
-и все проверяемые здесь западноевропейские языки отдельной папки/
-маршрутизации не имеют вообще — делят один и тот же общий пул, поэтому
-единственный рычаг когда-либо был прямой подменой файла по виртуальному
-пути, конфига для правки не существует в принципе.
+**There is NOT a single font reference in `Dialoc_Base.dloc`** — no
+`font`, no `language→font` mapping, nothing, just text (`sourceText` +
+12×`translatedText`). The font-to-widget binding is baked into compiled
+UMG/Slate assets (not a text config, inaccessible to our pipeline). For
+languages with their own font folders (Russian/Japanese/Korean/
+Chinese-*), switching apparently happens through UE5's built-in
+per-culture Composite Font mechanism (also not a readable config).
+Polish and all the Western European languages checked here have no
+separate folder/routing at all — they share the same common pool, so the
+only lever that ever existed was direct file substitution by virtual
+path; there is no config to edit, in principle.
 
-**Родной английский пиксельный HUD-шрифт игры** (`VP_Type_-_VP_Pixel_
-Hi-Res.ufont` / `VP_Type_-_VP_Pixel_Pro_Medium.ufont`) внутри себя
-называется **"VP Pixel" / "VP Pixel Pro"** (по TrueType `name`-таблице:
-family="VP Pixel"/"VP Pixel Pro", full="VP Pixel Hi-Res"/"VP Pixel Pro
-Medium") — судя по всему, кастомный авторский шрифт студии, не сток, без
-кириллицы вообще. Мы патчим оба на `Russian/fs-pixel-sans-unicode-
-regular.ufont`.
+**The game's native English pixel HUD font**
+(`VP_Type_-_VP_Pixel_Hi-Res.ufont` / `VP_Type_-_VP_Pixel_Pro_Medium.ufont`)
+is internally named **"VP Pixel" / "VP Pixel Pro"** (per the TrueType
+`name` table: family="VP Pixel"/"VP Pixel Pro", full="VP Pixel
+Hi-Res"/"VP Pixel Pro Medium") — apparently a custom font authored by the
+studio, not stock, with no Cyrillic at all. We patch both onto
+`Russian/fs-pixel-sans-unicode-regular.ufont`.
 
-**Наш `004_font_patch.py::FONT_REPLACEMENTS` — источники замен из
-папки `Russian/`:**
-- **Tinos** (Regular/Italic/Bold) → все текстовые decorative-шрифты
-  (Vollkorn, Merriweather, Newsreader_OS, LinLibertine, Cambo_OS, Caveat,
-  CharlesWright, Roboto_Slab), маппинг по весу (regular→Regular,
-  italic→Italic, bold/semibold/black→Bold)
-- **fs-pixel-sans-unicode-regular** → оба VP_Type pixel-файла
-
----
-
-## 4. БАГ (найден и исправлен): строки без Polish-слота молча терялись
-
-`002_import_json.py` изначально искал существующий `<translatedText>` с
-`language=Polish` и **только если находил** — перезаписывал. Оказалось: не
-у каждой строки в оригинальном `Dialoc_Base.dloc` есть все 12 языков —
-например, боевые выкрики/междометия (`Attack_Grunts_Line*`) шли только с
-DE/JA/RU. Для таких строк Polish-слота просто не существовало, и перевод
-**тихо пропускался** при сборке (~190 строк).
-
-**Исправлено:** если языкового слота нет — теперь он **создаётся**
-(`ET.SubElement`), а не пропускается. После фикса `Applied` выросло с 3996
-до 4186 (из 4187 всего).
-
-**Вывод на будущее:** при любых манипуляциях с Dialoc никогда не
-предполагать, что у строки есть полный набор языков — всегда проверять
-и уметь досоздать недостающий блок.
-
----
-
-## 5. Шрифты: как добавили кириллицу
-
-### Принцип (подсказан анализом арабского патча, см. ниже)
-`.ufont` в этой игре — **сырые байты TTF-шрифта** (4-байтный префикс размера
-+ стандартный `sfnt`-заголовок `00 01 00 00`), а не завёрнутый `.uasset`.
-Никакой DataTable/Blueprint-логики выбора шрифта редактировать не нужно —
-достаточно подменить **содержимое** файла по тому же самому виртуальному
-пути, что и в оригинале. Движок загрузит те же байты под тем же именем.
-
-### Что выяснили о шрифтах игры (через побайтовый скан `AssetRegistry.bin`)
-- У Russian/Japanese/Korean/Chinese-Simp/Chinese-Trad есть **отдельные
-  папки шрифтов** — потому что этим системам письма нужны свои глифы.
-- У Polish (и вообще у большинства латинских языков) **отдельной папки
-  нет** — используются общие декоративные латинские шрифты: Vollkorn,
+**Our `004_font_patch.py::FONT_REPLACEMENTS` — replacement sources from
+the `Russian/` folder:**
+- **Tinos** (Regular/Italic/Bold) → all text decorative fonts (Vollkorn,
   Merriweather, Newsreader_OS, LinLibertine, Cambo_OS, Caveat,
-  CharlesWright, Roboto_Slab, плюс пиксельные HUD-шрифты
-  `VP_Type_-_VP_Pixel_Hi-Res` / `VP_Type_-_VP_Pixel_Pro_Medium`.
-  Ни в одном из них кириллицы нет.
-- `Noto_Sans_OS`/`Noto_Serif_OS` **не трогали** — судя по размеру файла
-  (629 КБ на один вес), это, похоже, полный Noto Sans с покрытием
-  Latin+Cyrillic+Greek "из коробки" — именно поэтому текст в меню настроек
-  и так рендерился корректно без единой правки.
-
-### Что сделали
-24 файла подменены байтами из русских шрифтов игры:
-- Текстовые (Vollkorn/Merriweather/Newsreader/LinLibertine/Cambo/Caveat/
-  CharlesWright/Roboto_Slab, все веса) → байты `Russian/Tinos-Bold.ufont` /
-  `Tinos-Italic.ufont` / `Tinos-Regular.ufont` (подбор по ближайшему весу)
-- Пиксельные HUD-шрифты (`VP_Type_*`) → байты
-  `Russian/fs-pixel-sans-unicode-regular.ufont` (уже с юникод-покрытием,
-  подходит по пиксельному стилю)
-
-Скрипт: `004_font_patch.py` (переиспользуется из `003_build_and_deploy.py`).
+  CharlesWright, Roboto_Slab), mapped by weight (regular→Regular,
+  italic→Italic, bold/semibold/black→Bold)
+- **fs-pixel-sans-unicode-regular** → both VP_Type pixel files
 
 ---
 
-## 6. Анализ стороннего арабского патча (2026-09-22)
+## 4. BUG (found and fixed): lines without a Polish slot were silently dropped
 
-Разобрали опубликованный фан-патч "تعريب لعبة Silent Hill Townfall" (автор
-ArgusOs) инструментами `repak`/`retoc`, ради принципа, не ради контента.
+`002_import_json.py` originally looked for an existing `<translatedText>`
+with `language=Polish` and **only overwrote it if found**. Turned out not
+every line in the original `Dialoc_Base.dloc` has all 12 languages — for
+example combat grunts/interjections (`Attack_Grunts_Line*`) only shipped
+with DE/JA/RU. For such lines the Polish slot simply didn't exist, and
+the translation was **silently skipped** during the build (~190 lines).
 
-- **Метод деплоя другой:** они не используют `~mods`, а прямо
-  перезаписывают родные `pakchunk0-Windows.pak`/`pakchunk1-Windows.pak`
-  игры, переиспользуя уже существующие `.utoc`/`.ucas` оригинала. Менее
-  чисто/обратимо, чем `~mods`-оверлей — не переняли этот подход.
-- `pakchunk1-Windows.pak` у них тоже содержит **ровно один файл** —
-  `Dialoc_Base.dloc`. Подтверждает: это единственная точка входа для
-  текстового перевода, наш путь верный.
-- Список `<language>` тегов не изменился (всё те же 12, без "Arabic") —
-  вместо этого они затёрли текст **во всех 12 слотах**. Это и навело на
-  вывод из п.3 (список языков в меню не читается динамически из Dialoc).
-- `.ufont` = сырой TTF-байткод — этот факт натолкнул на способ добавления
-  кириллицы (см. п.5), хотя сам арабский патч шрифт не менял (видимо,
-  Arabic-покрытие уже было в одном из существующих "OS"-шрифтов).
+**Fixed:** if the language slot doesn't exist, it is now **created**
+(`ET.SubElement`) instead of being skipped. After the fix, `Applied` grew
+from 3996 to 4186 (out of 4187 total).
 
-Подробности: `memory/arabic_patch_analysis.md` (сессионная память).
+**Takeaway for the future:** when doing any manipulation of Dialoc, never
+assume a line has the full set of languages — always check, and be able
+to create the missing block on the fly.
+
+---
+
+## 5. Fonts: how Cyrillic was added
+
+### Principle (suggested by analyzing the Arabic patch, see below)
+`.ufont` in this game is **raw TTF font bytes** (a 4-byte size prefix +
+the standard `sfnt` header `00 01 00 00`), not a wrapped `.uasset`.
+There's no DataTable/Blueprint font-selection logic to edit — it's
+enough to swap the file's **contents** at the exact same virtual path as
+the original. The engine will load the same bytes under the same name.
+
+### What we found out about the game's fonts (via a byte-by-byte scan of `AssetRegistry.bin`)
+- Russian/Japanese/Korean/Chinese-Simp/Chinese-Trad have **dedicated font
+  folders** — because those writing systems need their own glyphs.
+- Polish (and most Latin-alphabet languages in general) **have no
+  dedicated folder** — they use the shared decorative Latin fonts:
+  Vollkorn, Merriweather, Newsreader_OS, LinLibertine, Cambo_OS, Caveat,
+  CharlesWright, Roboto_Slab, plus the pixel HUD fonts
+  `VP_Type_-_VP_Pixel_Hi-Res` / `VP_Type_-_VP_Pixel_Pro_Medium`. None of
+  them have Cyrillic.
+- `Noto_Sans_OS`/`Noto_Serif_OS` were **left untouched** — judging by the
+  file size (629 KB per weight), this looks like the full Noto Sans with
+  Latin+Cyrillic+Greek coverage "out of the box" — which is exactly why
+  the text in the Options menu already rendered correctly without a
+  single edit.
+
+### What we did
+24 files had their bytes swapped for the game's Russian fonts:
+- Text fonts (Vollkorn/Merriweather/Newsreader/LinLibertine/Cambo/Caveat/
+  CharlesWright/Roboto_Slab, all weights) → bytes from
+  `Russian/Tinos-Bold.ufont` / `Tinos-Italic.ufont` /
+  `Tinos-Regular.ufont` (matched by closest weight)
+- Pixel HUD fonts (`VP_Type_*`) → bytes from
+  `Russian/fs-pixel-sans-unicode-regular.ufont` (already has Unicode
+  coverage, matches the pixel style)
+
+Script: `004_font_patch.py` (reused from `003_build_and_deploy.py`).
+
+---
+
+## 6. Analysis of a third-party Arabic patch (2026-09-22)
+
+Took apart a published fan patch, "تعريب لعبة Silent Hill Townfall" (by
+ArgusOs), using `repak`/`retoc` tools, for the technique, not the content.
+
+- **Different deployment method:** they don't use `~mods`, they directly
+  overwrite the game's native `pakchunk0-Windows.pak`/
+  `pakchunk1-Windows.pak`, reusing the original's existing `.utoc`/
+  `.ucas`. Less clean/reversible than the `~mods` overlay — we didn't
+  adopt this approach.
+- Their `pakchunk1-Windows.pak` also contains **exactly one file** —
+  `Dialoc_Base.dloc`. Confirms: this is the one and only entry point for
+  text translation, our approach is correct.
+- The list of `<language>` tags didn't change (still the same 12, no
+  "Arabic") — instead they overwrote the text **in all 12 slots**. This
+  is what led to the conclusion in section 3 (the language list in the
+  menu isn't read dynamically from Dialoc).
+- `.ufont` = raw TTF bytecode — this fact is what led to the method for
+  adding Cyrillic (see section 5), even though this particular Arabic
+  patch didn't change any fonts (apparently Arabic coverage was already
+  present in one of the existing "OS" fonts).
+
+Details: `memory/arabic_patch_analysis.md` (session memory).
 
 ---
 
