@@ -11,7 +11,7 @@ parser): that command fails on this file with `Invalid Store end magic` -
 a real version-mismatch in retoc's parser for whatever serialization
 variant UE5.6 uses, not worth chasing. The file is still full of plain,
 readable path strings even unparsed, so a byte-offset regex search with
-context is enough - see 006_TEXTURES/README.md "Where the real asset
+context is enough - see 005_TEXTURES/README.md "Where the real asset
 paths live" for the full story.
 
 Usage:

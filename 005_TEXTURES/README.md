@@ -1,4 +1,4 @@
-# 006_TEXTURES — extracting game textures for repainting
+# 005_TEXTURES — extracting game textures for repainting
 
 ## Current status (2026-12-01, session 2) — read this first
 
@@ -76,7 +76,7 @@ in a Townfall trailer screenshot (signs like "A CRIME ON OUR COMMUNITY",
 "THIS TOWN IS OURS", "WE NEED JUSTICE", a crossed-out "C.E.G."), the same way
 they repaint painting textures in their other project (RE9). This folder is
 the start of a general "extract a game texture, let a human repaint it,
-convert the repaint back in" pipeline - `005_WORK/temp/PLACARDS/` is as far
+convert the repaint back in" pipeline - `000_WORK/texture_extracted/PLACARDS/` is as far
 as it got this session (raw atlas PNGs, not yet flattened/paintable).
 
 ## Finding an asset from a screenshot
@@ -93,7 +93,7 @@ almost always echoes something visible on screen (e.g. a note titled
 the letterhead text).
 
 ```
-cd 006_TEXTURES/tools
+cd 005_TEXTURES/tools
 python search_assets.py "SomeDistinctiveWord"
 python search_assets.py --names-only "SomeDistinctiveWord"   # shorter, names only
 ```
@@ -127,7 +127,7 @@ see "The reflatten problem". `SM_Placard_<Name>` (mesh) / `MI_Placard_<Name>`
 `MI_ProtestBanners_01` (+ `_01WPO`), `MI_ProtestCardboard`,
 `MI_Sheet_BringDownCEG`, base cloth scans `dkg_Cloth_Banner_01a/01b`, and a
 `VertexAnimated/` subfolder with an animated version of one sign. Full list
-of all 52 related assets: `006_TEXTURES/placard_textures.txt` covers the 10
+of all 52 related assets: `005_TEXTURES/placard_textures.txt` covers the 10
 textures; `python tools/search_assets.py --names-only ProtestScans` for the
 rest.
 
@@ -202,11 +202,11 @@ only exists as the category-3 examine-art version, not a separate
 The game's `AssetRegistry.bin` (cooked asset path index - every asset in the
 game, by path) is sitting as a LOOSE file inside the classic (non-IoStore)
 part of `pakchunk0-Windows.pak`, unencrypted - **already extracted and
-committed at `006_TEXTURES/AssetRegistry.bin`** (33MB) so nobody has to
+committed at `005_TEXTURES/AssetRegistry.bin`** (33MB) so nobody has to
 redo this step. To refresh it after a game update:
 
 ```
-001_TOOLS/repak/repak.exe get "F:\Games\Townfall_GOG\Townfall\Content\Paks\pakchunk0-Windows.pak" "Townfall/AssetRegistry.bin" > 006_TEXTURES/AssetRegistry.bin
+001_TOOLS/repak/repak.exe get "F:\Games\Townfall_GOG\Townfall\Content\Paks\pakchunk0-Windows.pak" "Townfall/AssetRegistry.bin" > 005_TEXTURES/AssetRegistry.bin
 ```
 
 `retoc.exe asset-registry AssetRegistry.bin` (the "proper" structured parser)
@@ -260,7 +260,7 @@ CLI mode.
 **What does work: write a tiny .NET console app against the real CUE4Parse
 NuGet packages** (`CUE4Parse` + `CUE4Parse-Conversion`, same library
 FModel itself is built on - not a reimplementation, not a guess). This repo
-now has one: `006_TEXTURES/tools/TexExporter/`.
+now has one: `005_TEXTURES/tools/TexExporter/`.
 
 Setup (one-time):
 - Needs the **.NET 10 SDK**, not just the runtime (FModel's own runtime is
@@ -283,8 +283,8 @@ Setup (one-time):
 
 Usage:
 ```
-cd 006_TEXTURES/tools/TexExporter
-dotnet run -- textures ../../placard_textures.txt ../../../005_WORK/temp/PLACARDS
+cd 005_TEXTURES/tools/TexExporter
+dotnet run -- textures ../../placard_textures.txt ../../../000_WORK/texture_extracted/PLACARDS
 dotnet run -- mesh "Townfall/Content/.../SM_Placard_WeNeedJustice" <outDir>
 ```
 `textures` mode: one in-game object path per line in, one real decoded PNG
@@ -321,7 +321,7 @@ of a crumpled real-world sign, so the surface has enough LOCAL bend that
 flattening it wrong produces visible garbage, not just a slightly-off image:
 
 1. **Naive projection** (just use each vertex's world X/Z, drop the thin Y
-   "thickness" axis) - `006_TEXTURES/experiments/flatten_mesh_naive_projection.py`.
+   "thickness" axis) - `005_TEXTURES/experiments/flatten_mesh_naive_projection.py`.
    Produces a blocky mess: several real, correctly-textured chunks (cardboard
    + readable letters) but with visible gaps/overlaps, because the local
    crumple means two points close in X/Z aren't necessarily close on the
@@ -329,7 +329,7 @@ flattening it wrong produces visible garbage, not just a slightly-off image:
 2. **Hand-rolled BFS edge-unfold** (walk the face-adjacency graph from one
    seed triangle, place each new triangle's third vertex using its real 3D
    edge lengths to the two already-placed shared vertices, like unfolding a
-   paper model) - `006_TEXTURES/experiments/unfold_mesh_bfs.py`. First pass
+   paper model) - `005_TEXTURES/experiments/unfold_mesh_bfs.py`. First pass
    gave **87 disconnected components** for one sign - turned out to be
    because glTF export duplicates vertices at every UV seam / hard-normal
    boundary, so two triangles that are geometrically touching often do NOT
@@ -351,7 +351,7 @@ flattening it wrong produces visible garbage, not just a slightly-off image:
    relief across JUST the front-facing surface**. Confirmed the hypothesis
    wrong empirically, not just in theory: re-ran attempt 1's naive projection
    restricted to only those front-facing faces
-   (`006_TEXTURES/experiments/flatten_frontface_only.py`) - result was
+   (`005_TEXTURES/experiments/flatten_frontface_only.py`) - result was
    visually indistinguishable from the unfiltered version, same grey patches
    in the same places. So it's not a backface double-exposure - the front
    surface itself is genuinely bumpy enough that flat X/Z projection
@@ -409,7 +409,7 @@ UI textures, e.g. `T_UI_Note_On_Clinic_Door`, 1440x2048):
   width/height). A quick `[2,1,0,3]` BGRA swap didn't fix it either (just
   changed which channel is wrong). **Not solved - next session, isolate
   this specifically**: compare against a known-good decode (the CUE4Parse
-  PNGs already in `006_TEXTURES/examples/`) channel-by-channel to find the
+  PNGs already in `000_WORK/texture_extracted/examples/`) channel-by-channel to find the
   actual mapping, rather than guessing swaps.
 - Getting `ElementCount`/`SizeOnDisk`/width/height WITHOUT CUE4Parse at all
   (a real standalone Python struct parser, not using .NET as an oracle)
@@ -548,11 +548,11 @@ a fake bug.
 
 ## Deliverables so far
 
-- `006_TEXTURES/AssetRegistry.bin` - the extracted asset-path index,
+- `005_TEXTURES/AssetRegistry.bin` - the extracted asset-path index,
   committed so `search_assets.py` works without re-extracting anything.
-- `006_TEXTURES/tools/search_assets.py` - keyword search over it (see
+- `005_TEXTURES/tools/search_assets.py` - keyword search over it (see
   "Finding an asset from a screenshot").
-- `006_TEXTURES/tools/TexExporter/` - the CUE4Parse-based exporter
+- `005_TEXTURES/tools/TexExporter/` - the CUE4Parse-based exporter
   (`textures` and `mesh` modes), builds clean with `dotnet build`. **Role
   downgraded this session**: still useful as a cross-check oracle (ground
   truth for width/height/pixel-format/bulk-data-header fields) and for
@@ -566,19 +566,19 @@ a fake bug.
   `trimesh` + `pygltflib` (mesh/UV inspection for the reflatten problem),
   `xatlas` (installed, not yet used - still the planned next step for
   category 1).
-- `005_WORK/temp/PLACARDS/*.png` - 10 textures for the category-1 signs,
+- `000_WORK/texture_extracted/PLACARDS/*.png` - 10 textures for the category-1 signs,
   decoded via CUE4Parse in session 1 **before the BC7 correction** - the
   pixels themselves are fine (CUE4Parse did real decompression regardless
   of what the session-1 docs called the format), only the *docs* were
   wrong about what format they started as. Still raw atlas layout, not
   flattened - readable in fragments, not paintable yet.
-- `006_TEXTURES/placard_textures.txt` - the 10 texture paths used above,
+- `005_TEXTURES/placard_textures.txt` - the 10 texture paths used above,
   reusable as-is for a re-export.
-- `006_TEXTURES/experiments/` - the three failed/inconclusive reflatten
+- `005_TEXTURES/experiments/` - the three failed/inconclusive reflatten
   scripts for category 1 (naive projection, frontface-only naive
   projection, BFS edge-unfold), kept for reference rather than silently
   discarded.
-- `006_TEXTURES/examples/` - confirmed-good exports for categories 2-4,
+- `000_WORK/texture_extracted/examples/` - confirmed-good exports for categories 2-4,
   proof that the pipeline works for the directly-paintable cases:
   `T_ProtestPlacard_NoCEG`/`_JusticeForSouthWell`/`_MoneyWontBringBackMySon`
   (category 2), `T_UI_Note_On_Clinic_Door` and `T_UI_Item_Ex_ZoesLanyard`

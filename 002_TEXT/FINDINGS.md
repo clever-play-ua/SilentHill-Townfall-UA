@@ -1,55 +1,61 @@
-# Silent Hill: Townfall UA — находки, ошибки, решения
+# Silent Hill: Townfall UA — findings, bugs, solutions
 
-Живой документ. Обновляется по мере работы над локализацией. Цель — не терять
-уже добытое знание и не наступать на те же грабли повторно.
+Living document. Updated as work on the localization progresses. The goal
+is not to lose knowledge already gained and not to step on the same rake
+twice.
 
 ---
 
-## 1. Архитектура локализации игры
+## 1. Game localization architecture
 
-Игра **не использует** стандартный Unreal `.locres`. Весь текст (меню, субтитры,
-диалоги, записки) лежит в одном проприетарном XML-файле:
+The game **does not use** the standard Unreal `.locres`. All text (menus,
+subtitles, dialogue, notes) lives in one proprietary XML file:
 
 ```
 Townfall/Content/Townfall/Dialoc/Dialoc_Base.dloc
 ```
 
-Управляется закрытым плагином `Engine/Plugins/NoCode/DialocPlugin` (без
-документации). Структура: `<dloc_database>` → множество `<line>`, у каждой:
-`locTag` (стабильный ID), `lineID` (hex, совпадает с именем аудиофайла в FMOD-банке),
-`sourceText` (англ.), и по одному `<translatedText>` на каждый **уже
-существующий** язык (см. п.4 — не у всех строк есть все 12 языков!).
+Controlled by a closed-source plugin `Engine/Plugins/NoCode/DialocPlugin`
+(undocumented). Structure: `<dloc_database>` → many `<line>` elements,
+each with: `locTag` (stable ID), `lineID` (hex, matches the audio file
+name in the FMOD bank), `sourceText` (English), and one `<translatedText>`
+per **already-existing** language (see section 4 — not every line has all
+12 languages!).
 
-Языки в игре (порядок как в файле): Japanese, French, German, Russian, Spanish,
-Italian, Korean, Polish, TraditionalChinese, LatinAmericanSpanish,
-SimplifiedChinese, BrazilianPortuguese. Украинского нет и (см. п.3) добавить
-его как самостоятельный пункт меню нельзя.
+Languages in the game (order as in the file): Japanese, French, German,
+Russian, Spanish, Italian, Korean, Polish, TraditionalChinese,
+LatinAmericanSpanish, SimplifiedChinese, BrazilianPortuguese. There is no
+Ukrainian, and (see section 3) it cannot be added as a standalone menu
+entry.
 
-Файл лежит в **legacy-паке** (`pakchunk1-Windows.pak`), не в IoStore/`.ucas` —
-поэтому редактируется как обычный XML, без бинарного парсинга ассетов.
+The file lives in a **legacy pak** (`pakchunk1-Windows.pak`), not in
+IoStore/`.ucas` — so it's edited as plain XML, with no binary asset
+parsing needed.
 
 ---
 
-## 2. Как собирается и ставится мод (`~mods`)
+## 2. How the mod is built and installed (`~mods`)
 
-Рабочий рецепт, подтверждён эмпирически:
+Working recipe, empirically confirmed:
 
-- Мод кладётся в `Townfall/Content/Paks/~mods/<Имя>_P.{pak,utoc,ucas}`
-- **`.pak` обязателен** — держит отредактированный `Dialoc_Base.dloc` (и, с
-  версии 0.2, ещё и патченые `.ufont`), запакован через `repak`:
+- The mod goes into `Townfall/Content/Paks/~mods/<Name>_P.{pak,utoc,ucas}`
+- **`.pak` is required** — holds the edited `Dialoc_Base.dloc` (and, since
+  version 0.2, patched `.ufont` files too), packed via `repak`:
   `--mount-point ../../../ --version V11 --path-hash-seed 3782250283`
-  (эти параметры сняты с родного `pakchunk1-Windows.pak` игры)
-- **`.utoc`/`.ucas` тоже обязательны, даже пустые.** Без них загрузчик
-  `~mods` вообще не видит мод (проверено: один `.pak` без `.utoc` —
-  тихо игнорируется). Генерируются через `retoc to-zen` на пустой папке.
-- Loose-файлы (просто положить `.dloc` в `Content/` без пака) **не работают**
-  в Shipping-сборке — проверено, не сработало.
-- Можно объединять несколько фич (перевод + шрифты) в один `.pak` — движку
-  всё равно, сколько логических фич внутри одного пака, лишь бы не
-  пересекались виртуальные пути.
+  (these parameters were taken from the game's own native
+  `pakchunk1-Windows.pak`)
+- **`.utoc`/`.ucas` are required too, even empty.** Without them the
+  `~mods` loader doesn't see the mod at all (confirmed: a lone `.pak`
+  without `.utoc` is silently ignored). Generated via `retoc to-zen` on an
+  empty folder.
+- Loose files (just dropping `.dloc` into `Content/` without a pak)
+  **don't work** in a Shipping build — tested, didn't work.
+- Several features (translation + fonts) can be combined into one
+  `.pak` — the engine doesn't care how many logical features are inside
+  one pak, as long as the virtual paths don't collide.
 
-Скрипты: `002_import_json.py` (JSON → Dialoc XML) → `003_build_and_deploy.py`
-(XML + шрифты → пак → `~mods`).
+Scripts: `002_import_json.py` (JSON → Dialoc XML) →
+`003_build_and_deploy.py` (XML + fonts → pak → `~mods`).
 
 ---
 

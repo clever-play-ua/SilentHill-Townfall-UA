@@ -2,14 +2,15 @@
 run_smoke_tests.py (003_AUDIO/tools)
 --------------------------------------
 Smoke tests for the bank-splicing tools. Uses the real
-dub_test/backup_original_bank/Cinematics_EN.bank.original as a fixture
-(copied from F:\Games\silenthill\_VANILLA_BACKUP\Cinematics_EN.bank, the
-authoritative vanilla source - see 003_AUDIO/README.md) plus a tiny
+000_WORK/audio_bank_backups/backup_original_bank/Cinematics_EN.bank.original
+as a fixture (copied from F:\Games\Townfall_GOG\_VANILLA_BACKUP\Cinematics_EN.bank,
+the authoritative vanilla source - see 003_AUDIO/README.md) plus a tiny
 synthetic WAV generated on the fly - no live game needed, doesn't touch
 anything outside a temp directory. If this fixture file is ever missing
-(it's gitignored-size, not meant to be committed), regenerate it:
-    copy "F:\Games\silenthill\_VANILLA_BACKUP\Cinematics_EN.bank" dub_test\backup_original_bank\Cinematics_EN.bank.original
-    copy "F:\Games\silenthill\_VANILLA_BACKUP\Dialogue_EN.bank" dub_test\backup_original_bank\Dialogue_EN.bank.original
+(it's gitignored-size, not meant to be committed), regenerate it from the
+repo root:
+    copy "F:\Games\Townfall_GOG\_VANILLA_BACKUP\Cinematics_EN.bank" 000_WORK\audio_bank_backups\backup_original_bank\Cinematics_EN.bank.original
+    copy "F:\Games\Townfall_GOG\_VANILLA_BACKUP\Dialogue_EN.bank" 000_WORK\audio_bank_backups\backup_original_bank\Dialogue_EN.bank.original
 
 Includes regression tests for all four splicing/dub-quality bugs found
 and fixed 2026-10-07 (stale SoundDataInfo table, two-samples-in-one-block
@@ -52,8 +53,9 @@ splice_single_sample = _load_numbered_module("splice_single_sample", "005_splice
 replace_dub = _load_numbered_module("replace_dub", "007_replace_dub.py")
 
 HERE = Path(__file__).resolve().parent
-FIXTURE_BANK = HERE / ".." / "dub_test" / "backup_original_bank" / "Cinematics_EN.bank.original"
-FIXTURE_WAV_EN = HERE / ".." / "dub_test" / "IntroFlyover_71_DX_EN_JP" / "IntroFlyover_71_DX_EN.wav"
+WORK_ROOT = HERE / ".." / ".." / "000_WORK"
+FIXTURE_BANK = WORK_ROOT / "audio_bank_backups" / "backup_original_bank" / "Cinematics_EN.bank.original"
+FIXTURE_WAV_EN = WORK_ROOT / "audio_misc" / "IntroFlyover_71_DX_EN_JP" / "IntroFlyover_71_DX_EN.wav"
 TARGET_SAMPLE = "IntroFlyover_71_DX"
 
 CHECKS = []
@@ -147,6 +149,13 @@ def _():
 
 @check("detect_channel_slot finds the known live slot (index 1 of 8) in the EN reference stem")
 def _():
+    # NOTE (2026-12-01): this fixture file doesn't exist in the repo and
+    # hasn't for a while - this check has been silently skipping, not
+    # passing. Don't just drop a same-named WAV back in to "fix" the skip:
+    # the assertion below expects slot [1], which 003_AUDIO/README.md's
+    # own bug #3 says is WRONG (the real signal sits in slot 2) - this
+    # test predates that fix and was never updated. Fix the assertion
+    # first if this ever gets un-skipped.
     if not FIXTURE_WAV_EN.exists():
         print(f"       [SKIP] {FIXTURE_WAV_EN} not present - skipping")
         return
@@ -488,7 +497,7 @@ def _():
     if not ffmpeg:
         print("       [SKIP] ffmpeg not found - skipping decode verification")
         return
-    dialogue_bank = HERE / ".." / "dub_test" / "backup_original_bank" / "Dialogue_EN.bank.original"
+    dialogue_bank = WORK_ROOT / "audio_bank_backups" / "backup_original_bank" / "Dialogue_EN.bank.original"
     if not dialogue_bank.exists():
         print(f"       [SKIP] {dialogue_bank} not present")
         return
@@ -512,7 +521,7 @@ def _():
     if not ffmpeg:
         print("       [SKIP] ffmpeg not found - skipping decode verification")
         return
-    dialogue_bank = HERE / ".." / "dub_test" / "backup_original_bank" / "Dialogue_EN.bank.original"
+    dialogue_bank = WORK_ROOT / "audio_bank_backups" / "backup_original_bank" / "Dialogue_EN.bank.original"
     if not dialogue_bank.exists():
         print(f"       [SKIP] {dialogue_bank} not present")
         return

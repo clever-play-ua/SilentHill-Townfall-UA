@@ -69,7 +69,7 @@ SOURCE_PAK = GAME_ROOT / "Townfall" / "Content" / "Paks" / "pakchunk0-Windows.pa
 REPAK_EXE = PROJECT_ROOT / "001_TOOLS" / "repak" / "repak.exe"
 RETOC_EXE = PROJECT_ROOT / "001_TOOLS" / "retoc" / "extracted" / "retoc.exe"
 
-BUILD_DIR = HERE / "build"
+BUILD_DIR = PROJECT_ROOT / "000_WORK" / "build" / "text"
 FONT_STAGING = BUILD_DIR / "font_pak_staging"
 PACKAGED_DIR = BUILD_DIR / "packaged"
 
@@ -177,7 +177,7 @@ def deploy(files: list[Path]) -> None:
     existing = [GAME_MODS_DIR / f.name for f in files if (GAME_MODS_DIR / f.name).exists()]
     if existing:
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-        backup_dir = HERE / "build" / "backups" / ts
+        backup_dir = BUILD_DIR / "backups" / ts
         backup_dir.mkdir(parents=True, exist_ok=True)
         for f in existing:
             shutil.move(str(f), str(backup_dir / f.name))

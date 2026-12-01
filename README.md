@@ -1,114 +1,129 @@
-# Silent Hill: Townfall — українська локалізація
+# Silent Hill: Townfall — Ukrainian Localization
 
-Фан-переклад **SILENT HILL: Townfall** (UE5.6) українською: текст, шрифти,
-термінологія, і робочий proof-of-concept дубляжу репліки. Автор: clever_play_ua.
+A fan translation of **SILENT HILL: Townfall** (UE5.6) into Ukrainian: text,
+fonts, terminology, a working proof-of-concept voice dub, and in-progress
+tooling to repaint in-game textures (signs, posters, notes). Author:
+clever_play_ua.
 
-## Структура репозиторію
+## Repository layout
 
-| Папка | Статус | Що це |
+| Folder | Status | What it is |
 |---|---|---|
-| [`002_TEXT/`](002_TEXT/) | **Активний** | Реальний пайплайн тексту/шрифтів: `strings.json` → `.dloc` → pak. Джерело правди: [`FINDINGS.md`](002_TEXT/FINDINGS.md) |
-| [`003_AUDIO/`](003_AUDIO/) | **Активний** | Дослідження і робочий пайплайн озвучки (FMOD `.bank`-сплайсинг). Джерело правди: [`README.md`](003_AUDIO/README.md) |
-| [`004_RELEASE/`](004_RELEASE/) | **Активний** | Готові релізні збірки мода (zip + розпакована папка) по версіях |
-| [`001_TOOLS/`](001_TOOLS/) | Інфраструктура | Сторонні інструменти: FModel, repak, retoc, vgmstream, UAssetGUI, Process Monitor і т.д., вже готовими бінарниками (~1.1 ГБ) — не чіпати без потреби |
+| [`000_WORK/`](000_WORK/) | Scratch | Disposable, regenerable extraction dumps, build output, and old test backups. Not committed to git - see its own README for what's safe to delete. |
+| [`001_TOOLS/`](001_TOOLS/) | Infrastructure | Third-party tool binaries (FModel, repak, retoc, vgmstream, UAssetGUI, ...). Not committed to git either - see its own README for exact download links and where each one has to land. |
+| [`002_TEXT/`](002_TEXT/) | **Active** | The real text/font pipeline: `strings.json` -> `.dloc` -> pak. Source of truth: [`FINDINGS.md`](002_TEXT/FINDINGS.md) |
+| [`003_AUDIO/`](003_AUDIO/) | **Active** | Voice-dub research and the working production pipeline (FMOD `.bank` splicing). Source of truth: [`README.md`](003_AUDIO/README.md) |
+| [`004_RELEASE/`](004_RELEASE/) | **Active** | Finished release builds of the mod (zip + unpacked folder), by version |
+| [`005_TEXTURES/`](005_TEXTURES/) | **Active, in progress** | Extracting - and not yet repacking - in-game textures (signs, paper notes, hero props). Source of truth: [`README.md`](005_TEXTURES/README.md) |
 
-**[`TOOLS.md`](TOOLS.md) — індекс усіх скриптів/бінарників проєкту з
-однорядковим описом і готовою командою** (не гайд, а швидкий довідник:
-знайти потрібний інструмент за секунди, а не хвилини пошуку).
+**[`TOOLS.md`](TOOLS.md) — an index of every script/binary in the project,
+with a one-line description and the exact command to run it** (a lookup
+table, not a tutorial: find the right tool in seconds, not minutes of
+searching).
 
-**[`tools.env`](tools.env) — точні шляхи до ВСІХ зовнішніх інструментів**
-(Python-інтерпретатор з усіма пакетами, ffmpeg, fsbankcl, vgmstream,
-repak і т.д.) — читати перед тим, як шукати щось вручну через
+**[`tools.env`](tools.env) — exact paths to every external tool** (the
+Python interpreter with all needed packages, ffmpeg, fsbankcl, vgmstream,
+repak, retoc, ...) — read this before hunting for anything manually via
 `which`/`find`.
 
-Два файли в корені — короткі оглядові гайди для першого знайомства з
-темою; деталі й підтверджені факти — в `FINDINGS.md` і `003_AUDIO/README.md`:
-- [`002_TEXT/Text_Modding_Guide.md`](002_TEXT/Text_Modding_Guide.md) — текст/локалізація.
-- [`003_AUDIO/Audio_Modding_Guide.md`](003_AUDIO/Audio_Modding_Guide.md) — аудіо/озвучка (і загальна теорія UE5+FMOD-моддингу, і що саме підтвердилось для Townfall).
+Two files at the repo root are short overview guides for a first read —
+details and confirmed facts live in `FINDINGS.md` and `003_AUDIO/README.md`:
+- [`002_TEXT/Text_Modding_Guide.md`](002_TEXT/Text_Modding_Guide.md) — text/localization.
+- [`003_AUDIO/Audio_Modding_Guide.md`](003_AUDIO/Audio_Modding_Guide.md) — audio/dubbing (general UE5+FMOD modding theory, plus what specifically turned out to be true for Townfall).
 
-## Встановлення (перед тим, як щось запускати)
+## Setup (before running anything)
 
-1. **Python 3.10+** (перевірено на 3.10.7). Все в `002_TEXT/` — чистий
-   stdlib, нічого встановлювати не треба. Для `003_AUDIO/` потрібні два
-   пакети: `pip install -r 003_AUDIO/requirements.txt` (`fsb5` + `pyogg`).
-2. **Шлях до гри** — правиться в **одному** місці:
-   [`002_TEXT/game_config.py`](002_TEXT/game_config.py) (`GAME_ROOT`), або
-   змінна оточення `TOWNFALL_GAME_ROOT`. Раніше цей шлях дублювався в двох
-   різних скриптах окремо — небезпечно (могли розійтися), тепер спільний
-   конфіг.
-3. **`fsbankcl.exe`** (тільки для роботи з озвучкою) — офіційний
-   кодувальник з FMOD Engine SDK, окремо качається з
-   [fmod.com/download](https://www.fmod.com/download) (не входить у
-   репозиторій, не редистриб'ютиться). Без нього ніяка інша утиліта
-   (ffmpeg тощо) не підійде для сплайсингу — деталі й точні кроки в
-   [`003_AUDIO/Audio_Modding_Guide.md`](003_AUDIO/Audio_Modding_Guide.md#setup--you-need-the-official-fmod-encoder-nothing-else-will-work).
-4. `repak.exe`/`retoc.exe`/FModel вже лежать готовими бінарниками в
-   `001_TOOLS/` — качати не треба.
+1. **Python 3.10+** (tested on 3.10.7). Everything in `002_TEXT/` is pure
+   stdlib — nothing to install. `003_AUDIO/` needs two packages:
+   `pip install -r 003_AUDIO/requirements.txt` (`fsb5` + `pyogg`).
+   `005_TEXTURES/` needs a few more: `pip install texture2ddecoder texfury
+   trimesh pygltflib xatlas`.
+2. **Path to the game** — set in **one** place:
+   [`002_TEXT/game_config.py`](002_TEXT/game_config.py) (`GAME_ROOT`), or the
+   `TOWNFALL_GAME_ROOT` environment variable.
+3. **Third-party tools** — none of them are committed to this repo (see
+   [`001_TOOLS/README.md`](001_TOOLS/README.md) for why, and for exact
+   download links): `repak`, `retoc`, `vgmstream`, the official FMOD
+   encoder `fsbankcl.exe` (from
+   [fmod.com/download](https://www.fmod.com/download) — nothing else works
+   for splicing, see
+   [`003_AUDIO/Audio_Modding_Guide.md`](003_AUDIO/Audio_Modding_Guide.md#setup--you-need-the-official-fmod-encoder-nothing-else-will-work)),
+   and — for texture work only — the **.NET 10 SDK**, plus `FModel`/
+   `UAssetGUI` if you ever need their GUIs directly.
 
-## Для нових учасників — перевір, що все налаштовано правильно
+## For new contributors — verify the setup is correct
 
-Одна команда на кожен пайплайн, яку варто прогнати одразу після клонування
-(перед тим, як щось правити) — якщо обидві повертають "passed" без FAIL,
-оточення налаштоване правильно:
+One command per pipeline, worth running right after cloning (before
+changing anything) — if they all say "passed" with no FAIL, the
+environment is set up correctly:
 
 ```
 cd 002_TEXT && python run_smoke_tests.py
 cd 003_AUDIO/tools && python run_smoke_tests.py
 ```
 
-Пайплайни **навмисно незалежні** — не потрібен `003_AUDIO`, якщо працюєш
-тільки з текстом, і навпаки. Тому в кожного своя копія дрібних спільних
-речей (`log.py` для виводу помилок), а не один спільний модуль на весь
-репозиторій — щоб не змушувати нікого встановлювати залежності іншого
-пайплайна.
+The pipelines are **deliberately independent** — you don't need
+`003_AUDIO` set up if you're only touching text, and vice versa. That's
+why each keeps its own small copy of shared bits (`log.py` for error
+output) instead of one shared module for the whole repo — so nobody is
+forced to install a sibling pipeline's dependencies just to run one.
 
-Якщо якийсь скрипт впаде — впаде він однаково у всіх: перший рядок каже,
-який скрипт і що саме сталося, нижче — повний traceback з точним місцем.
-Не треба гадати, з чого почати.
+If a script fails, it fails the same way everywhere: the first line says
+which script and what happened, the rest is a full traceback with the
+exact location. No guessing where to start.
 
-## Поточний стан (2026-10-07)
+## Current status (2026-12-01)
 
-- **Текст/шрифти: реліз 0.4.** 4185/4187 рядків перекладено, термінологія
-  уніфікована по всій грі. Доставляється як `~mods` pak (не чіпає оригінальні
-  файли гри).
-- **Озвучка: робочий production-пайплайн, дві репліки задеплоєно наживо**
-  (`IntroFlyover_71_DX`, `WakeUp_71_DX` — сегмент 1, фрагменти 1-2),
-  підтверджено в грі. Один командний вхід —
-  `003_AUDIO/tools/007_replace_dub.py` — сам відновлює еталонний банк,
-  підганяє/вирівнює паузу/нормалізує гучність нового дубля, спліcить і
-  перевіряє результат справжнім декодером перед деплоєм. Доставляється як
-  пряма підміна loose-файлу `.bank` (pak для FMOD-аудіо технічно
-  неможливий — FMOD читає банки напряму, в обхід pak/IoStore движка).
-  Повний опис пайплайна й усіх знайдених 2026-10-07 підводних каменів —
-  [`003_AUDIO/README.md`](003_AUDIO/README.md) "Current status".
-  Повноцінного дубляжу решти ~814 реплік діалогу ще немає.
+- **Text/fonts: release 0.4.** 4185/4187 lines translated, terminology
+  unified across the whole game. Delivered as a `~mods` pak (doesn't touch
+  the game's own files).
+- **Audio: working production pipeline, segments 1-4 deployed live** (46
+  samples across both banks, each independently re-verified against the
+  real decoder). One command, `003_AUDIO/tools/007_replace_dub.py`,
+  restores the vanilla bank, fits/aligns the pause, normalizes the new
+  take's loudness, splices, and verifies the result before deploying.
+  Delivered as a direct loose-file `.bank` replacement — a pak is
+  technically impossible for FMOD audio, since FMOD reads banks directly,
+  bypassing the engine's own pak/IoStore. Full pipeline writeup and every
+  bug found along the way — [`003_AUDIO/README.md`](003_AUDIO/README.md)
+  "Current status". A full dub of the remaining dialogue lines doesn't
+  exist yet.
+- **Textures: extraction works, repacking doesn't yet.** Found and
+  catalogued four different texture "shapes" in the game (photogrammetry-
+  scanned signs, simple flat decals, paper-item art, hero-prop sheets). A
+  real edited-texture round-trip into the live game was proven to
+  mechanically work (the engine's loader genuinely picks up the override,
+  confirmed live), but an actual repaint-and-reinsert still hits one
+  specific, understood-but-unfixed parsing bug — see
+  [`005_TEXTURES/README.md`](005_TEXTURES/README.md).
 
-## Швидкий старт — текст (002_TEXT)
+## Quick start — text (002_TEXT)
 
 ```
 cd 002_TEXT
 python 002_import_json.py --target-language Polish   # strings.json -> build/Dialoc_Base.dloc
-python 003_build_and_deploy.py                       # -> pak, деплой в ~mods
+python 003_build_and_deploy.py                       # -> pak, deploy to ~mods
 ```
 
-`--target-language` — обов'язковий, дефолту немає навмисно: **який саме
-мовний слот пожертвувати — рішення користувача**, не скрипта. Релізи
-0.3/0.4 використовували `Polish`, але підійде будь-яка з 12 мов у
-docstring `002_import_json.py`. **Перед вибором обов'язково прочитай
-розділ про шрифти там же** — не для всіх мов кирилиця відобразиться
-коректно без додаткового патчу шрифтів (`004_font_patch.py`). Якщо
-поміняв ціль — онови також `TARGET_LANGUAGE` у `003_build_and_deploy.py`
-(інакше збірка впаде на перевірці, це навмисно).
+`--target-language` is required, deliberately with no default: **which
+language slot to sacrifice is the user's call**, not the script's.
+Releases 0.3/0.4 used `Polish`, but any of the 12 languages listed in
+`002_import_json.py`'s docstring works. **Read the fonts section there
+before picking one** — Cyrillic doesn't render correctly for every
+language without an extra font patch (`004_font_patch.py`). If you change
+the target, also update `TARGET_LANGUAGE` in `003_build_and_deploy.py`
+(otherwise the build deliberately fails its own check).
 
-## Швидкий старт — озвучка (003_AUDIO)
+## Quick start — audio (003_AUDIO)
 
-Дивись розділ "Current status — read this first" на самому верху
-[`003_AUDIO/README.md`](003_AUDIO/README.md) — там весь підтверджений
-робочий рецепт кінець-в-кінець (кодування через `fsbankcl`, пошук
-потрібного сэмпла в банку, сплайсинг, деплой).
+See "Current status — read this first" at the very top of
+[`003_AUDIO/README.md`](003_AUDIO/README.md) — the full confirmed working
+recipe end to end (encoding via `fsbankcl`, finding the right sample in
+the bank, splicing, deploying).
 
-## Мова спілкування
+## Quick start — textures (005_TEXTURES)
 
-Весь чат-текст асистента в цьому проєкті — виключно російською (стандинг-інструкція
-користувача). Самі переклади/документація/README — українською або
-англійською, залежно від аудиторії файлу.
+See [`005_TEXTURES/README.md`](005_TEXTURES/README.md) — how to find any
+asset from a screenshot (`tools/search_assets.py`), export it to PNG
+(`tools/TexExporter`), and the current state of getting a repaint back
+into the game.

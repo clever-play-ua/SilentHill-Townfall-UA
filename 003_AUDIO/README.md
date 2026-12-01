@@ -21,7 +21,7 @@ python 007_replace_dub.py \
 ```
 
 That's it for a Cinematics multichannel line. One command:
-1. Backs up the current live bank (`dub_test/backup_original_bank/`,
+1. Backs up the current live bank (`000_WORK/audio_bank_backups/backup_original_bank/`,
    timestamped).
 2. **Restores the sha256-verified vanilla original** from
    `F:\Games\silenthill\_VANILLA_BACKUP\` over the live bank first -
@@ -132,7 +132,8 @@ compressed data = 3,196,240 bytes) failed `verify_spliced_sample_signal()`
 with clipping-like noise spread across ALL 8 channels (not just the real
 slot) - first suspected to be a bad source take from the sound team, but
 the user correctly pushed back ("клипинга кстати нет, там такой файл
-звукари прислали") and a proper re-investigation found a genuine pipeline
+звукари прислали" — "there's actually no clipping, that's just how the
+sound team delivered the file") and a proper re-investigation found a genuine pipeline
 bug. Bisected by re-encoding the SAME audio at different `fsbankcl
 -quality` levels and splicing each in isolation:
 - `-quality 40` → encoded size ≈881,280 bytes → splices clean.
@@ -255,7 +256,7 @@ stem), `Town_Square_Introduction`, `Cold_Open_10` + the whole
 **How to check whether a new line is bundled**, before assuming a
 standalone splice will be audible in every context - decode the
 candidate stem's real channel and search
-`005_WORK/Cinematics_EN_transcript.txt` (a full Whisper transcription of
+`003_AUDIO/transcripts/Cinematics_EN_transcript.txt` (a full Whisper transcription of
 all 180 `Cinematics_EN.bank` samples - keep this at 180/180; if a future
 session finds entries missing again, re-transcribe just the gaps with
 `009_transcribe_whisper.py --wav-dir <dir> --out <file>` on a mono
@@ -714,7 +715,7 @@ samples present, spot-checked several against the freshly-encoded
 silent data — exact match). Packaged via the same proven `repak`/`retoc`
 `~mods` pipeline (mod name `SilenceTest_P`) — not a loose-file hack.
 
-**Result, user's own words: "100% диалогов есть"** — every single line
+**Result, user's own words: "100% диалогов есть"** ("100% of the dialogue is there") — every single line
 of dialogue, across the whole playthrough, played completely normally
 (full English voice audio, nothing silenced), despite every single
 sample in the bank being replaced with silence.
@@ -879,7 +880,7 @@ or kill hypothesis 1 instead of guessing further.
 
 Original `Dialogue_EN.bank` has been restored (not left in the
 uselessly-patched state) — `cmp`-verified identical to the pre-test
-backup at `003_AUDIO/dub_test/backup_original_bank/Dialogue_EN.bank.original`.
+backup at `000_WORK/audio_bank_backups/backup_original_bank/Dialogue_EN.bank.original`.
 
 **Status: encoding + splicing pipeline is solved and verified. Getting
 the game to actually load a modified bank is the new, still-open
@@ -1036,7 +1037,7 @@ bank (like the JP file, or the all-silence bank built by
 - File state after this test: `Dialogue_EN.bank`, `Dialogue_JP.bank`,
   and `Cinematics_EN.bank` were all restored to genuine stock content
   (verified by file size against pre-test backups /
-  `003_AUDIO/dub_test/backup_original_bank/`). Note: no
+  `000_WORK/audio_bank_backups/backup_original_bank/`). Note: no
   `Cinematics_JP.bank` backup exists and no evidence a separate
   Japanese-language cinematics bank exists in this install at all (the
   `_Cinematics_EN.bank`/`Cinematics_EN.bank` pair used during the test
@@ -1073,13 +1074,13 @@ a full parallel `Content/FMOD/Events/JP/Cinematics/...` tree, including
 a genuine Japanese version of this exact stem,
 `IntroFlyoverAlternate_71_DX_JP.ogg`/`IntroFlyover_71_DX_JP.ogg`. That's
 where the Japanese reference audio for this test came from (copied into
-`dub_test/IntroFlyover_71_DX_EN_JP/`). The earlier "unrelated" verdict
+`000_WORK/audio_misc/` (was dub_test/IntroFlyover_71_DX_EN_JP/ at the time)). The earlier "unrelated" verdict
 should not be trusted for other assets either — it was based on a
 keyword scan of a pak listing, not an actual export/content check.
 
 **Method (script: `003_AUDIO/tools/005_splice_single_sample.py`):**
 1. Back up the target bank first, always (`Cinematics_EN.bank.original`
-   in `dub_test/backup_original_bank/`).
+   in `000_WORK/audio_bank_backups/backup_original_bank/`).
 2. Locate the FSB5 blob(s) inside the bank generically — scan for all
    `"SND "` RIFF sub-chunk tags, and for each, search the first ~64
    bytes of its body for the `FSB5` magic word to find the real start
@@ -1153,7 +1154,7 @@ through this same pipeline.
 The "Hey, Simon" intro cutscene line now plays in Ukrainian, in the
 actual running game, replacing the original English. This is the first
 successful end-to-end Ukrainian dub of any line. Source recording:
-`dub_test/IntroFlyover_71_DX_EN_JP/IntroUA.WAV`.
+`000_WORK/audio_misc/ (was dub_test/IntroFlyover_71_DX_EN_JP/IntroUA.WAV at the time)`.
 
 **First attempt was silent — real bug found and fixed:** deploying a
 straightforward stereo re-encode of the Ukrainian recording (matched

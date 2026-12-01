@@ -1,208 +1,220 @@
-# Индекс инструментов проекта
+# Project tool index
 
-Цель этого файла — найти нужный скрипт/бинарник за секунды, не читая
-докстринги и не гуглив по репо заново каждый раз. Если ты (или я в
-будущей сессии) не находишь что-то за 10 секунд — значит этот файл
-устарел, надо дописать.
+The goal of this file is to find the right script/binary in seconds,
+without reading docstrings or re-googling the repo every time. If you
+(or a future session of me) can't find something in 10 seconds — this
+file is out of date, go fix it.
 
-**Пути ко ВСЕМ внешним инструментам (Python, ffmpeg, fsbankcl, vgmstream,
-repak и т.д.) — в `tools.env` в корне репо, читать его первым, не искать
-заново через `which`/`find`.** Особенно важно для `python` — голая
-команда `python` в Bash-сессии не всегда резолвится в интерпретатор со
-всеми нужными пакетами (`fsb5`, `pyogg`, `numpy`, `whisper`); точный путь
-— `PYTHON_EXE` в `tools.env`.
+**Paths to ALL external tools (Python, ffmpeg, fsbankcl, vgmstream,
+repak, etc.) — in `tools.env` at the repo root, read that first, don't
+look them up again via `which`/`find`.** Especially important for
+`python` — a bare `python` command in a Bash session doesn't always
+resolve to the interpreter with all the needed packages (`fsb5`,
+`pyogg`, `numpy`, `whisper`); the exact path is `PYTHON_EXE` in
+`tools.env`.
 
-Подробности/история решений — в `002_TEXT/FINDINGS.md` и
-`003_AUDIO/README.md`. Этот файл — только "что запустить", не "почему".
+Details/history of decisions — in `002_TEXT/FINDINGS.md` and
+`003_AUDIO/README.md`. This file is only "what to run," not "why."
 
-## Быстрый указатель по задаче
+## Quick task lookup
 
-| Хочу... | Команда |
+| I want to... | Command |
 |---|---|
-| Собрать и задеплоить текстовый мод (dloc + шрифты, pak в `~mods`) | `002_TEXT/002_import_json.py --target-language <язык>` затем `002_TEXT/003_build_and_deploy.py` |
-| Выгрузить весь текст игры в JSON для перевода | `002_TEXT/001_export_json.py` |
-| Разбить strings.json на CSV для Google Sheets | `002_TEXT/004_export_sheets_csv.py` |
-| Пропатчить шрифты (кириллица) отдельно от текста | `002_TEXT/004_font_patch.py --deploy` |
-| Проверить, что окружение настроено (текст) | `002_TEXT/run_smoke_tests.py` |
-| Достать ОДНУ реплику/семпл из .bank файла как WAV (быстро, секунды) | `003_AUDIO/tools/006_extract_line.py --bank <путь> --sample <имя> --out line.wav` |
-| **Надёжно декодировать ЛЮБОЙ семпл из .bank напрямую (без Python-реконструкции, без угадывания каналов)** | `001_TOOLS/vgmstream/vgmstream-cli.exe -s <номер> -o out.wav <путь к .bank>` (номер — 1-based порядковый индекс семпла в банке; узнать имя/номер: `-m` вместо `-o`; узнать номер по имени из Python — `bank_fsb5.stream_index_of(bank_path, sample_name)`) |
-| **Вставить/заменить дубляж в живой банк (весь пайплайн, 1 команда — ЕДИНСТВЕННЫЙ правильный вход для продакшена)** | `003_AUDIO/tools/007_replace_dub.py --sample <имя> --source-wav <файл> [--also-sample <имя2> --also-wav <файл2> ...] --channels 8` — см. `003_AUDIO/README.md` "Current status" за полным объяснением каждого шага |
-| Собрать N-канальный WAV с сигналом в одном слоте (для Cinematics-стемов) | `003_AUDIO/tools/004_build_multichannel_wav.py --channels 8 --slot 1` |
-| Узнать, в каком канале реальный сигнал у декодированного WAV | `003_AUDIO/tools/002_detect_channel_slot.py --wav <файл>` |
-| Проверить окружение (аудио) | `003_AUDIO/tools/run_smoke_tests.py` |
-| Построить карту lineID→locTag/спикер/текст для 814 реплик диалога | `003_AUDIO/001_build_audio_map.py` (уже сделано, см. `003_AUDIO/audio_map.csv`) |
-| Распаковать/посмотреть `.pak` (арабские/тайские патчи и т.п.) | `001_TOOLS/repak/repak.exe list/get/unpack <pak>` |
-| Открыть/экспортировать ассеты игры (шрифты, текстуры и т.п.) в GUI | `001_TOOLS/FModel/extracted/FModel.exe` |
-| Посмотреть/распаковать `.uasset` вручную | `001_TOOLS/UAssetGUI/UAssetGUI.exe` |
+| Build and deploy the text mod (dloc + fonts, pak into `~mods`) | `002_TEXT/002_import_json.py --target-language <language>` then `002_TEXT/003_build_and_deploy.py` |
+| Export all the game's text to JSON for translation | `002_TEXT/001_export_json.py` |
+| Split strings.json into CSV for Google Sheets | `002_TEXT/004_export_sheets_csv.py` |
+| Patch fonts (Cyrillic) separately from the text | `002_TEXT/004_font_patch.py --deploy` |
+| Check that the environment is set up (text) | `002_TEXT/run_smoke_tests.py` |
+| Pull ONE line/sample out of a `.bank` file as WAV (fast, seconds) | `003_AUDIO/tools/006_extract_line.py --bank <path> --sample <name> --out line.wav` |
+| **Reliably decode ANY sample from a `.bank` directly (no Python reconstruction, no guessing channels)** | `001_TOOLS/vgmstream/vgmstream-cli.exe -s <number> -o out.wav <path to .bank>` (number is the 1-based index of the sample in the bank; to find the name/number: `-m` instead of `-o`; to get the number from a name in Python — `bank_fsb5.stream_index_of(bank_path, sample_name)`) |
+| **Insert/replace dub in a live bank (the whole pipeline, 1 command — the ONLY correct entry point for production)** | `003_AUDIO/tools/007_replace_dub.py --sample <name> --source-wav <file> [--also-sample <name2> --also-wav <file2> ...] --channels 8` — see `003_AUDIO/README.md` "Current status" for a full explanation of every step |
+| Build an N-channel WAV with the signal in one slot (for Cinematics stems) | `003_AUDIO/tools/004_build_multichannel_wav.py --channels 8 --slot 1` |
+| Find out which channel of a decoded WAV actually carries the signal | `003_AUDIO/tools/002_detect_channel_slot.py --wav <file>` |
+| Check the environment (audio) | `003_AUDIO/tools/run_smoke_tests.py` |
+| Build a lineID -> locTag/speaker/text map for all 814 dialogue lines | `003_AUDIO/001_build_audio_map.py` (already done, see `003_AUDIO/audio_map.csv`) |
+| Unpack/inspect a `.pak` (Arabic/Thai patches etc.) | `001_TOOLS/repak/repak.exe list/get/unpack <pak>` |
+| Browse/export game assets (fonts, textures, etc.) in a GUI | `001_TOOLS/FModel/extracted/FModel.exe` |
+| Inspect/unpack a `.uasset` by hand | `001_TOOLS/UAssetGUI/UAssetGUI.exe` |
 
-## `002_TEXT/` — текст и шрифты
+## `002_TEXT/` — text and fonts
 
-| Файл | Что делает |
+| File | What it does |
 |---|---|
-| `001_export_json.py` | Экспортирует `Dialoc_Base.dloc` (проприетарный XML-формат локализации игры, НЕ `.locres`) в плоский `strings.json` |
-| `002_import_json.py` | Пишет заполненные `"ua"` поля из `strings.json` обратно в `Dialoc_Base.dloc`. `--target-language <язык>` обязателен (какой из 12 слотов пожертвовать) |
-| `003_build_and_deploy.py` | Собирает `.dloc` + пропатченные шрифты в один pak и кладёт в `~mods` |
-| `004_export_sheets_csv.py` | Режет `strings.json` на CSV по категориям под Google Sheets (формат как в проекте RE9) |
-| `004_font_patch.py` | Патчит "узкие" латинские шрифты кириллицей (копирует байты `.ufont` из `Russian/Tinos*`/`fs-pixel-sans-unicode-regular`). См. `--deploy` для отдельного пака |
-| `game_config.py` | ЕДИНСТВЕННОЕ место с путём к игре (`GAME_ROOT`). Правь здесь или через `TOWNFALL_GAME_ROOT` |
-| `run_smoke_tests.py` | Смоук-тесты пайплайна текста, без внешних зависимостей |
+| `001_export_json.py` | Exports `Dialoc_Base.dloc` (the game's proprietary localization XML format, NOT `.locres`) into a flat `strings.json` |
+| `002_import_json.py` | Writes the filled-in `"ua"` fields from `strings.json` back into `Dialoc_Base.dloc`. `--target-language <language>` is required (which of the 12 slots to sacrifice) |
+| `003_build_and_deploy.py` | Packs the `.dloc` + patched fonts into one pak and drops it in `~mods` |
+| `004_export_sheets_csv.py` | Splits `strings.json` into CSV by category for Google Sheets (same format as the RE9 project) |
+| `004_font_patch.py` | Patches "narrow" Latin fonts with Cyrillic (copies `.ufont` bytes from `Russian/Tinos*`/`fs-pixel-sans-unicode-regular`). See `--deploy` for a standalone pak |
+| `game_config.py` | The ONE place with the path to the game (`GAME_ROOT`). Edit here or via `TOWNFALL_GAME_ROOT` |
+| `run_smoke_tests.py` | Smoke tests for the text pipeline, no external dependencies |
 
-**Важная память, не искать заново:** из 24 файлов в `FONT_REPLACEMENTS`
-реально без кириллицы только 10 (Cambo, CharlesWright, Newsreader_OS ×4,
-VP_Type pixel ×2) — остальные 14 патчатся зря (не ломает, но лишнее).
-Детали — `FINDINGS.md` раздел 3.2.
+**Important thing to remember, don't re-derive it:** of the 24 files in
+`FONT_REPLACEMENTS`, only 10 actually lack Cyrillic (Cambo,
+CharlesWright, Newsreader_OS x4, VP_Type pixel x2) — the other 14 are
+patched needlessly (doesn't break anything, just redundant). Details —
+`FINDINGS.md` section 3.2.
 
-## `003_AUDIO/` — озвучка (FMOD `.bank`-сплайсинг)
+## `003_AUDIO/` — dubbing (FMOD `.bank` splicing)
 
-**Продакшен-вход один: `tools/007_replace_dub.py`.** Полное объяснение
-каждого шага и всех найденных 2026-10-07 багов (с деталями, почему и как
-проверено) — в `003_AUDIO/README.md`, раздел "Current status — read
-this first". Этот файл ниже — только таблица "что есть / что запускать".
+**There's exactly one production entry point: `tools/007_replace_dub.py`.**
+A full explanation of every step and all 4 bugs found on 2026-10-07
+(with details on why and how each was verified) — in
+`003_AUDIO/README.md`, section "Current status — read this first". The
+table below is just "what exists / what to run."
 
-| Файл | Что делает |
+| File | What it does |
 |---|---|
-| `001_build_audio_map.py` | Строит `audio_map.csv`: lineID → locTag/спикер/EN-текст, из `Dialoc_Base_ORIGINAL.dloc` (чистая метадата, без извлечения аудио) |
-| `tools/001_decode_sample_to_ogg.py` | Декодирует ОДИН семпл из `.bank` в `.ogg` через crc-подобранные Vorbis-параметры. Надёжно для обычных `Dialogue_EN/JP.bank` реплик. **НЕ использовать напрямую для `Cinematics_*.bank`-стемов** — см. `006_extract_line.py` |
-| `tools/002_detect_channel_slot.py` | RMS/пик-скан по каналам декодированного WAV — какой канал реально несёт сигнал |
-| `tools/003_extract_channel_to_stereo.py` | Вытаскивает один канал из многоканального WAV в обычное стерео для прослушивания |
-| `tools/004_build_multichannel_wav.py` | Собирает N-канальный WAV с сигналом в одном слоте (для Cinematics-стемов) |
-| `tools/005_splice_single_sample.py` | Низкоуровневый ОДИНОЧНЫЙ сплайс (кодирует через `fsbankcl.exe`, вставляет один сэмпл). **Не вызывать дважды подряд в один банк для разных сэмплов одного блока** — ломает один из них (см. README.md). `007_replace_dub.py` его не использует для многосэмпловых запусков — только для single-sample случая внутри собственной атомарной логики |
-| `tools/006_extract_line.py` | **Быстрый путь извлечения** — 1 команда, сама разбирается: обычная реплика или Cinematics-стем, сама подбирает число каналов/качество и пробует все каналы на RMS. `KNOWN_MULTICHANNEL` в файле — туда добавлять новый Cinematics-семпл после проверки против настоящего экспорта FModel/vgmstream |
-| `tools/007_replace_dub.py` | **Единственный правильный вход для продакшена.** 1 команда на N сэмплов: бэкап → восстановление ванильного банка → ресемпл/подгонка/выравнивание паузы/нормализация громкости → многоканальная упаковка → кодирование → **атомарный** сплайс всех сэмплов разом → проверка через vgmstream → деплой |
-| `tools/bank_fsb5.py` | Общие хелперы: `find_sample()`, `find_fsb5_blocks()`, `replace_sample_whole_entry()` (одиночный сплайс), `replace_multiple_samples_whole_entry()` (атомарный мультисплайс, см. README.md), `fix_sound_data_info()`, `verify_vgmstream_can_open()`, `verify_spliced_sample_signal()`, `stream_index_of()`. Импортируется остальными, не запускается напрямую |
-| `tools/wav_utils.py` | Общие read/write/downmix/deinterleave хелперы для 16-bit PCM WAV |
-| `tools/run_smoke_tests.py` | Смоук-тесты сплайсинга на реальном `Cinematics_EN.bank.original` фикстуре |
+| `001_build_audio_map.py` | Builds `audio_map.csv`: lineID -> locTag/speaker/EN text, from `Dialoc_Base_ORIGINAL.dloc` (pure metadata, no audio extraction) |
+| `tools/001_decode_sample_to_ogg.py` | Decodes ONE sample from a `.bank` to `.ogg` using crc-matched Vorbis parameters. Reliable for normal `Dialogue_EN/JP.bank` lines. **Do NOT use directly for `Cinematics_*.bank` stems** — see `006_extract_line.py` |
+| `tools/002_detect_channel_slot.py` | RMS/peak scan across channels of a decoded WAV — which channel actually carries the signal |
+| `tools/003_extract_channel_to_stereo.py` | Pulls one channel out of a multichannel WAV into plain stereo for listening |
+| `tools/004_build_multichannel_wav.py` | Builds an N-channel WAV with the signal in one slot (for Cinematics stems) |
+| `tools/005_splice_single_sample.py` | Low-level SINGLE splice (encodes via `fsbankcl.exe`, inserts one sample). **Do not call it twice in a row for different samples in the same block** — breaks one of them (see README.md). `007_replace_dub.py` does not use it for multi-sample runs — only for the single-sample case, inside its own atomic logic |
+| `tools/006_extract_line.py` | **Fast extraction path** — 1 command, figures it out itself: a normal line or a Cinematics stem, picks the channel count/quality itself and tries every channel by RMS. `KNOWN_MULTICHANNEL` in the file — add a new Cinematics sample there once you've verified it against a real FModel/vgmstream export |
+| `tools/007_replace_dub.py` | **The only correct production entry point.** 1 command for N samples: backup -> restore vanilla bank -> resample/fit/align pause/loudness-normalize -> multichannel packing -> encode -> **atomic** splice of all samples at once -> verify via vgmstream -> deploy |
+| `tools/bank_fsb5.py` | Shared helpers: `find_sample()`, `find_fsb5_blocks()`, `replace_sample_whole_entry()` (single splice), `replace_multiple_samples_whole_entry()` (atomic multi-splice, see README.md), `fix_sound_data_info()`, `verify_vgmstream_can_open()`, `verify_spliced_sample_signal()`, `stream_index_of()`. Imported by the others, not run directly |
+| `tools/wav_utils.py` | Shared read/write/downmix/deinterleave helpers for 16-bit PCM WAV |
+| `tools/run_smoke_tests.py` | Splicing smoke tests against the real `Cinematics_EN.bank.original` fixture |
 
-**Если дубляж звучит "неправильно" после сплайса** (артефакты, тишина,
-не тот канал, не совпадает пауза, слишком тихо) — четыре класса такого
-бага уже найдены и исправлены АВТОМАТИЧЕСКИ внутри
-`007_replace_dub.py`/`bank_fsb5.py` 2026-10-07. Полное описание каждого
-(с симптомами, как диагностировали, конкретный фикс) — `003_AUDIO/README.md`.
-Не диагностировать заново с нуля — сначала прочитать README.md, затем
-`git log`/докстринги этих двух файлов, прежде чем гипотезировать.
+**If the dub sounds "wrong" after splicing** (artifacts, silence, wrong
+channel, pause doesn't match, too quiet) — four classes of this bug have
+already been found and fixed AUTOMATICALLY inside
+`007_replace_dub.py`/`bank_fsb5.py` on 2026-10-07. A full description of
+each (symptoms, how it was diagnosed, the exact fix) — `003_AUDIO/README.md`.
+Don't re-diagnose from scratch — read README.md first, then the
+`git log`/docstrings of these two files, before hypothesizing.
 
-**Пятый класс (2026-10-15, НЕ автоматический — ручной обходной путь)**:
-длинный/большой Cinematics-семпл (`MeetingTheMan_71_DX`, 135.6с) при
-сплайсе на стандартном `-quality 75` ломается — тишина или шумоподобный
-клиппинг сразу во ВСЕХ 8 каналах, не только в целевом слоте. Это баг
-пайплайна (воспроизводится даже на чистом ванильном контенте,
-пересплайсированном в своё же место), НЕ брак исходника от звукарей —
-корень не найден (рабочая гипотеза — `VORBISDATA`-seek-table чанк, см.
-README.md), но обходной путь есть: пересобрать семпл через `fsbankcl`
-на `-quality 40` вместо 75, это держит закодированный размер под
-порогом (~881KB безопасно / ~921KB+ ломается для этого конкретного
-семпла — порог свой для каждой длительности, бисектить заново при новом
-сломанном семпле). Полная бисекция и что исключено — `003_AUDIO/README.md`,
-"The bugs that made this necessary", пункт 5.
+**Fifth class (2026-10-15, NOT automatic — manual workaround)**: a
+long/large Cinematics sample (`MeetingTheMan_71_DX`, 135.6s) breaks when
+spliced at the standard `-quality 75` — silence or noise-like clipping
+immediately in ALL 8 channels, not just the target slot. This is a
+pipeline bug (reproducible even with pure vanilla content respliced back
+into its own place), NOT a defect in the source from the voice team —
+root cause not found (working hypothesis: the `VORBISDATA` seek-table
+chunk, see README.md), but there is a workaround: re-encode the sample
+via `fsbankcl` at `-quality 40` instead of 75, which keeps the encoded
+size under the threshold (~881KB is safe / ~921KB+ breaks for this
+specific sample — the threshold differs per duration, re-bisect for each
+newly-broken sample). The full bisection and what's been ruled out —
+`003_AUDIO/README.md`, "The bugs that made this necessary", item 5.
 
-**Если реплика спличена правильно, но в катсцене всё равно звучит
-английский** — это не баг сплайсинга, это другой класс явления: реплика
-может быть ОТДЕЛЬНО продублирована внутри склеенного Cinematics-стема
-(целая катсцена одним аудиофайлом). См. `003_AUDIO/README.md` раздел
-"Dialogue lines bundled inside Cinematics stems" — там же как проверить
-(`005_WORK/Cinematics_EN_transcript.txt`, держать 180/180) и конвенция
-папок `MERGEDxxx` в `SHT_UK/PART001/SEGMENTxxx/`.
+**If a line is spliced correctly but the cutscene still plays English
+anyway** — that's not a splicing bug, it's a different phenomenon: the
+line may be ALSO duplicated separately inside a merged Cinematics stem
+(a whole cutscene as one audio file). See `003_AUDIO/README.md` section
+"Dialogue lines bundled inside Cinematics stems" — that section also
+covers how to check (`003_AUDIO/transcripts/Cinematics_EN_transcript.txt`,
+keep it at 180/180) and the `MERGEDxxx` folder convention in
+`SHT_UK/PART001/SEGMENTxxx/`.
 
-**Путь к игре может снова смениться при переустановке.** `GAME_ROOT`
-(`002_TEXT/game_config.py`) — ЕДИНСТВЕННОЕ место, которое нужно поправить.
-Если правки "не доходят" без видимой ошибки — первым делом проверить,
-что `GAME_ROOT` указывает туда же, куда реально запускается игра (старый
-путь может молча "существовать" как неполный дубликат после реинсталла).
+**The game path can change again on reinstall.** `GAME_ROOT`
+(`002_TEXT/game_config.py`) is the ONE place that needs fixing. If edits
+"don't take" with no visible error, the first thing to check is whether
+`GAME_ROOT` points to the same place the game is actually launched from
+(the old path can silently "exist" as an incomplete leftover after a
+reinstall).
 
-**vgmstream — надёжный декодер, не Python-реконструкция.**
-`vgmstream-cli.exe -s N -o out.wav <bank>` читает `.bank` напрямую,
-знает настоящий "Custom Vorbis"-кодбук FMOD (не approximation), всегда
-показывает верное число каналов. Используй его для ЛЮБОЙ проверки "что
-реально сейчас в банке" — не доверяй собственному Python-репарсу
-(`fsb5` lib) для финальной проверки, он снисходительный и пропустит то,
-что `vgmstream`/реальный FMOD не пропустят. Известные грабли
-Python-пути (`006_extract_line.py`, crc32-таблица может врать про число
-каналов даже при 0 ошибок декодирования) расписаны в докстринге самого
-`006_extract_line.py` — не искать заново.
+**vgmstream is a real decoder, not a Python reconstruction.**
+`vgmstream-cli.exe -s N -o out.wav <bank>` reads the `.bank` directly,
+knows FMOD's real "Custom Vorbis" codebook (not an approximation), and
+always reports the correct channel count. Use it for ANY check of "what
+is actually in the bank right now" — don't trust your own Python reparse
+(`fsb5` lib) as the final check, it's lenient and will pass things that
+`vgmstream`/real FMOD would not. Known gotchas of the Python path
+(`006_extract_line.py`, the crc32 table can lie about channel count even
+with 0 decode errors) are written up in `006_extract_line.py`'s own
+docstring — don't re-derive them.
 
-**Баг WAV-заголовка, ломающий превью волны в CapCut (но не сам звук):**
-ffmpeg всегда дописывает `LIST/INFO`-чанк между `fmt` и `data`, даже с
-`-map_metadata -1`. CapCut не умеет его пропускать при построении
-превью — звук слышен, волна на таймлайне пустая. Чинится пересохранением
-через Python `wave`-модуль вместо прямого ffmpeg-вывода.
+**WAV-header bug that breaks the waveform preview in CapCut (but not the
+sound itself):** ffmpeg always writes a `LIST/INFO` chunk between `fmt`
+and `data`, even with `-map_metadata -1`. CapCut can't skip it when
+building the preview — the sound plays fine but the waveform on the
+timeline is empty. Fixed by re-saving through Python's `wave` module
+instead of raw ffmpeg output.
 
-## `006_TEXTURES/` — извлечение и запаковка текстур (2026-12-01, в процессе)
+## `005_TEXTURES/` — extracting and repacking textures (2026-12-01, in progress)
 
-**Формат на диске — `PF_BC7` (сжатый), не `PF_R8G8B8A8`** — это была ошибка
-в заметках первой сессии (`CTexture.PixelFormat` оказался форматом ПОСЛЕ
-decode, не тем, что реально лежит в файле). Проверяй `PlatformData.
-PixelFormat` ДО вызова `Decode()`, если снова понадобится через CUE4Parse.
+**The on-disk format is `PF_BC7` (compressed), not `PF_R8G8B8A8`** — that
+was a mistake in session 1's notes (`CTexture.PixelFormat` turned out to
+be the format AFTER decode, not what's actually in the file). Check
+`PlatformData.PixelFormat` BEFORE calling `Decode()` if you need to go
+through CUE4Parse again.
 
-**Цель — автономия от .NET**, прогресс:
-- Найти ассет по скриншоту — `006_TEXTURES/tools/search_assets.py
-  <ключевое_слово>` по закоммиченному `006_TEXTURES/AssetRegistry.bin`
-  (чистый Python, без .NET, готово).
-- Декод BC7 → PNG — `pip install texture2ddecoder` реально декодирует
-  настоящие байты (текст встаёт ровно на своё место), но перепутаны
-  цветовые каналы — мелкий нерешённый баг, не структурный.
-- Энкод PNG → BC7 — `pip install texfury`, даёт байт-в-байт тот же размер,
-  что и оригинал. Готово.
-- Запаковка обратно в игру — **механизм подтверждён вживую**: `retoc.exe
-  to-legacy` → правка байт → `retoc.exe to-zen` → копия трёх файлов
-  (`.pak`/`.ucas`/`.utoc`) в `~mods` реально подхватывается движком вместо
-  оригинала (проверено порчей байт и визуальным подтверждением глюка в
-  декоде). Реальная правка через texfury пока ломает парсинг мипов —
-  известная причина (поле `SizeX/SizeY/SizeZ` ПОСЛЕ bulk-пэйлоада, байтовый
-  оффсет надо пересчитать точнее) прописана как следующий шаг.
+**Goal — autonomy from .NET**, progress so far:
+- Finding an asset from a screenshot — `005_TEXTURES/tools/search_assets.py
+  <keyword>` against the committed `005_TEXTURES/AssetRegistry.bin`
+  (pure Python, no .NET, done).
+- Decoding BC7 -> PNG — `pip install texture2ddecoder` genuinely decodes
+  the real on-disk bytes (text lands exactly where it should), but the
+  color channels come out swapped — a small unresolved bug, not a
+  structural one.
+- Encoding PNG -> BC7 — `pip install texfury`, produces byte-for-byte the
+  same size as the original. Done.
+- Repacking back into the game — **the mechanism is confirmed live**:
+  `retoc.exe to-legacy` -> edit bytes -> `retoc.exe to-zen` -> copy the
+  three files (`.pak`/`.ucas`/`.utoc`) into `~mods` is genuinely picked up
+  by the engine instead of the original (verified by corrupting bytes and
+  visually confirming the glitch in the decode). A real edit via texfury
+  currently breaks mip parsing — the known cause (the `SizeX/SizeY/SizeZ`
+  fields AFTER the bulk payload, the byte offset needs to be recomputed
+  more precisely) is written up as the next step.
 
-`FModel.exe`/`UAssetGUI.exe` — только GUI, без CLI (подтверждено). CUE4Parse
-через .NET остаётся инструментом сверки (точные оффсеты полей), но не
-основным путём для рутинного декода.
+`FModel.exe`/`UAssetGUI.exe` are GUI-only, no CLI (confirmed). CUE4Parse
+via .NET remains a cross-check tool (exact field offsets), but not the
+main path for routine decoding.
 
-Обнаружены 4 разные "формы" текстур — только часть из них реально плоско
-перерисовывается в Photoshop, часть (сканы мятого картона `ProtestScans`) —
-нечитаемый UV-атлас. Полная история, точные байтовые оффсеты и что делать
-дальше — `006_TEXTURES/README.md`.
+4 different "shapes" of textures were found — only some of them are
+actually flat and paintable in Photoshop; some (crumpled-cardboard scans,
+`ProtestScans`) are an unreadable UV atlas. The full history, exact byte
+offsets, and what to do next — `005_TEXTURES/README.md`.
 
-## `001_TOOLS/` — сторонние бинарники
+## `001_TOOLS/` — third-party binaries
 
-| Путь | Что это | Используется в проекте? |
+| Path | What it is | Used in the project? |
 |---|---|---|
-| `vgmstream/vgmstream-cli.exe` | **Надёжный декодер FSB5/"Custom Vorbis" FMOD напрямую из `.bank`** — то, чем реально пользуется FModel под капотом. Читает live-банк без извлечения, знает настоящий кодбук (не approximation), сам говорит правильное число каналов | Да, основной способ декодирования любого проблемного/нового Cinematics-семпла — см. "РЕШЕНО 2026-09-24" выше |
-| `repak/repak.exe` | Пак-тул (list/get/unpack/pack) для `~mods` | Да, основной инструмент деплоя текста/шрифтов |
-| `retoc/extracted/retoc.exe` | Генерация пустых IoStore-пар (`.utoc`/`.ucas`) | Да, `004_font_patch.py`/`003_build_and_deploy.py` |
-| `FModel/extracted/FModel.exe` | GUI-браузер/экспортёр ассетов игры (текстуры, шрифты, звук) | Да, вручную для сверки/экспорта, когда автоматика не справляется (см. грабли выше) |
-| `UAssetGUI/UAssetGUI.exe` | GUI-редактор `.uasset` | Разово, для разведки структуры |
-| `FMODBankTools/extracted_bms/bmsbank/quickbms.exe` + `bank.bms` | Скрипт для дампа FSB5-блобов из `.bank` (RIFF) | Использовался на раннем этапе; сейчас `bank_fsb5.py` делает то же средствами Python — quickbms не обязателен |
-| `FMODBankTools/extracted_fsbext/fsbext/fsbext.exe` | Экстрактор/ребилдер FSB5 (сырые Vorbis-пакеты + `.dat`-спека) | Только для честного round-trip ре-импорта; НЕ даёт напрямую играбельный `.ogg` (нет Ogg-фрейминга) |
-| `ProcessMonitor/Procmon*.exe` | Трассировка файловых операций Windows | Использовался один раз, чтобы подтвердить, что FMOD читает `.bank` напрямую в обход pak/IoStore |
-| `IOStorePackager/`, `UE4SS/`, `UEExtractor/`, `UnrealMappingsDumper/` | Разное для IoStore/модлоадеров | Не задействованы в текущем рабочем пайплайне, лежат про запас |
+| `vgmstream/vgmstream-cli.exe` | **Reliable decoder for FMOD's FSB5/"Custom Vorbis" directly from `.bank`** — what FModel itself actually uses under the hood. Reads the live bank without extraction, knows the real codebook (not an approximation), reports the correct channel count on its own | Yes, the main way to decode any problematic/new Cinematics sample — see "SOLVED 2026-09-24" above |
+| `repak/repak.exe` | Pak tool (list/get/unpack/pack) for `~mods` | Yes, the main deployment tool for text/fonts |
+| `retoc/extracted/retoc.exe` | Generates empty IoStore pairs (`.utoc`/`.ucas`) | Yes, `004_font_patch.py`/`003_build_and_deploy.py` |
+| `FModel/extracted/FModel.exe` | GUI browser/exporter for the game's assets (textures, fonts, audio) | Yes, used by hand for cross-checking/exporting when automation falls short (see gotchas above) |
+| `UAssetGUI/UAssetGUI.exe` | GUI `.uasset` editor | Used once, for exploring the structure |
+| `FMODBankTools/extracted_bms/bmsbank/quickbms.exe` + `bank.bms` | Script for dumping FSB5 blobs out of a `.bank` (RIFF) | Used early on; `bank_fsb5.py` now does the same thing in pure Python — quickbms is no longer required |
+| `FMODBankTools/extracted_fsbext/fsbext/fsbext.exe` | FSB5 extractor/rebuilder (raw Vorbis packets + `.dat` spec) | Only for a faithful round-trip re-import; does NOT directly produce a playable `.ogg` (no Ogg framing) |
+| `ProcessMonitor/Procmon*.exe` | Windows file-operation tracer | Used once, to confirm that FMOD reads `.bank` directly, bypassing pak/IoStore |
+| `IOStorePackager/`, `UE4SS/`, `UEExtractor/`, `UnrealMappingsDumper/` | Various IoStore/mod-loader tools | Not used in the current working pipeline, kept around just in case |
 
-## fsbankcl.exe (внешний, не в репо)
+## fsbankcl.exe (external, not in the repo)
 
-Официальный Vorbis-кодировщик из FMOD Engine SDK. Путь по умолчанию в
+The official Vorbis encoder from the FMOD Engine SDK. Default path in
 `005_splice_single_sample.py`:
 `C:\Program Files (x86)\FMOD SoundSystem\FMOD Studio API Windows\bin\fsbankcl.exe`
-— скачивается отдельно с fmod.com, не редистрибьютится.
+— downloaded separately from fmod.com, not redistributable.
 
-## Игра и бэкапы
+## The game and backups
 
-- Путь к игре: `002_TEXT/game_config.py::GAME_ROOT` (сейчас
-  `F:\Games\Townfall_GOG` — сменился 2026-10-15 при переходе на чистую
-  GOG-установку; до этого менялся дважды 2026-10-07 после переустановок.
-  Проверяй актуальность первым делом если что-то "не доходит" без ошибки).
-- Живые банки: `<GAME_ROOT>\Townfall\Content\FMOD\Banks\Desktop\*.bank`
-- **Эталонная (sha256-проверенная) ванильная копия банков:**
+- Game path: `002_TEXT/game_config.py::GAME_ROOT` (currently
+  `F:\Games\Townfall_GOG` — changed on 2026-10-15 when switching to a
+  clean GOG install; before that it changed twice on 2026-10-07 after
+  reinstalls. Check it's current first thing if something "isn't taking
+  effect" with no visible error).
+- Live banks: `<GAME_ROOT>\Townfall\Content\FMOD\Banks\Desktop\*.bank`
+- **Reference (sha256-verified) vanilla copy of the banks:**
   `F:\Games\Townfall_GOG\_VANILLA_BACKUP\{Cinematics_EN,Cinematics_JP,
-  Dialogue_EN,Dialogue_JP}.bank` + `MANIFEST_sha256.txt`. Это ЕДИНСТВЕННЫЙ
-  источник истины, который читает `007_replace_dub.py::restore_vanilla()`
-  перед каждым сплайсом. Если игра снова переедет/переустановится —
-  скопировать сюда свежие чистые банки и пересчитать манифест заново
-  ДО следующего сплайса (скрипт откажется работать без этой папки). При
-  переустановке сначала хэш-сравнить новые банки + `Dialoc_Base.dloc` со
-  старым манифестом/кэшем — если идентичны (как было при переходе на
-  GOG), весь прошлый перевод/дубляж переносится без переделки; процедура
-  целиком — `003_AUDIO/README.md`, раздел "Moving to a new game install".
-- Разовые бэкапы живого банка "перед этим конкретным запуском" (не
-  эталон, просто safety net) — `003_AUDIO/dub_test/backup_original_bank/`,
-  создаются автоматически каждым запуском `007_replace_dub.py`.
-  **Вычищено 2026-10-07** (~13 ГБ дублей состояния ванильного банка за
-  день отладки, уже полностью покрытые `_VANILLA_BACKUP` выше) — эта
-  папка снова начнёт накапливаться с нуля при следующих запусках, можно
-  периодически чистить так же, ничего из неё не является единственной
-  копией чего-либо.
+  Dialogue_EN,Dialogue_JP}.bank` + `MANIFEST_sha256.txt`. This is the ONE
+  source of truth that `007_replace_dub.py::restore_vanilla()` reads
+  before every splice. If the game moves/gets reinstalled again — copy
+  fresh clean banks here and recompute the manifest BEFORE the next
+  splice (the script refuses to run without this folder). On a reinstall,
+  first hash-compare the new banks + `Dialoc_Base.dloc` against the old
+  manifest/cache — if they're identical (as happened when moving to GOG),
+  all the previous translation/dub work carries over with no redo
+  needed; the full procedure is in `003_AUDIO/README.md`, section "Moving
+  to a new game install".
+- One-off backups of the live bank "right before this particular run"
+  (not the reference copy, just a safety net) —
+  `000_WORK/audio_bank_backups/backup_original_bank/`, created
+  automatically on every run of `007_replace_dub.py`.
+  **Cleared out on 2026-10-07** (~13GB of duplicate vanilla-bank snapshots
+  from a day of debugging, already fully covered by `_VANILLA_BACKUP`
+  above) — this folder will start accumulating again from scratch on
+  future runs, it's fine to clean it out periodically the same way,
+  nothing in it is the sole copy of anything.

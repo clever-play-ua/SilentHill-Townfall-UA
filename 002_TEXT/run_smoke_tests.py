@@ -24,6 +24,7 @@ from pathlib import Path
 from log import main_entrypoint
 
 HERE = Path(__file__).resolve().parent
+WORK_BUILD_DIR = HERE.parent / "000_WORK" / "build" / "text"
 PYTHON = sys.executable
 
 CHECKS = []           # list of (name, callable)
@@ -97,7 +98,7 @@ def _():
 
 @check("import output dloc is valid XML with real line count")
 def _():
-    out = HERE / "build" / "Dialoc_Base.dloc"
+    out = WORK_BUILD_DIR / "Dialoc_Base.dloc"
     assert out.exists()
     tree = ET.parse(out)
     lines = tree.getroot().findall(".//line")
@@ -108,7 +109,7 @@ def _():
 def _():
     # Guards the exact bug that shipped mod 0.4 with real Polish text once
     # (2026-09-23): a rebuild silently used the wrong slot with no error.
-    tree = ET.parse(HERE / "build" / "Dialoc_Base.dloc")
+    tree = ET.parse(WORK_BUILD_DIR / "Dialoc_Base.dloc")
     for line in tree.getroot().findall(".//line"):
         if line.find("locTag").text != "UI_Language_Polish":
             continue
@@ -125,7 +126,7 @@ def _():
 def _():
     result = run_script("002_import_json.py", "--target-language", "Russian")
     assert result.returncode == 0, result.stderr
-    tree = ET.parse(HERE / "build" / "Dialoc_Base.dloc")
+    tree = ET.parse(WORK_BUILD_DIR / "Dialoc_Base.dloc")
     touched = False
     for line in tree.getroot().findall(".//line"):
         if line.find("locTag").text != "UI_Language_Polish":

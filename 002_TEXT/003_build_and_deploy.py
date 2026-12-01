@@ -45,10 +45,11 @@ from log import main_entrypoint
 REPAK_EXE = PROJECT_ROOT / "001_TOOLS" / "repak" / "repak.exe"
 RETOC_EXE = PROJECT_ROOT / "001_TOOLS" / "retoc" / "extracted" / "retoc.exe"
 
-BUILD_DLOC = HERE / "build" / "Dialoc_Base.dloc"
-PAK_STAGING = HERE / "build" / "pak_staging"
-PACKAGED_DIR = HERE / "build" / "packaged"
-EMPTY_IOSTORE_STAGING = HERE / "build" / "empty_iostore_staging"
+WORK_BUILD_DIR = PROJECT_ROOT / "000_WORK" / "build" / "text"
+BUILD_DLOC = WORK_BUILD_DIR / "Dialoc_Base.dloc"
+PAK_STAGING = WORK_BUILD_DIR / "pak_staging"
+PACKAGED_DIR = WORK_BUILD_DIR / "packaged"
+EMPTY_IOSTORE_STAGING = WORK_BUILD_DIR / "empty_iostore_staging"
 
 # Bump this for every release. Everything else (MOD_NAME, RETIRED_MOD_NAMES
 # entry, 004_RELEASE folder name) derives from it - one place to edit.
@@ -217,7 +218,7 @@ def deploy(files: list[Path]) -> None:
                 existing.append(p)
     if existing:
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-        backup_dir = HERE / "build" / "backups" / ts
+        backup_dir = WORK_BUILD_DIR / "backups" / ts
         backup_dir.mkdir(parents=True, exist_ok=True)
         for f in existing:
             shutil.move(str(f), str(backup_dir / f.name))

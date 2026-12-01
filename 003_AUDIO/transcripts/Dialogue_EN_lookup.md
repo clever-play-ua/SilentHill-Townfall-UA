@@ -1,8 +1,8 @@
-# Dialogue_EN - таблица соответствия (порядок как в исходном Dialoc, по сюжету)
+# Dialogue_EN - lookup table (order matches the original Dialoc, story order)
 
-Всего строк: 828. Порядок - как в 002_TEXT/strings.json (авторский порядок разработчиков), не порядок звукового банка.
+Total rows: 828. Order matches 002_TEXT/strings.json (the developers' own authoring order), not the audio bank's order.
 
-| Переменная (locTag) | Audio ID | Файл | Текст (EN) |
+| Variable (locTag) | Audio ID | File | Text (EN) |
 |---|---|---|---|
 | Attack_Grunts_Line0 | 7c | 0762_7c.wav | Urgh |
 | Attack_Grunts_Line1 | 7d | 0763_7d.wav | Urgh |

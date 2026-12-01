@@ -38,7 +38,7 @@ sanity-check it (real FModel export) before trusting it for anything
 downstream (dubbing, transcription).
 
 Usage:
-    python 008_bulk_extract_bank.py --bank "<path>\\Cinematics_EN.bank" --out-dir ..\\..\\005_WORK\\temp\\cinematics_en --table ..\\..\\005_WORK\\cinematics_en_index.md --label EN
+    python 008_bulk_extract_bank.py --bank "<path>\\Cinematics_EN.bank" --out-dir ..\\..\\000_WORK\\audio_extraction_dump\\cinematics_en --table ..\\..\\003_AUDIO\\transcripts\\cinematics_en_index.md --label EN
 """
 import argparse
 import subprocess

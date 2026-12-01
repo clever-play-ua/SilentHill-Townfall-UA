@@ -84,7 +84,7 @@ extract_mod = import_module("006_extract_line")
 from game_config import GAME_ROOT, check as check_game_config  # noqa: E402
 
 DEFAULT_BANK = GAME_ROOT / "Townfall" / "Content" / "FMOD" / "Banks" / "Desktop" / "Cinematics_EN.bank"
-BACKUP_DIR = HERE.parent / "dub_test" / "backup_original_bank"
+BACKUP_DIR = HERE.parent.parent / "000_WORK" / "audio_bank_backups" / "backup_original_bank"
 VANILLA_BACKUP_DIR = GAME_ROOT / "_VANILLA_BACKUP"
 
 
@@ -289,8 +289,8 @@ def replace_dub(bank_path: Path, jobs: list[tuple[str, Path]],
             raise FileNotFoundError(f"--source-wav {source_wav} (for {sample_name}) does not exist")
 
     n = len(jobs)
-    tmp_dir = HERE / "build_tmp"
-    tmp_dir.mkdir(exist_ok=True)
+    tmp_dir = HERE.parent.parent / "000_WORK" / "audio_splice_build_tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
 
     backup_name = f"{bank_path.stem}.{datetime.now().strftime('%Y%m%d_%H%M%S')}{bank_path.suffix}"
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)

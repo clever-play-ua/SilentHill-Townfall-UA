@@ -293,7 +293,7 @@ without guessing.
 three-way comparison so the EN/JP/UA content for this exact line could be
 heard side by side, no ambiguity:
 ```
-003_AUDIO/dub_test/honest_3way_test/
+000_WORK/audio_bank_backups/honest_3way_test/ (was dub_test/honest_3way_test/ at the time, long since cleaned up)
 ├── 1_EN_from_backup.wav              (English, from Cinematics_EN.bank.original)
 ├── 2_JP_from_bank.wav                (Japanese, same backup bank's JP stem)
 └── 3_UA_currently_in_live_game.wav   (Ukrainian, byte-proven identical to the live deployed bank's sample)

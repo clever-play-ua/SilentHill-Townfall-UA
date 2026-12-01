@@ -3,7 +3,7 @@
 // Exports Townfall textures (and optionally full meshes+materials as glTF)
 // straight from the live game's Paks/IoStore containers, using the real
 // CUE4Parse library (the same one FModel itself is built on) via NuGet -
-// not a hand-rolled parser. See 006_TEXTURES/README.md for why this exists
+// not a hand-rolled parser. See 005_TEXTURES/README.md for why this exists
 // and what was tried before landing here.
 //
 // Usage:

@@ -1,10 +1,10 @@
-# Cinematics — сводная таблица (EN + JP)
+# Cinematics — combined table (EN + JP)
 
-Всего уникальных сэмплов: 236. WAV лежат в 005_WORK/temp/dialogue_en и dialogue_jp.
+Total unique samples: 236. WAVs live in 000_WORK/audio_extraction_dump/dialogue_en and dialogue_jp.
 
-8 файлов (EN+JP, одни и те же имена) падают на первом же Vorbis-пакете при любом числе каналов - нужен ручной экспорт через FModel, не подбор параметров.
+8 files (EN+JP, same names) fail on the very first Vorbis packet regardless of channel count - needs a manual export via FModel, not parameter tweaking.
 
-| № | Файл | Тип | EN | JP | Статус |
+| No. | File | Type | EN | JP | Status |
 |---|---|---|---|---|---|
 | 0001 | 4k_m12_pip | other | 0:00.10 | 0:00.10 | ok |
 | 0002 | ApproachingThePit_20_MX | MX | 1:26.72 | 1:26.72 | ok |
@@ -21,8 +21,8 @@
 | 0013 | BeingRichard_71_DX_JP | other | - | 1:15.02 | ok |
 | 0014 | BeingZoe_20_MX | MX | 1:09.94 | 1:09.94 | ok |
 | 0015 | BeingZoe_714_SFX | SFX | 1:09.94 | 1:09.94 | ok |
-| 0016 | BeingZoe_71_DX | DX | 1:09.94 | - | СЛОМАН (нужен FModel) |
-| 0017 | BeingZoe_71_DX_JP | other | - | 1:09.94 | СЛОМАН (нужен FModel) |
+| 0016 | BeingZoe_71_DX | DX | 1:09.94 | - | BROKEN (needs FModel) |
+| 0017 | BeingZoe_71_DX_JP | other | - | 1:09.94 | BROKEN (needs FModel) |
 | 0018 | ClimbingDownToTheOtherworld_20_MX | MX | 0:57.70 | 0:57.70 | ok |
 | 0019 | ClimbingDownToTheOtherworld_714_SFX | SFX | 0:57.70 | 0:57.70 | ok |
 | 0020 | ClimbingDownToTheOtherworld_71_DX | DX | 0:57.70 | - | ok |
@@ -47,8 +47,8 @@
 | 0039 | DiscoveringZoe_71_DX_JP | other | - | 2:35.94 | ok |
 | 0040 | ElevatorEscape_20_MX | MX | 0:41.98 | 0:41.98 | ok |
 | 0041 | ElevatorEscape_714_SFX | SFX | 0:24.23 | 0:24.23 | ok |
-| 0042 | ElevatorEscape_71_DX | DX | 0:45.94 | - | СЛОМАН (нужен FModel) |
-| 0043 | ElevatorEscape_71_DX_JP | other | - | 0:45.94 | СЛОМАН (нужен FModel) |
+| 0042 | ElevatorEscape_71_DX | DX | 0:45.94 | - | BROKEN (needs FModel) |
+| 0043 | ElevatorEscape_71_DX_JP | other | - | 0:45.94 | BROKEN (needs FModel) |
 | 0044 | EndingA_Justice_20_MX | MX | 2:47.60 | 2:47.60 | ok |
 | 0045 | EndingA_Justice_714_SFX | SFX | 2:47.60 | 2:47.60 | ok |
 | 0046 | EndingA_Justice_71_DX | DX | 2:47.60 | - | ok |
@@ -103,8 +103,8 @@
 | 0095 | FindingYourself_71_DX_JP | other | - | 1:05.07 | ok |
 | 0096 | FromInside_20_MX | MX | 2:15.71 | 2:15.71 | ok |
 | 0097 | FromInside_714_SFX | SFX | 2:15.71 | 2:15.71 | ok |
-| 0098 | FromInside_71_DX | DX | 2:15.71 | - | СЛОМАН (нужен FModel) |
-| 0099 | FromInside_71_DX_JP | other | - | 2:15.71 | СЛОМАН (нужен FModel) |
+| 0098 | FromInside_71_DX | DX | 2:15.71 | - | BROKEN (needs FModel) |
+| 0099 | FromInside_71_DX_JP | other | - | 2:15.71 | BROKEN (needs FModel) |
 | 0100 | GivingUp_20_MX | MX | 1:08.28 | 1:08.28 | ok |
 | 0101 | GivingUp_714_SFX_V2 | other | 1:08.28 | 1:08.28 | ok |
 | 0102 | GivingUp_71_DX | DX | 1:08.28 | - | ok |
@@ -126,8 +126,8 @@
 | 0118 | IntroFlyover_71_DX_JP | other | - | 1:20.79 | ok |
 | 0119 | LungerReveal_20_MX | MX | 0:29.71 | 0:29.71 | ok |
 | 0120 | LungerReveal_714_SFX | SFX | 0:29.71 | 0:29.71 | ok |
-| 0121 | LungerReveal_71_DX | DX | 0:29.71 | - | СЛОМАН (нужен FModel) |
-| 0122 | LungerReveal_71_DX_JP | other | - | 0:29.71 | СЛОМАН (нужен FModel) |
+| 0121 | LungerReveal_71_DX | DX | 0:29.71 | - | BROKEN (needs FModel) |
+| 0122 | LungerReveal_71_DX_JP | other | - | 0:29.71 | BROKEN (needs FModel) |
 | 0123 | MakingADeal_20_MX | MX | 5:17.66 | 5:17.66 | ok |
 | 0124 | MakingADeal_714_SFX | SFX | 5:17.66 | 5:17.66 | ok |
 | 0125 | MakingADeal_71_DX | DX | 5:17.66 | - | ok |
@@ -138,14 +138,14 @@
 | 0130 | MeetingTheCollapse_71_DX | DX | 1:29.53 | - | ok |
 | 0131 | MeetingTheMan_20_MX | MX | 2:15.56 | 2:15.56 | ok |
 | 0132 | MeetingTheMan_714_SFX | SFX | 2:15.56 | 2:15.56 | ok |
-| 0133 | MeetingTheMan_71_DX | DX | 2:15.56 | - | СЛОМАН (нужен FModel) |
-| 0134 | MeetingTheMan_71_DX_JP | other | - | 2:15.56 | СЛОМАН (нужен FModel) |
+| 0133 | MeetingTheMan_71_DX | DX | 2:15.56 | - | BROKEN (needs FModel) |
+| 0134 | MeetingTheMan_71_DX_JP | other | - | 2:15.56 | BROKEN (needs FModel) |
 | 0135 | Mission6_INT_Window_Open_Climb_Through_IN | other | 0:05.47 | 0:05.47 | ok |
 | 0136 | Mission6_INT_Window_Open_Climb_Through_OUT | other | 0:07.70 | 0:07.70 | ok |
 | 0137 | OpeningTheTransplantBox_20_MX | MX | 0:51.16 | 0:51.16 | ok |
 | 0138 | OpeningTheTransplantBox_714_SFX | SFX | 0:51.16 | 0:51.16 | ok |
-| 0139 | OpeningTheTransplantBox_71_DX | DX | 0:51.16 | - | СЛОМАН (нужен FModel) |
-| 0140 | OpeningTheTransplantBox_71_DX_JP | other | - | 0:51.16 | СЛОМАН (нужен FModel) |
+| 0139 | OpeningTheTransplantBox_71_DX | DX | 0:51.16 | - | BROKEN (needs FModel) |
+| 0140 | OpeningTheTransplantBox_71_DX_JP | other | - | 0:51.16 | BROKEN (needs FModel) |
 | 0141 | PLYR_HAP_Hiding_Storm_Door_Close_01 | other | 0:00.32 | 0:00.32 | ok |
 | 0142 | PLYR_HAP_Hiding_Storm_Door_Open_01 | other | 0:00.57 | 0:00.57 | ok |
 | 0143 | PLYR_HAP_Sorrowful_Escape_First_Grab_01 | other | 0:00.39 | 0:00.39 | ok |
@@ -209,8 +209,8 @@
 | 0201 | SimonAndRichardFinallyTalk_71_DX_JP | other | - | 3:04.73 | ok |
 | 0202 | TooLate_20_MX | MX | 3:11.64 | 3:11.64 | ok |
 | 0203 | TooLate_714_SFX | SFX | 3:11.64 | 3:11.64 | ok |
-| 0204 | TooLate_71_DX | DX | 3:11.64 | - | СЛОМАН (нужен FModel) |
-| 0205 | TooLate_71_DX_JP | other | - | 3:11.64 | СЛОМАН (нужен FModel) |
+| 0204 | TooLate_71_DX | DX | 3:11.64 | - | BROKEN (needs FModel) |
+| 0205 | TooLate_71_DX_JP | other | - | 3:11.64 | BROKEN (needs FModel) |
 | 0206 | TownIsGone_20_MX | MX | 1:39.72 | 1:39.72 | ok |
 | 0207 | TownIsGone_714_SFX | SFX | 1:39.72 | 1:39.72 | ok |
 | 0208 | TownIsGone_71_DX | DX | 1:39.72 | - | ok |
@@ -228,8 +228,8 @@
 | 0220 | TryingMrStewartsDoor_71_DX_JP | other | - | 0:23.84 | ok |
 | 0221 | WakeUp2_20_MX | MX | 1:38.99 | 1:38.99 | ok |
 | 0222 | WakeUp2_714_SFX | SFX | 1:38.99 | 1:38.99 | ok |
-| 0223 | WakeUp2_71_DX | DX | 1:38.99 | - | СЛОМАН (нужен FModel) |
-| 0224 | WakeUp2_71_DX_JP | other | - | 1:38.99 | СЛОМАН (нужен FModel) |
+| 0223 | WakeUp2_71_DX | DX | 1:38.99 | - | BROKEN (needs FModel) |
+| 0224 | WakeUp2_71_DX_JP | other | - | 1:38.99 | BROKEN (needs FModel) |
 | 0225 | WakeUp_20_MX | MX | 1:52.68 | 1:52.68 | ok |
 | 0226 | WakeUp_714_SFX | SFX | 1:52.68 | 1:52.68 | ok |
 | 0227 | WakeUp_71_DX | DX | 1:52.68 | - | ok |

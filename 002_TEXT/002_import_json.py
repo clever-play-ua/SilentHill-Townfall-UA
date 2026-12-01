@@ -84,7 +84,7 @@ from log import main_entrypoint
 HERE = Path(__file__).resolve().parent
 SOURCE_DLOC = HERE / "source" / "Dialoc_Base_ORIGINAL.dloc"
 INPUT_JSON = HERE / "strings.json"
-BUILD_DIR = HERE / "build"
+BUILD_DIR = HERE.parent / "000_WORK" / "build" / "text"
 OUTPUT_DLOC = BUILD_DIR / "Dialoc_Base.dloc"
 
 # translatedText <language> value -> UI_Language_<suffix> locTag suffix.
