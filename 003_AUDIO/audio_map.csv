@@ -1,0 +1,815 @@
+lineID,locTag,speaker,directedAt,audioLength_ms,EN_reference_text
+1094,Zoes_Journey_To_Medical_9,Zoe,,911,Mr. Stewart?
+1095,Zoes_Journey_To_Medical_15,Zoe,,3238,Oh my God. What was that!
+1096,Revealing_Mr_Stewart_Line2,Zoe,Mr.Stewart,1294,...Mr. Stewart?
+1097,Observable_Dialogues_MrStewartMedication,Zoe,,938,These are all empty...
+109b,DrGlenn_StageIntros_Stage0,Dr Glenn (Automated Line),Zoe,5467,You have reached the office of Dr. Glenn. Please select from the following options using your keypad.
+109d,DrGlenn_Stage0_Options_Line1,Dr Glenn (Automated Line),Zoe,4873,"If you are an existing patient, and wish to arrange an appointment, please press 1."
+109e,DrGlenn_Stage0_Options_Line2,Dr Glenn (Automated Line),Zoe,3220,"If you are a recent referral, please press 2."
+109f,DrGlenn_Stage0_Options_Line3,Dr Glenn (Automated Line),Zoe,2702,"If you are Zoe Ellis, press 3."
+10a0,DrGlenn_StageIntros_Stage1,Dr Glenn (Automated Line),Zoe,3201,Please state your role within the St. Amelia Health Service.
+10a1,DrGlenn_StageIntros_Stage2,Dr Glenn (Automated Line),Zoe,4367,"On arriving at the Stewart Residence, how would you describe your patient's condition?"
+10a2,DrGlenn_StageIntros_Stage3,Dr Glenn (Automated Line),Zoe,2716,Who is to blame for the death of Mr. Stewart?
+10a5,DrGlenn_StageFails_Stage0,Dr Glenn (Automated Line),Zoe,4237,"Don't pretend you are a patient Zoe, please try again."
+10a6,DrGlenn_StageFails_Stage1,Dr Glenn (Automated Line),Zoe,3582,"Well that's just not true, please try again."
+10a7,DrGlenn_StageFails_Stage2_1,Dr Glenn (Automated Line),Zoe,6415,"Well as expected, it sounds like your diagnosis skills are severely lacking. Try again."
+10a8,DrGlenn_StageFails_Stage2_3,Dr Glenn (Automated Line),Zoe,5634,If you want to work in this profession you need to make a call. There is no room for uncertainty.
+10a9,DrGlenn_Complete_Line0,Dr Glenn (Automated Line),Zoe,21215,Pathetic really. We expect better than that. All of us do.#nl#Anyway... We need all the help we can get I suppose.#nl#Report to surgery now... I'll open the gate. Don't waste any more time.
+10ab,DrGlenn_Stage1_Options_Line0,Dr Glenn (Automated Line),Zoe,3290,"If you are a qualified Doctor, please press 1."
+10ac,DrGlenn_Stage1_Options_Line1,Dr Glenn (Automated Line),Zoe,2968,"If you are just a nurse, please press 2."
+10ae,DrGlenn_Stage2_Options_Line0,Dr Glenn (Automated Line),Zoe,3896,"If he was in a healthy & stable condition, press 1."
+10af,DrGlenn_Stage2_Options_Line1,Dr Glenn (Automated Line),Zoe,2416,"If he died from neglect, press 2."
+10b0,DrGlenn_Stage2_Options_Line2,Dr Glenn (Automated Line),Zoe,2960,"If you are unsure, press 3."
+10b2,DrGlenn_Stage3_Options_Line0,Dr Glenn (Automated Line),Zoe,2562,If you were to blame. press 1.
+10b8,DrGlenn_Stage0_Options_Line4,Dr Glenn (Automated Line),,2267,"To repeat those options, press Star."
+10b9,DrGlenn_Stage1_Options_Line2,Dr Glenn (Automated Line),Zoe,4110,"If you really need me to repeat those options, press Star."
+10ba,DrGlenn_Stage2_Options_Line3,Dr Glenn (Automated Line),Zoe,2071,"To repeat, press Star."
+10bb,DrGlenn_Stage3_Options_Line1,Dr Glenn (Automated Line),Zoe,3676,"If you need me to repeat the obvious, press Star."
+10c5,Zoes_Journey_To_Medical_13,Zoe,,2576,The back door was open. Is everything ok?
+10d4,Town_Square_Introduction_Line0,Protest Leader,,2199,We won't let that happen. We can't.
+10d5,Town_Square_Introduction_Line1,Protest Leader,,4619,"We will show them the TRUTH. Of who we are, what we've seen, and what they've put us through!!"
+10d7,Cold_Open_10,Simon,,1028,Oh my god... 
+10f3,Revealing_Mr_Stewart_Line1,Zoe,Mr.Stewart,1981,I'm sorry I couldn't make it before...
+111e,Opening_the_Organ_Transplant_Box_Line0,Simon,,2011,Shorefront Family Clinic...
+1120,Jessica_White_Line0,Jessica White,,20142,"Hi, you've reached Jess. I'm obviously out a lot at the moment but leave a message and I'll call back...#nl#(sigh)#nl#Zoe, if you hear this... please leave a message or come to the house to see me. I'm at 21 Farrow Street. We found your medical kit in the park. I need to know you're safe - I'm worried sick."
+1125,Pharmacy_Message_Line0,Pharmacist,,12250,"This is a message for Nurse Ellis; We've got a prescription here signed by you but I don't think it's right. If you could stop by the Pharmacy on Main Street as soon as you can, that would be very helpful. Thank you."
+1138,Return_To_Clinic_Line0,Zoe,,8643,Come back to me Simon. Show me you understand. Just give me a sign.
+1150,Zoes_Call_To_Simon_TUNED_Line0,Unknown Voice Zoe,,26683,Simon... listen to me: You can't stay in this room forever.#nl#I can't stay in this room forever.#nl#You have some very important work to do.#nl#I know this is going to be hard... but you have to come back to me.
+1152,HaldaneHotel_Lock_TUNED_Line0,Unknown Voice Zoe,,15436,Come back to me.#nl#Let me leave here.#nl#I can't do this much longer.#nl#Let me go home.#nl#Let me go home.
+1166,Zoes House_2,Simon,,5653,There it is. The house in the signal.
+1172,Searching_for_Zoe_4,Simon,,4289,Ok... Shorefront Family Clinic...
+1180,PLACEHOLDER_TUNED_Line,Richard,,4099,This is a placeholder line for a tuned CRTV signal
+119f,IntroCutscene_Line0,Unknown Voice Richard,Simon,1500,"Hey, Simon."
+11a4,Zoes_Journey_To_Medical_10,Zoe,,2155,I should maybe try the back door.
+11a5,Otherworld_Escape_3,Simon,,6337,Oh god... I gotta get out of here.
+11a8,Town_Square_Introduction_Line2,Simon,Simon,885,This isn't right...
+11aa,Saving_Yourself_Line0,Simon,,1943,"Come on, come on, come on..."
+11ab,Saving_Yourself_Line1,Unknown Voice Richard,Simon,5862,Hey Simon. Thanks for returning my call.
+11ac,Saving_Yourself_Line2,Simon,Unknown,1997,"Hey, uh... "
+11ad,Saving_Yourself_Line3,Unknown Voice Richard,Simon,12260,I know that must have been... a very difficult thing for you to do. [Static]
+11ae,Saving_Yourself_Line4,Simon,Unknown,4683,Hello? I can't... I can't hear you - say again?
+11af,Saving_Yourself_Line5,Unknown Voice Richard,Simon,8105,"First I want to assure you that we're gonna do everything we can to... protect you, going forward."
+11b0,Saving_Yourself_Line6,Simon,Unknown,1409,What do you need me to do?
+126a,Richard_and_Clara_Tower_1,Simon,,853,Clara Tower...
+1278,Inside_Clara_Tower_3,Simon,,3323,(Sigh) I need an access card to call the elevator.
+127f,Answer_1_Message_Ends,Answer Machine,Unknown,1350,End of messages.
+128e,Simon_Is_Too_Late_Line0,Simon,Richard,561,Richard?
+128f,Simon_Is_Too_Late_Line1,Simon,,1377,(Sigh) God damnit...
+12b5,Zoe_Simon_Is_Too_Late_Line0,Simon,Zoe,524,Zoe?
+12b6,Zoe_Simon_Is_Too_Late_Line1,Zoe,Simon,2593,"Simon, are you there?"
+12b7,Zoe_Simon_Is_Too_Late_Line2,Zoe,Simon,3240,Simon... Please say something.
+12b8,Zoe_Simon_Is_Too_Late_Line3,Simon,Zoe,1133,H... hello?!
+12b9,Zoe_Simon_Is_Too_Late_Line4,Zoe,Simon,3015,Oh thank god... I thought I'd lost you.
+12ba,Zoe_Simon_Is_Too_Late_Line5,Simon,Zoe,4867,"Zoe, where are you?? H... how are you doing this?"
+12bb,Zoe_Simon_Is_Too_Late_Line6,Zoe,Simon,5400,I'm... I'm not sure what's happening right now.
+12bc,Zoe_Simon_Is_Too_Late_Line7,Simon,Zoe,817,Are you ok?
+12bd,Zoe_Simon_Is_Too_Late_Line8,Zoe,Simon,8060,I'm still in the room I think. It's hard to tell. I've never seen it like this.
+12be,Zoe_Simon_Is_Too_Late_Line9,Zoe,Simon,1005,"Where did you go, Simon?"
+12bf,Zoe_Simon_Is_Too_Late_Line10,Simon,Zoe,8655,I woke up in the water again. But this time it's different. A place called Clara Woods.
+12c0,Zoe_Simon_Is_Too_Late_Line11,Zoe,Simon,2307,Clara Woods. You're at the tower.
+12c1,Zoe_Simon_Is_Too_Late_Line12,Simon,Zoe,11578,"There was someone here. He reached out to me. Said that I should meet him at the tower to fix things, but I just got to him and... he's gone."
+12c2,Zoe_Simon_Is_Too_Late_Line13,Zoe,Simon,1191,Do you know what's inside?
+12c3,Zoe_Simon_Is_Too_Late_Line14,Simon,Zoe,2556,I'm not sure. I think it's on the top floor.
+12c4,Zoe_Simon_Is_Too_Late_Line15,Zoe,Simon,9696,Then you know what you have to do. But be careful. They're all...  so angry.#nl#
+12c5,Zoe_Simon_Is_Too_Late_Line16,Simon,Zoe,4343,Yeah... Yeah ok.
+12cd,Town_Is_Gone_New_Line1,Simon,,559,What?
+12ce,Town_Is_Gone_New_Line2,Simon,,4011,I... I don't understand...
+12cf,Town_Is_Gone_New_Line3,Simon,,4868,Shit!
+12d1,Entering_Clara_Woods_Line0,Simon,,2234,What the hell is this place...
+12d2,Journey_To_Clara_Woods_4,Simon,,5456,Shit... [Out of breath] They aren't all dead...
+12d7,Richard_Entering_Clara_Woods_Line0,Richard,Simon,12441,"Simon, I need.... [static] Answer the phone Simon. It's time to talk.#nl#"
+12d8,Journey_To_Clara_Woods_5,Simon,,2104,Built by the CEG Family...
+12df,Inside_Clara_Tower_1,Simon,,1440,This should help...
+1337,Dining_Table_Paperwork_TUNED_Line0,Richard,,15167,"Brian, you've known me for what, 15 years? And in all that time I have been nothing but loyal to you, and to the company. I know things are tough, but all that I'm asking from you right now is some trust."
+1338,Dining_Table_Paperwork_TUNED_Line1,Brian Morris,,1733,"Richard, you know-"
+1339,Dining_Table_Paperwork_TUNED_Line2,Richard,,3145,I just need one file.
+133a,Dining_Table_Paperwork_TUNED_Line3,Brian Morris,,10133,"I know, and I'm sorry, I am, but I can't just give you access to these files Richard. There would have to be a good reason to provide you with-"
+133b,Dining_Table_Paperwork_TUNED_Line4,Richard,,2633,This isn't a good enough reason for you? Really?
+1360,Wake_Up_Line4,Simon,,12353,[Exertion]
+1361,Wake_Up_Line2,Simon,,13527,[In pain]
+1368,Zoes House_1,Simon,,493,Zoe?
+136e,Being_Zoe_Line0,Zoe,,1060,(Sigh)
+1371,Searching_for_Zoe_13,Simon,,4361,God damnit... (exhales)
+1372,Searching_for_Zoe_14,Simon,,1255,Something doesn't feel right.
+1374,Observable_Dialogues_Water_Boil_Notice,Zoe,,2188,I wonder how long this is gonna go on for.
+1378,Zoes_Journey_To_Medical_6,Zoe,,4564,Jane Chalmers. She was well loved.
+137d,DrGlenn_ZoeReacts_Line0,Zoe,,467,What??
+137e,DrGlenn_ZoeReacts_Line1,Zoe,,11989,[Upset breaths]
+137f,DrGlenn_ZoeReacts_Line2,Zoe,,1020,No...
+1380,DrGlenn_ZoeReacts_Line3,Zoe,,5041,"No, I... I wasn't..."
+1388,Accepting_The_Gift_Line1,Simon,,3651,Shit... 
+1389,Simons_Journey_To_Medical_1,Simon,,8343,"Ok... ok. ""Find her"". Medical Centre."
+1391,Simons_Journey_To_Medical_4,Simon,,830,Fuck...
+1392,Accepting_The_Gift_Line0,Simon,,2156,(Sigh) Ok...
+1395,Returning_To_Simon_ALT_Line1,Zoe,Simon,1317,What are you doing here?
+1396,Returning_To_Simon_ALT_Line2,Simon,Zoe,3322,Zoe... I don't know what-
+1397,Returning_To_Simon_ALT_Line3,Zoe,Simon,3670,You shouldn't have come back. 
+1398,Returning_To_Simon_ALT_Line4,Simon,Zoe,4829,I don't understand - I heard your voice. You told me to come back to you.
+139a,Zoes_Journey_To_Medical_16,Zoe,,599,What was that?!
+139d,Returning_To_Simon_ALT_Line5,Simon,Zoe,4453,"Zoe, wait, please. I need to know what's in that room."
+139e,Returning_To_Simon_ALT_Line6,Richard,Simon,3938,"Simon, can you hear this? It's Richard."
+139f,Returning_To_Simon_ALT_Line7,Richard,Simon,7135,I'm glad you came back. I know that must have been... a very difficult thing for you to do.
+13a0,Returning_To_Simon_ALT_Line8,Richard,Simon,10357,"Listen. If you can hear this, you need to get to her. If you can do that, then..."
+13a1,Returning_To_Simon_ALT_Line9,Richard,Simon,6100,It's... tough going here. I've left something for you in the town square. It should help.
+13a2,Returning_To_Simon_ALT_Line10,Richard,Simon,4347,Follow her to the Medical Centre.#nl#That's where she's going.
+13a3,Simons_Journey_To_Medical_0,Simon,,1425,What the hell is going on?
+13a4,Simons_Journey_To_Medical_6,Simon,,1096,Looks like she went this way.
+13a8,Simons_Journey_To_Medical_15,Simon,Zoe,2565,Zoe... Zoe!
+13a9,Simons_Journey_To_Medical_16,Simon,,530,Shit...
+13b0,Zoes_Journey_To_Medical_22,Zoe,,1236,Oh god.
+13b7,Richard_Tower_Exterior_Line3,Richard,,1912,"Not going to be that simple, is it..."
+13bd,Richard_Tower_Exterior_Line9,Richard,,5448,"That's it... (Sigh) Dammit, what now?"
+13c1,Richard_Tower_Exterior_Line13,Richard,,1781,That doesn't sound good.
+13c3,Richard_Tower_Exterior_Line14,Richard,,2179,[Exertion]
+13ce,Richard_Tower_Exterior_Line23,Richard,,1314,Here we go... 
+13cf,Richard_Tower_Exterior_Line24,Richard,,2981,Good good. Elevator is on.
+13e1,Seam_Tear_Line8,Mags,Douglas,3135,What's going on? You boys ok?
+13e2,Seam_Tear_Line9,Douglas,Mags,4792,It's S.W.D.P. - the whole thing is on fire. Spillage on fire too.
+13e3,Seam_Tear_Line10,Mags,Douglas,4744,Oh my god Douglas. You keep your distance. Have you called it in?
+13e4,Seam_Tear_Line11,Douglas,Mags,10975,"Aye, I've radioed the coastguard and they know. I'm not sure what one boat is going to do here though.#nl#Listen - go through my phone book and call everyone with a boat - they need to get out here right now."
+13e9,Seam_Tear_Line3,Worker,Boss,3383,What the fuck is going on?
+13ea,Seam_Tear_Line4,Boss,Worker,4283,Do you not hear the alarm? I don't know what it is but-
+13ee,Seam_Tear_Line6,Comms Officer,,5100,"PSV to S.W.D.P., do you read me?"
+13f7,Seam_Tear_Line13,Worker 2,Worker 1,3600,It's not releasing. How far are we down? 
+13f8,Seam_Tear_Line14,Worker 3,Worker 2,2317,Not far enough...
+13f9,Seam_Tear_Line15,Worker 2,Worker 3,3850,I can't get it to dis-engage from the davit. The release hook is jammed.
+13fa,Seam_Tear_Line16,Worker 3,Worker 2,2150,Pull the hydrostatic link.
+13fb,Seam_Tear_Line17,Worker 2,Worker 3,3783,I'm trying - it's not budging!
+13fc,Seam_Tear_Line18,Worker 1,Worker 2,4283,Get us in the fucking water!!
+13fd,Seam_Tear_Line19,Worker 2,Worker 1,4167,I don't know how the fucking thing works OK?! We've never tested it!!
+1404,Seam_Tear_Line21,Douglas,Scott,5300,Get closer! Keep your eyes peeled for them in the water. 
+1405,Seam_Tear_Line22,Scott,Douglas,4192,This stuff is sticking to the hull - it's going to knacker the engine.
+1406,Seam_Tear_Line23,Fisherman 1,Douglas,4050,What are they doing? Why are they just jumping???
+1407,Seam_Tear_Line24,Douglas,Scott,6517,"Get as close as you can, we can try to pull them out when they land."
+1408,Seam_Tear_Line25,Scott,Douglas,4939,We're not going any closer! We can't rescue anyone if we're fucking dead too!
+1409,Seam_Tear_Line26,Douglas,Scott,2300,We can't leave them!
+140e,Seam_Tear_Line27,Deck Worker 1,,4767,The helicopter - why won't he land? Why won't he fucking land?!
+140f,Seam_Tear_Line28,Unknown Voice 2,,3532,There's nothing left to land on. It's coming down.
+1411,Seam_Pull_Void_Line1,Simon,,1098,[Nervous exhale]
+1466,Seeing_the_Flare_TUNED_Line0,Scott,,2655,"Doug, are you there? Pick up."
+1468,Seeing_the_Flare_TUNED_Line1,Douglas,,2333,Aye I'm here. What's up?
+1469,Seeing_the_Flare_TUNED_Line2,Scott,,6736,Can you look out from the front window - South West - I can see something on the horizon. You'll get a better view up there.
+146a,Seeing_the_Flare_TUNED_Line3,Douglas,,5667,Aye hang on...  #nl#There's a glow - what is that?#nl#
+146b,Seeing_the_Flare_TUNED_Line4,Scott,,4871,Could be a fire. A ship maybe? We should go check it out. Is it far out?
+146c,Seeing_the_Flare_TUNED_Line5,Douglas,,7733,"Too dark to tell - the horizon line is about 3 miles, but that'd be a fucking big fire. "
+146d,Seeing_the_Flare_TUNED_Line6,Scott,,2399,"I'll get the boat ready, give me 5 minutes to-"
+146e,Seeing_the_Flare_TUNED_Line7,Douglas,,3200,There! Signal Flare! 
+146f,Seeing_the_Flare_TUNED_Line8,Scott,,4413,Shit... who is that? S.W.D.P.???
+1470,Seeing_the_Flare_TUNED_Line9,Douglas,,3433,"Ok I'm coming down, we'll radio Coast Guard on the way. "
+1472,Seam_Pull_Void_Line2,Simon,,2790,I didn't cause this.
+1473,Seam_Pull_Void_Line3,Zoe,Simon,6975,"No, you didn't. But you carry it with you. In the back of your hand."
+1474,Seam_Pull_Void_Line4,Simon,,4683,[Breathing out]
+14ab,Simons_Journey_To_Medical_18,Simon,,1543,What the hell happened here...
+14ac,Otherworld_Rig_2_1,Simon,,1421,Ah god damn it.
+14ae,Meeting_Zoe_Line0,Simon,Zoe,4527,Zoe? I'm sorry... I...
+14af,Meeting_Zoe_Line1,Simon,Zoe,6546,That... signal I saw. You... you operated on me?
+14b0,Meeting_Zoe_Line2,Zoe,Simon,863,I saved you.
+14b1,Meeting_Zoe_Line3,Simon,Zoe,3207,I'm sorry... I... I don't remember any of this.
+14b2,Meeting_Zoe_Line4,Zoe,Simon,810,You wouldn't.
+14b3,Meeting_Zoe_Line5,Zoe,Simon,8507,"You came here unconscious, and you left here unconscious. As far as you were concerned, you were never here."
+14b4,Meeting_Zoe_Line6,Zoe,Simon,15107,I did what I could. I kept you stable. And I stayed by your side here for 5 days while we waited for an uplift to get you back to the mainland. So you could get the help I... we couldn't provide.
+14b7,Meeting_Zoe_Line9,Zoe,Simon,11378,"There were so many people coming in at once, you were just one of them. We kept you alive, here in the hotel, where it was still clean. "
+14b8,Meeting_Zoe_Line10,Zoe,Simon,10057,"You needed more help than we could give you here.#nl##nl#""The only survivor of S.W.D.P."""
+14b9,Meeting_Zoe_Line11,Zoe,Simon,9067,...And now you've come back. And now I'm back.
+14ba,Meeting_Zoe_Line12,Simon,Zoe,11323,I don't... I don't know what to say. I didn't plan to...#nl##nl#I just woke up here. In the water.
+14bb,Meeting_Zoe_Line13,Simon,Zoe,3608,I don't know how I got there... and I don't know...
+14bc,Meeting_Zoe_Line14,Simon,Zoe,2042,...I don't know what this thing in my arm is either.
+14bd,Meeting_Zoe_Line15,Zoe,Simon,2076,What is that? Let me see.
+14c0,Meeting_Zoe_Line18,Zoe,Simon,7606,"Well, it's a PICC Line. Whatever this is, it's getting delivered up a line straight to the top of your heart."
+14c4,Meeting_Zoe_Line22,Simon,Zoe,2582,What is it? The fluid?
+14c5,Meeting_Zoe_Line23,Zoe,Simon,5772,There's no label. #nl##nl#I don't think you should keep it in.
+14c6,Meeting_Zoe_Line24,Simon,Zoe,2539,It's helped me. It's kept me going.
+14c7,Meeting_Zoe_Line25,Zoe,Simon,3647,You shouldn't have it... I think it's why you're back here.
+14c8,Meeting_Zoe_Line26,Simon,Zoe,2885,"What? No, I told you-"
+14c9,Meeting_Zoe_Line27,Zoe,Simon,2961,"Just stay calm, I'm going to remove it. #nl#"
+14ca,Meeting_Zoe_Line28,Simon,Zoe,1571,What? Wait a minute...
+14cb,Meeting_Zoe_Line29,Simon,Zoe,1079,No wait!
+14d8,Inside_Clara_Tower_2,Simon,,2611,Management on Level 10...
+14f2,ClaraWoods_Various_Line0,Automated Voice,,10008,"Welcome to the RS Voice Messaging Service! To connect to your inbox, please input the last 4 digits of your telephone number, followed by the Hash."
+14f3,ClaraWoods_Various_Line1,Automated Voice,,3029,Thank you. Connecting Now.
+14f4,ClaraWoods_Various_Line2,Automated Voice,,2994,You have - ONE - new Message.
+14f5,ClaraWoods_Various_Line3,Automated Voice,,12247,"I'm sorry, we cannot find any messages for the number you have specified. Please check the number and try again, inputting the last 4 digits of your telephone number, followed by the hash."
+14f8,Richard_and_Clara_Tower_5,Simon,,1467,Damn it.
+14fd,Reaching_The_Office_Line1,Simon,,1239,What is this??
+14ff,Reaching_The_Office_Line3,Zoe,Simon,1071,Wh... Who's there?
+1500,Reaching_The_Office_Line4,Simon,Zoe,510,Zoe???
+1501,Reaching_The_Office_Line5,Zoe,Simon,638,Simon?
+1502,Reaching_The_Office_Line6,Simon,Zoe,1628,What are you doing here? 
+1503,Reaching_The_Office_Line7,Zoe,Simon,3802,Wait! Don't... Don't open it.
+1504,Reaching_The_Office_Line8,Simon,Zoe,2873,What's going on? How did you get up here?
+1505,Reaching_The_Office_Line9,Zoe,Simon,3013,I've... been here the entire time. I never left.
+1506,Reaching_The_Office_Line10,Simon,Zoe,5461,I... This is where Richard was trying to get to. He was trying to meet me here.
+1507,Reaching_The_Office_Line11,Zoe,Simon,1776,I don't think Richard can help you.
+1508,Reaching_The_Office_Line12,Simon,Zoe,2510,Can you come out? It's safe.
+150b,Reaching_The_Office_Line15,Zoe,Simon,3645,"Maybe right now, but it won't be long until it happens again."
+150c,Reaching_The_Office_Line16,Simon,Zoe,6891,"I... I don't know what to do here, Zoe. You need to come out."
+150f,Reaching_The_Office_Line19,Zoe,Simon,7814,Look... I know it would be easier if I left this place. A lot of things wouldn't have happened if I'd left.
+1510,Reaching_The_Office_Line20,Zoe,Simon,7654,And you can't change it either. That's not what this is about. Not while you've still got--
+1512,Reaching_The_Office_Line22,Zoe,Simon,2619,It's starting. Oh god...
+1513,Reaching_The_Office_Line23,Zoe,Simon,798,I can't listen.
+1514,Reaching_The_Office_Line24,Simon,Zoe,2732,"Zoe, what is it? What's happening?"
+1515,Reaching_The_Office_Line25,Zoe,Simon,1413,He's going to try again.
+151a,Richard_Reaches_The_Office_Line2,Richard,,1053,Goddamnit. 
+151b,Richard_Reaches_The_Office_Line3,Simon,Richard,448,Richard?
+151c,Richard_Reaches_The_Office_Line4,Richard,Simon,2889,Simon. You made it.
+151d,Richard_Meets_Simon_Line0,Simon,Richard,1483,What the hell is going on?
+151e,Richard_Meets_Simon_Line1,Richard,Simon,5003,Oh this? It's a long story. How are you holding up?#nl#
+151f,Richard_Meets_Simon_Line2,Simon,Richard,775,Are you kidding me?
+1520,Richard_Meets_Simon_Line3,Richard,Simon,3113,"No. We're in this together, remember?"
+1521,Richard_Meets_Simon_Line4,Simon,Richard,7117,I'm... fine. I'm just... I need answers.
+1522,Richard_Meets_Simon_Line5,Richard,Simon,13488,"Like I said, we've both got the town looking at us. I've tried again and again to get back up here and fix things. But I can't do it alone.#nl#There's always something blocking my path."
+1523,Richard_Meets_Simon_Line6,Simon,Richard,14681,"You said we could put things right. That this town would ‘listen to me'.#nl#You said we didn't cause this disaster, but there's a file on me on that desk.#nl#So what are we doing here, Richard?"
+1524,Richard_Meets_Simon_Line7,Richard,Simon,3981,"Well, it all starts with her. #nl#"
+1525,Richard_Meets_Simon_Line8,Richard,Simon,18013,"I told you already. There's always a door that won't open. #nl#You see, no matter how many different ways I try, I can't open that door. But you can, and I need you to do that now. "
+1526,Richard_Meets_Simon_Line9,Simon,Richard,503,To Zoe?
+1527,Richard_Meets_Simon_Line10,Simon,Zoe,3192,"Zoe, you there?"
+1528,Richard_Meets_Simon_Line11,Richard,Simon,1335,She's always in there.
+1529,Richard_Meets_Simon_Line12,Simon,Richard,6258,"Listen, I need to understand why you-"
+152a,Richard_Meets_Simon_Line13,Richard,Simon,3435,How you doing there Simon? You still ok?
+152b,Richard_Meets_Simon_Line14,Simon,Richard,2529,What's happening?
+152c,Richard_Meets_Simon_Line15,Richard,Simon,7180,We had an agreement Simon. To help each other out. I need to know that you can hold up your end of the deal.
+152d,Richard_Meets_Simon_Line16,Simon,Richard,3714,[Coughs] I don't know what you're talking about- Ahhh! [In Pain]
+152e,Richard_Meets_Simon_Line17,Richard,Simon,14999,"I know this must be.... a very difficult thing to do.#nl#You're in a lot of pain. You need help, you won't get that help without me.#nl#So I'm asking you again: open that door."
+152f,Richard_Meets_Simon_Line18,Simon,Richard,4052,Ok... ok...
+1530,Richard_Meets_Simon_Line19,Richard,Simon,7751,"There we go. Now carefully, please. Pull it open, and stand back."
+1531,Richard_Meets_Simon_Line20,Zoe,Simon,2500,"Simon, please."
+1532,Richard_Meets_Simon_Line21,Simon,Zoe,1582,It's going to be ok Zoe... 
+1533,Richard_Meets_Simon_Line22,Richard,Simon,803,Thank you.
+1534,Richard_Meets_Simon_Line23,Richard,Simon,1764,"Why are you here, Simon?"
+1535,Richard_Meets_Simon_Line24,Simon,Richard,1633,...You told me we could fix this.
+1536,Richard_Meets_Simon_Line25,Richard,Simon,4447,"No, in this place. Why are you here?"
+1537,Richard_Meets_Simon_Line26,Simon,Richard,3643,I'm here to be punished.
+1538,Richard_Meets_Simon_Line27,Richard,Simon,5600,"[Laughs] That's good. I like that. ""Here to be punished""."
+1539,Richard_Meets_Simon_Line28,Simon,Richard,903,Well what then?
+153a,Richard_Meets_Simon_Line29,Richard,Simon,12283,"No, no, I think you're right! I think we've both done something so... awful, that we're stuck here in this place, being judged by these people."
+153b,Richard_Meets_Simon_Line30,Richard,Simon,8423,But for you? I think it's more than that. I think you're here for some other reason.
+153c,Richard_Meets_Simon_Line31,Richard,Simon,3122,"And I don't want to be anywhere near you, when you figure that out."
+1550,Giving_Up_Line0,Simon,,721,It's quiet.
+1551,Giving_Up_Line1,Zoe,Simon,1668,It's been this way for so long.
+1554,Seabed_Line2,Simon,,2598,Overalls. They washed in from the sea.
+1565,Coming_Around_Line0,Simon,,43193,[Groans]
+1641,VitalSigns_1_Incorrect_BloodPressure,Zoe,Dr. Glenn,3015,Uh... 80 over 170.
+1642,VitalSigns_2_Incorrect_BloodPressure,Zoe,Dr. Glenn,3178,500 over 160... no that can't-
+1643,VitalSigns_3_Incorrect_BloodPressure,Zoe,Dr. Glenn,4380,It reads 3 over 9. I'm not sure these monitors are-
+1644,VitalSigns_5_Incorrect_BloodPressure,Zoe,Dr. Glenn,3062,320 over 31.
+1645,VitalSigns_1_Incorrect_Oxygen,Zoe,Dr. Glenn,1163,16%?
+1646,VitalSigns_3_Incorrect_Oxygen,Zoe,Dr. Glenn,2792,13% - No...
+1647,VitalSigns_4_Incorrect_Oxygen,Zoe,Dr. Glenn,1499,-44%
+1648,VitalSigns_5_Incorrect_Oxygen,Zoe,Dr. Glenn,3314,29% - that can't be right.
+1649,VitalSigns_1_Incorrect_Pulse,Zoe,Dr. Glenn,1898,Minus 77 BPM?
+164a,VitalSigns_2_Incorrect_Pulse,Zoe,Dr. Glenn,1962,Minus 104.
+164b,VitalSigns_3_Incorrect_Pulse,Zoe,Dr. Glenn,1644,414...
+164c,VitalSigns_4_Incorrect_Pulse,Zoe,Dr. Glenn,2577,Its.. it's blank.
+164d,Blood_Pressure_Help_2,Dr. Glenn,Zoe,4981,Are we going back to basics Nurse? Two Separate Numbers - one over the other.
+164e,Blood_Pressure_Help_3,Dr. Glenn,Zoe,8646,"That's the patient's pulse. I'm not even sure it's correct either. Systolic and Diastolic - two numbers please, come on."
+164f,Pulse_Help_2,Dr. Glenn,Zoe,6721,If you give me a percentage then you are reading the blood oxygen levels NOT the pulse. Come on Zoe.
+1650,Pulse_Help_3,Dr. Glenn,Zoe,9414,Give me the correct pulse now or this is going on your record. A normal BPM is between 60 and 100 - I expect theirs to be elevated though.
+1651,Oxygen_Help_1,Dr. Glenn,Zoe,10149,"Nurse, am I not coming through clearly? This is borderline malpractice, get it together. Blood Oxygen levels please - a percentage."
+1652,Oxygen_Help_3,Dr. Glenn,Zoe,3439,I don't know what that figure relates to but it's certainly not his SpO2.
+1696,Patient_Extension_Line0,Zoe,Basement Worker,8105,"Hi... I'm calling from Reception. I'm treating a patient in surgery, and I need-"
+169c,Answer_Phone_Mr_Stewart_2_Line0,Answer Machine,,3512,Message Sent to Pager Service. Please hang up.
+16d4,Blood_Pressure_Help_1,Dr. Glenn,Zoe,5211,"Well that does sound like a blood pressure reading, but not a sensible one. Try again."
+16d5,Blood_Pressure_Help_5,Dr. Glenn,Zoe,6523,That's a completely incorrect reading. A healthy blood pressure will be something like 110 over 70.
+16d6,Pulse_Help_4,Dr. Glenn,Zoe,5420,"Jesus Zoe, the Pulse. B. P. M. Single figure."
+16d7,Pulse_Help_5,Dr. Glenn,Zoe,4291,"That's definitely a pulse reading, but that can't possibly be correct."
+16d8,Oxygen_Help_4,Dr. Glenn,Zoe,7945,Zoe I have got a lot going on here and could do without this nonsense. SpO2 - a simple percentage read out.
+16d9,Oxygen_Help_5,Dr. Glenn,Zoe,5892,That IS a blood oxygen reading but not a realistic one. You must be reading the wrong monitor.
+1722,Revealing_Mr_Stewart_Line4,Zoe,Mr.Stewart,1247,Are you decent?
+1723,Revealing_Mr_Stewart_Line5,Zoe,Mr.Stewart,654,I'm coming in.
+1724,Revealing_Mr_Stewart_Line6,Zoe,Mr.Stewart,1265,Is everything ok?
+1727,St.Amelia_Sign_Line3,Simon,,2295,Ok... I'm here.
+1728,Otherworld Escape_Tannoy_1,Tannoy,,5300,[A loud burst of distorted noise through a P.A. system]
+1729,Otherworld Escape_Tannoy_2,Tannoy Male Voice,,6083,...[static]...must proceed to the designated muster station- [static]
+172a,Otherworld Escape_Tannoy_3,Tannoy Male Voice 2,,7549,It's not happening - I can't get over there... Can you hear me? I can't get there!!!
+172e,Zoes_Call_To_Simon_TUNED_Line1,Unknown Voice Zoe,,1525,Come back to me Simon.
+1736,Opening_the_Organ_Transplant_Box_Line1,Simon,Unknown Female,474,Zoe?
+1788,Richard_CEG_Tower_Line0,Richard,,1203,Not the worst way to go...
+1789,Richard_CEG_Tower_Line2,Richard,,5099,Gotta get up there.
+1792,Revealing_The_Boardroom_Line_1,Richard,,808,Shit...
+1793,Revealing_The_Boardroom_Line_2,Richard,,3563,Ok... let's try this again.
+179d,Answer_HR_Message_Line_0,Audrey,,17633,"Callum, It's Audrey. This engineer is going to cause real problems.#nl#He's already getting hounded by the press for ‘causing it all' and it's got nothing to do with him.#nl#I don't know what Shaw was thinking when he spoke out last night, but this guy wants-- (sigh) This guy needs to clear his name."
+17b5,Returning_To_Simon_ALT_Line0,Simon,,6827,Come on... not now...
+17b8,Searching For Zoe_Line0,Simon,,1651,They were looking for her at the pharmacy.
+17b9,Searching For Zoe_Line1,Simon,,1735,That looks like a medical bag.
+17bf,Discovering_Catatonic_Zoe_Line1,Simon,Zoe,504,Zoe?
+17c0,Discovering_Catatonic_Zoe_Line2,Simon,Zoe,2834,"Zoe, what's going on?"
+17c1,Discovering_Catatonic_Zoe_Line3,Zoe,Simon,1389,You don't understand.
+17c2,Discovering_Catatonic_Zoe_Line4,Simon,Zoe,844,I think I do.
+17c3,Discovering_Catatonic_Zoe_Line5,Zoe,Simon,1333,"Yeah, you think you do."
+17c4,Discovering_Catatonic_Zoe_Line6,Simon,Zoe,2084,I'm here to help you.
+17c5,Discovering_Catatonic_Zoe_Line7,Zoe,Simon,14480,(Sigh) I can't do this again...#nl#(Deep breath)#nl#I don't know why you are here Simon.#nl#All I know is that the reason isn't to help me. 
+17c6,Discovering_Catatonic_Zoe_Line8,Simon,Zoe,2685,Then maybe we can help each other.
+17c7,Discovering_Catatonic_Zoe_Line9,Zoe,Simon,18589,I tried so hard to do right by you. By everyone. I thought I had.#nl#But it wasn't enough. And you coming back is just making things worse.#nl#You're re-opening the wound.
+17c8,Discovering_Catatonic_Zoe_Line10,Simon,Zoe,2203,Listen. Zoe...
+17ca,Seabed_Line3,Zoe,Simon,4037,"It took a few days, but most of them came home. In a way."
+17cf,Coming_Around_Line1,Simon,,35339,[Moans]
+17d0,Coming_Around_Line2,Richard,Simon,1652,"Hey, Simon."
+17d1,Coming_Around_Line3,Richard,Simon,1594,I see you've been keeping up to date.
+17d2,Coming_Around_Line4,Richard,Simon,6963,"So how are you feeling? Someone else's heart inside your chest, huh. Gotta feel weird."
+17d3,Coming_Around_Line5,Simon,,2403,[Trying to speak]
+17d4,Coming_Around_Line6,Richard,Simon,4181,"Oh. What am I thinking, sorry. Let me help you with that."
+17d5,Coming_Around_Line7,Simon,,5712,[Panicked moans] - [Gags]
+17d6,Coming_Around_Line8,Richard,Simon,2620,That's better. Now we can talk.
+17d7,Coming_Around_Line9,Simon,Richard,4245,I need that.
+17d8,Coming_Around_Line10,Richard,Simon,3351,"Yeah I know. It's ok, take your time."
+17d9,Coming_Around_Line11,Simon,Richard,3433,What do you want?
+17da,Coming_Around_Line12,Richard,Simon,12847,"Well, it's not really about what I want anymore Simon, we've talked about this. I mean, look at you. It's a done deal.#nl#No, I just wanted to make sure there were no last minute jitters."
+17db,Coming_Around_Line13,Simon,Richard,3208,I need time. I'm not ready.
+17dc,Coming_Around_Line14,Richard,Simon,8778,"I understand, but things are moving faster now and I promised the board a star witness tomorrow... so I wouldn't want to let them down."
+17dd,Coming_Around_Line15,Richard,Simon,15703,"I can see you're still wrestling with this, but nothing's changed. It's still the same deal. Still the right thing.#nl#“The Last Survivor of S.W.D.P.” - they'll believe anything you say.#nl#And look. You got a brand new heart out of it."
+17de,Coming_Around_Line16,Simon,Richard,20914,I appreciate everything you've done for me. I know I wouldn't have lasted this long without your help. But... I don't think I should lie about what I saw there. They need to know the truth.
+17df,Coming_Around_Line17,Richard,Simon,15920,"You know what else they need, Simon? Jobs. Stability. Closure. I can give them all of that. Some dead engineer made a mistake. We can all move on. You just have to stick to the script."
+17e0,Coming_Around_Line18,Richard,Simon,11253,"Because if they take me down, then I can't help them. CEG will leave that island behind, and those people will have nothing. And that will be on you."
+17e1,Coming_Around_Line19,Richard,Simon,7775,"I shouldn't have called you back. I'm sorry, I... I can't do this. It was a mistake. "
+17e3,Coming_Around_Line21,Richard,Simon,2196,...then I'm not sure I can help you anymore.
+17e4,Coming_Around_Line22,Richard,Simon,5460,"That heart belongs to me, Simon. So you follow the path...#nl#"
+17f4,Answer_1_Message_NoMessages,Answer Machine,,2867,You have - no new messages.
+17fc,Entering_Room_204_Line0,Unknown Voice Zoe,,4887,Simon... can you hear me? Please...
+17fe,Entering_Clinic_Line0,Simon,Zoe,2626,"I heard your message, on the..."
+17ff,Entering_Clinic_Line1,Simon,Zoe,3197,I want to help. I'm here to help.
+1800,Otherworld_Rig_2_Line0,Simon,,1178,What the hell is this...
+1801,Otherworld_Rig_2_Line1,Simon,,1222,Some kind of code...
+1803,Richard_and_Simon_Finally_Talk_Line0,Richard,Simon,11500,"Simon, it's Richard. Thanks for picking up. I know this has been hard, but... Listen, I'm just glad you made it."
+1804,Richard_and_Simon_Finally_Talk_Line1,Richard,Simon,1333,I hope you are feeling ok?
+1805,Richard_and_Simon_Finally_Talk_Line2,Simon,Richard,3064,I've felt better.
+1806,Richard_and_Simon_Finally_Talk_Line3,Richard,Simon,14633,(Laughs)... I understand that. And I'm sorry I haven't been able to support you here as much as I'd like. But that's why I need your assistance. So that I can help you with your... problems.#nl#
+1807,Richard_and_Simon_Finally_Talk_Line4,Simon,Richard,3274,"Wait, what problems?"
+1808,Richard_and_Simon_Finally_Talk_Line5,Richard,Simon,4000,"Well for a start, I can help you with the one going into the back of your hand."
+1809,Richard_and_Simon_Finally_Talk_Line6,Simon,Richard,5486,"In your message before, you said I could ‘put something to rest'?"
+180a,Richard_and_Simon_Finally_Talk_Line7,Richard,Simon,17767,"Well that's it Simon, I've been trying to fix this for a long time now.#nl#I've tried everything I can think of. But the more I try, and the more I fail... the more I start to think that... I can't do this alone. That I need some help."
+180b,Richard_and_Simon_Finally_Talk_Line8,Simon,Richard,4853,Why me? I mean... Why bring me into this?
+180c,Richard_and_Simon_Finally_Talk_Line9,Richard,Simon,3667,Because you're already in it - and you know that. 
+180d,Richard_and_Simon_Finally_Talk_Line10,Richard,Simon,17500,"Look, I keep trying and trying to do this myself, but with what I'm up against (sigh)...#nl#There's only so far I can go - a door I can't open.#nl#Something is missing.#nl#And I think that something is you."
+180e,Richard_and_Simon_Finally_Talk_Line11,Richard,Simon,8367,"This town has its eyes on you, Simon. They'll listen to you. You just have to tell them the truth. "
+180f,Richard_and_Simon_Finally_Talk_Line12,Simon,Richard,5548,"(Inhale) Ok, what do I need to do?"
+1810,Richard_and_Simon_Finally_Talk_Line13,Richard,Simon,8819,Come back to St. Amelia. Meet me at Clara Tower - CEG HQ. I'll be waiting. I can help us both from there.
+1811,Richard_and_Simon_Finally_Talk_Line14,Simon,Richard,3197,Wait... What do you mean come back. I'm already-
+1815,Richard_Meets_Simon_Line32,Richard,Simon,3547,"For this to work Simon, I need you to need me."
+1816,Richard_Meets_Simon_Line33,Richard,Simon,3525,This would have been a lot easier if she had just let you die.
+1819,Watching_The_Inquiry_Line2,Simon,Unknown,3350,"In my professional opinion, no."
+181b,Building_1_Richard_Line0,Richard,,20100,I had it under control - you just didn't want to listen. #nl##nl#All of you. Thought you could make yourselves feel better about the choices we ALL made.#nl##nl#Well I've fixed it. No more inquiry. No more questions. I CAME THROUGH. 
+181d,Vent_Safe_House_Zoe_Line0,Zoe,Simon,1633,What did you get out of it?
+181e,Vent_Safe_House_Zoe_Line1,Simon,Zoe,5464,Zoe?! I... I don't know what's going on-
+181f,Vent_Safe_House_Zoe_Line2,Zoe,Simon,5518,It's what everyone was thinking. There must have been something.
+1821,Vent_Safe_House_Zoe_Line3,Zoe,Simon,3600,You made a deal. With him. 
+1825,Vent_Safe_House_Zoe_Line4,Zoe,Simon,6767,You chose you. I get it. But there's still time.
+1832,Dining_Table_Paperwork_TUNED_Line5,Brian Morris,,3700,You know that's not what I meant. Callum would hang me for it.
+1833,Dining_Table_Paperwork_TUNED_Line6,Richard,,3519,It's not right that they do this to me. You know that.
+1834,Dining_Table_Paperwork_TUNED_Line7,Brian Morris,,10967,"OK... Listen. I can't literally give you that file, but... if you can get inside the building, I can make sure you find it."
+1835,Dining_Table_Paperwork_TUNED_Line8,Brian Morris,,3133,"It's the best I can do, Richard. 10th floor."
+1836,Answer_2_New_Messages,Answer Machine,,4391,You have - 2 new messages. Message 1:
+1837,Answer_1_Next_Message,Answer Machine,,1183,Next Message:
+1839,Answer_Upper_Braes_Messages_1_Line0,Zoe,,7833,Hi. It's Zoe Ellis. I… I'm the district nurse that treated your husband that night.
+183a,Answer_Upper_Braes_Messages_1_Line1,Zoe,,20400,"I just... I just wanted to let you know that I've resigned my post at the Clinic. And as soon as we're allowed to... well, you won't have to see me around anymore. Sorry, I shouldn't have called. "
+183c,Answer_Upper_Braes_Messages_2_Line0,Richard,,18331,"Mrs. Patterson. Hi, it's Richard.#nl#I'm just calling to check in with you and let you know I'm thinking about you.#nl#If there's anything I can do, anything at all, just let me know."
+183d,Answer_Upper_Braes_Messages_2_Line1,Richard,,3366,I'm going to make this right.
+183f,Projector_Puzzle_Success_Line0,Richard,,1095,"Thank you, Simon."
+1841,Inside_Clara_Tower_4,Simon,,1516,Come on... come on.
+1842,IntroCutscene_Line1,Unknown Voice Richard,Simon,4459,"Listen, I need you to do something for me."
+1843,IntroCutscene_Line2,Unknown Voice Richard,Simon,5484,"I need you to come back to the town, and put some things to rest."
+1844,IntroCutscene_Line3,Unknown Voice Richard,Simon,6917,"I've tried, but... they need to hear it from you. They'll listen to you."
+1845,IntroCutscene_Line4,Unknown Voice Richard,Simon,8773,"I know it's a lot to ask... but it's the right thing to do here. Not just for them, but for the whole town. "
+1846,IntroCutscene_Line5,Unknown Voice Richard,Simon,5605,"Let me know, Simon. We can make this right."
+184a,Confrontations_Push_Through_Line1,Richard,Simon,1667,I know what everyone wants.
+184b,Confrontations_Push_Through_Line2,Richard,Simon,1367,It's a 'gift'.
+184d,Confrontations_Push_Through_Line9,Richard,Simon,3067,All you had to do was stick to the script.
+1855,Saving_Yourself_Line8,Simon,,8543,[Recovering from pain]
+1858,Ending_Justice_Line0,Richard,,802,What is this??
+1859,Ending_Justice_Line1,Richard,,718,No...
+185b,Ending_Abandoned_Line1,Richard,,1307,That wasn't it Simon.
+185d,Ending_Forever_Line0,Zoe,Simon,4123,I'm here Simon. I'm not going anywhere.
+1945,Answer_Zoes_Phone_Line0,Jessica White,,9033,"Zoe, it's Jess - please pick up.#nl##nl#Zoe you can't shut us all out like this. Call me."
+1999,The_Patient_V2_Line0,Dr. Glenn,Zoe,4695,"Nurse Ellis if you are in the surgery, please use the intercom."
+199a,The_Patient_V2_Line1,Dr. Glenn,Zoe,2636,"The intercom, Zoe. Talk to me."
+199b,The_Patient_V2_Line2,Dr. Glenn,Zoe,1945,(Sigh)... for christ's sake.
+199c,The_Patient_V2_Line3,Dr. Glenn,Zoe,5080,NURSE ELLIS. USE THE INTERCOM. I WON'T BE ABLE TO HELP YOU OTHERWISE.
+199d,The_Patient_V2_Line4,Zoe,Dr. Glenn,4818,Hello? Dr. Glenn?
+199e,The_Patient_V2_Line5,Dr. Glenn,Zoe,6004,"Nurse. I was hoping for someone more qualified, but I suppose you'll have to do."
+199f,The_Patient_V2_Line6,Dr. Glenn,Zoe,6447,"(Sigh) Well, about time. I was hoping for someone more qualified, but you'll have to do."
+19a0,The_Patient_V2_Line7,Zoe,Dr. Glenn,4679,Ok... what do I need to do?
+19a1,The_Patient_V2_Line8,Dr. Glenn,Zoe,8701,"Well, if you can give me the answers I need, I can try to... guide you through this remotely. I shouldn't have to, but here we are."
+19a2,The_Patient_V2_Line9,Zoe,Dr. Glenn,733,I'll try.
+19a4,The_Patient_V2_Line10,Dr. Glenn,Zoe,2992,"Come on Zoe, Blood Pressure reading please."
+19a5,The_Patient_V2_Line11,Dr. Glenn,Zoe,5174,Nurse Ellis - Blood Oxygen levels - read the vitals and tell me what you see.
+19a6,The_Patient_V2_Line12,Dr. Glenn,Zoe,4022,I need his heart rate Zoe if I'm going to help you - surely you can do that?
+19a7,The_Patient_V2_Line13,Dr. Glenn,Zoe,2922,(Ugh) Talk to me. Tell me something!
+19a8,The_Patient_V2_Line14,Dr. Glenn,Zoe,4871,(Ugh) This is ridiculous. I can't even get a simple reading from her.
+19a9,The_Patient_V2_Line15,Dr. Glenn,Zoe,2824,Ok... (sigh)
+19aa,The_Patient_V2_Line16,Dr. Glenn,Zoe,8734,"Obviously I can't tell from here, but it sounds like there has been some serious trauma that has resulted in blood loss, possibly pooling in the pleural space in the chest."
+19ab,The_Patient_V2_Line17,Dr. Glenn,Zoe,18605,"First though, we need to get some of these readings under control. We'll need to hook up an infusion cocktail of, um, 2.5mg Dextracyclate, 3mg Hydroxalene and um, 11mg Tensobromide. Are you writing this down?"
+19ac,The_Patient_V2_Line18,Zoe,Dr. Glenn,7715,"Sorry, 2.5mg Dextracyclate? I don't think I've even heard of these?!"
+19ad,The_Patient_V2_Line19,Dr. Glenn,Zoe,1899,"Oh, for christ's sake!"
+19ae,The_Patient_V2_Line20,Zoe,Dr. Glenn,2742,"I'm sorry, I just - I don't know - ugh..."
+19af,The_Patient_V2_Line21,Dr. Glenn,Zoe,12405,"Listen, we're low in supplies on this island as it is. You can check the Pharmacy Store Room, but given the situation you might need to see what you can scrounge up from other wards.#nl#Go. Now."
+19b0,The_Patient_V2_Line22,Zoe,Dr. Glenn,2022,Ok... ok...
+19b1,The_Patient_V2_Line23,Zoe,,2717,3mg Hydroxalene...
+19b2,The_Patient_V2_Line24,Dr. Glenn,Zoe,34140,"Right, well I'm at the shorefront site now tending to patients that are coming in.#nl#We've got too many to deal with so I'm sending those in dire need to the medical centre.#nl#You should have a patient in front of you and there are more on the way.#nl#We don't know who he is, but I've arranged x-rays of the head and chest and have vitals hooked up.#nl#I need the other staff with me here on site, so you are on your own for now.#nl#Try not to bother anyone."
+19b3,The_Patient_V2_Line25,Zoe,Dr. Glenn,1794,How can I tell?
+19b4,The_Patient_V2_Line26,Dr. Glenn,Zoe,19226,"Well, obviously you'll need X-Ray imaging to understand what's truly going on here.#nl#You'll need to go next door and use the X-Ray System to image both the Head and Chest.#nl#It's a fairly straight forward process, hopefully you can handle it.#nl#I'll have my assistant page you the pin code for the door in a moment."
+19b5,The_Patient_V2_Line27,Dr. Glenn,Zoe,6998,"Once you have all the systems online, orient the camera above the head, and calibrate accordingly on the control panel."
+19b6,The_Patient_V2_Line28,Dr. Glenn,Zoe,5978,"Once you've scanned the head, re-orient the lens to the chest area. Do try to speed up though."
+19b7,The_Patient_V2_Line29,Zoe,Dr. Glenn,1976,Ok... got them up.
+19b8,The_Patient_V2_Line30,Dr. Glenn,Zoe,2250,Head X-Ray first. What do you see?
+19b9,The_Patient_V2_Line31,Zoe,Dr. Glenn,4741,Uh... there's definitely a foreign object embedded on the right hand side.
+19ba,The_Patient_V2_Line32,Dr. Glenn,Zoe,524,What else?
+19bb,The_Patient_V2_Line33,Zoe,Dr. Glenn,4302,I think there is soft tissue swelling around the side of the face.
+19bc,The_Patient_V2_Line34,Dr. Glenn,Zoe,7463,"Ok. That's not great. - (Uh Yes, over there. Orange tarp) - Chest X-Ray - talk to me.#nl#"
+19bd,The_Patient_V2_Line35,Zoe,Dr. Glenn,6476,There's an opaque density... it looks like maybe the left lung has collapsed under pressure of fluid.
+19be,The_Patient_V2_Line36,Dr. Glenn,Zoe,1097,Anything on the spine?
+19bf,The_Patient_V2_Line37,Zoe,Dr. Glenn,3541,"There's signs of impact trauma, possibly a fracture."
+19c0,The_Patient_V2_Line38,Dr. Glenn,Zoe,12657,"I think you could probably tell that without an X-ray, nurse. Well, this is all obviously life threatening, and these injuries are going to require chest decompression, and intubation for airflow at the very least to keep him alive."
+19c1,The_Patient_V2_Line39,Dr. Glenn,Zoe,2639,"That's not what I asked for Nurse, focus."
+19c2,The_Patient_V2_Line40,Dr. Glenn,Zoe,1963,"The Head X-Ray, please."
+19c3,The_Patient_V2_Line41,Dr. Glenn,Zoe,1438,"Nurse, pay attention!"
+19c4,The_Patient_V2_Line42,Dr. Glenn,Zoe,4208,"The Chest X-Ray - describe what you see, if you can do that."
+19c5,The_Patient_V2_Line43,Zoe,,1474,Ok... that's one.
+19c6,The_Patient_V2_Line44,Dr. Glenn,Zoe,8869,"If you're scouring the centre for these medications, Nurse, then I recommend you try to hurry things up. Your patient won't wait forever."
+19c7,The_Patient_V2_Line45,Zoe,,908,That's two.
+19c8,The_Patient_V2_Line46,Zoe,,1808,Just Dextracyclate left.
+19c9,The_Patient_V2_Line47,Zoe,,3327,"Now just... Hydroxalene, 3mg."
+19ca,The_Patient_V2_Line48,Zoe,,2128,"Ok, now just Tensobromide."
+19cb,The_Patient_V2_Line49,Zoe,,1170,That's all three.
+19cc,The_Patient_V2_Line50,Dr. Glenn,Zoe,5468,Is that you back finally Nurse Ellis? Your patient is getting less so.
+19cd,The_Patient_V2_Line51,Dr. Glenn,Zoe,10924,"Now use the infusion pumps to administer the treatment. You'll need to load them into the pump and set a delivery rate. Once you are ready, use the central control to begin the treatment."
+19ce,The_Patient_V2_Line52,Zoe,Dr. Glenn,1357,What are the delivery rates?
+19cf,The_Patient_V2_Line53,Dr. Glenn,Zoe,6426,I can't do everything for you Nurse. You have all the information you need. Don't mess up.
+19d0,The_Patient_V2_Line54,Dr. Glenn,Zoe,2460,Come on Nurse... this is the easy part.
+19d1,The_Patient_V2_Line55,Dr. Glenn,,5091,"(Yes, send that one up to the centre. Although god help him the way this is going.)"
+19d2,The_Patient_V2_Line56,Dr. Glenn,Zoe,5644,Remember you need to set all 3 infusion rates and ready them before you begin the treatment.
+19d3,The_Patient_V2_Line57,Dr. Glenn,Zoe,3980,What have you done Zoe?? You've messed up the delivery. Switch off the central unit now!
+19d4,The_Patient_V2_Line58,Dr. Glenn,Zoe,3773,ZOE!! DISABLE THE INFUSION CONTROL UNIT NOW!
+19d5,The_Patient_V2_Line59,Dr. Glenn,Zoe,1674,"ZOE, YOU'RE GOING TO LOSE HIM!"
+19d6,The_Patient_V2_Line60,Dr. Glenn,Zoe,7966,"Sounds like it's working, and vital signs are stabilizing. I'd congratulate you but you're not out of the woods yet."
+19d7,The_Patient_V2_Line61,Zoe,Dr. Glenn,1373,How long should this take to work?
+19d8,The_Patient_V2_Line62,Dr. Glenn,Zoe,3418,Well... longer than you have without further intervention.
+19d9,The_Patient_V2_Line63,Dr. Glenn,Zoe,9235,"No matter what we do next, we're going to have to clear the airways and make sure that we can least get oxygen in. If the cavity is filling up, pressure will mount on his lungs and heart. "
+19da,The_Patient_V2_Line64,Zoe,Dr. Glenn,1147,Ok...
+19db,The_Patient_V2_Line65,Dr. Glenn,Zoe,11145,There should be spare kits in the basement. You'll need to call down to them to check what they have. Extension 5353 - call them from reception now please.
+19dc,The_Patient_V2_Line66,Dr. Glenn,Zoe,5001,You're taking too long Nurse. You're going to lose him. You'll lose them all.
+19dd,The_Patient_V2_Line67,Dr. Glenn,Zoe,2355,Come on! Do better than this.
+19de,The_Patient_V2_Line68,Dr. Glenn,Zoe,6294,"Ok, I trust you have done this in your training at some point... but just to be sure, I'll walk you through it."
+19df,The_Patient_V2_Line69,Dr. Glenn,Zoe,4769,"Open the mouth. You'll need to be firm, but try not to do any more damage."
+19e0,The_Patient_V2_Line70,Zoe,Dr. Glenn,3887,"You don't understand, it's not..."
+19e1,The_Patient_V2_Line71,Dr. Glenn,Zoe,1375,"Focus, Nurse."
+19e2,The_Patient_V2_Line72,Dr. Glenn,Zoe,6699,Now visualise the vocal cords. Place the tip of the blade in the vallecula to lift the epiglottis.
+19e3,The_Patient_V2_Line73,Zoe,,2238,[Winces]
+19e4,The_Patient_V2_Line74,Dr. Glenn,Zoe,5776,Come on. Find it. Lift up and expose the cords.
+19e5,The_Patient_V2_Line75,Dr. Glenn,Zoe,4778,"If you can feel the cords, advance the ET tube through them."
+19e6,The_Patient_V2_Line76,Zoe,Dr. Glenn,2254,I can't -
+19e7,The_Patient_V2_Line77,Dr. Glenn,Zoe,8256,"Keep your eyes on the cords and advance the tube until the cord is past them. This is medical student 101 Nurse, come on!"
+19e8,The_Patient_V2_Line78,Zoe,Dr. Glenn,2320,You can't see what I'm seeing!
+19e9,The_Patient_V2_Line79,Dr. Glenn,Zoe,3436,Now hold the tube and remove the stylet.
+19ea,The_Patient_V2_Line80,Zoe,,3344,[Winces]
+19ec,Patient_Extension_Line1,Basement Worker,Zoe,13929,"I know what you need.#nl#You should have had it ready in the first place.#nl#Luckily we have one more down here, just for you.#nl#(Deep breath) I'll send the elevator up."
+19ee,Being_Zoe_Line1,Radio Host,Dr. Glenn,15083,"I just want to say on behalf of our listeners, Dr. Glenn, how reassuring it has been to see yourself and other members of your team around in the community, doing what they can despite the ongoing problems we face. That visibility makes a big difference. "
+19ef,Being_Zoe_Line2,Dr. Glenn,Radio Host,17247,"Yes, well that's exactly the point. While we're not out of the woods yet by any means, things ARE improving, and we're becoming more and more mobile, and more able to help as those supplies arrive. I'm glad it's reassuring, but we're not doing it for optics of course!"
+19f0,Being_Zoe_Line3,Radio Host,Dr. Glenn,10311,"No, of course! I just think it's great to see that dedication to the difficult tasks at hand. I think it inspires others to help where they can too. Brings us together."
+19f1,Being_Zoe_Line4,Dr. Glenn,Radio Host,14273,"Well, thank you for saying that! But honestly, we appreciate any and all help we get.#nl#We've had some... drama... as you know, in the immediate aftermath, but I just don't want that to deter anyone.#nl#We support all of our staff and volun- [Radio clicks off]"
+1a3c,Meeting_the_Wall_Line4,Unknown Voice Richard,Simon,3181,"Thank you, Simon."
+1a3d,Meeting_the_Wall_Line5,Simon,Unknown Voice Richard,2733,"It's ok, I'm here. I can help."
+1a3e,Meeting_the_Wall_Line6,Simon,Richard,3356,Hey... you gotta tell me what's going on.
+1a3f,Meeting_the_Wall_Line7,Unknown Voice Richard,Simon,1699,We can fix this.
+1a40,Meeting_the_Wall_Line8,Unknown Voice Richard,Simon,1257,Find her.
+1a76,Returning_To_Simon_ALT_Line4a,Zoe,Simon,1403,I can't do this again...
+1a77,Meeting_Zoe_Line28a,Zoe,Simon,1774,"It's ok, it's ok, hold still."
+1a78,Returning_To_Simon_ALT_Line5a,Simon,Zoe,588,Zoe!
+1a7a,Back_In_The_Room_Line0,Zoe,Simon,12512,(Sighs)...#nl#You made it back.
+1a7b,Back_In_The_Room_Line1,Simon,Zoe,3240,Zoe... I don't understand.
+1a7c,Back_In_The_Room_Line2,Simon,Zoe,1397,I saw what he did to you.
+1a7d,Back_In_The_Room_Line3,Zoe,Simon,7608,I told you. It doesn't let us change things. Not even him.
+1a7e,Back_In_The_Room_Line4,Simon,Zoe,11044,"I keep trying to fix what happened. But no matter what I do, it doesn't work. I still end up here. In this room."
+1a7f,Back_In_The_Room_Line5,Zoe,Simon,7154,You can't fix it. That's the point. You did what you did.
+1a80,Back_In_The_Room_Line6,Simon,Zoe,1387,"""Here to be punished."""
+1a81,Back_In_The_Room_Line7,Zoe,Simon,1101,I don't think so.
+1a82,Back_In_The_Room_Line8,Simon,Zoe,1634,Then why do I keep coming back?
+1a83,Back_In_The_Room_Line9,Zoe,Simon,9418,Because this is after. This is where your answers are. That's why we're here.
+1a84,Back_In_The_Room_Line10,Zoe,Simon,752,For each other.
+1a85,Back_In_The_Room_Line11,Simon,Zoe,1281,Are you here because of me?
+1a86,Back_In_The_Room_Line12,Zoe,Simon,9494,I gave you every possible chance to do what's right. I see that now. I did everything I could. #nl#
+1a87,Back_In_The_Room_Line13,Zoe,Simon,881,But did you?
+1a88,Back_In_The_Room_Line14,Zoe,Simon,8658,"Go. See for yourself. If this doesn't help you understand, nothing will."
+1a89,Back_In_The_Room_Line15,Simon,Zoe,7145,I'm sorry. I didn't... I didn't mean to bring you back...
+1a8a,Back_In_The_Room_Line16,Zoe,Simon,516,I know.
+1a8b,Back_In_The_Room_Line17,Zoe,Simon,2045,I'm sure he didn't mean to bring you either.
+1b3a,Returning_To_Simon_ALT_Line3_pt2,Zoe,Simon,1638,I can't have you back here.
+1b3b,Returning_To_Simon_ALT_Line11,Simon,Zoe,2934,What I just saw in that... footage -
+1b3c,Returning_To_Simon_ALT_Line12,Simon,Richard,3305,I don't... hello?
+1b3d,Returning_To_Simon_ALT_Line8_pt2,Richard,Simon,1811,...then maybe you can get to me.
+1b3e,Returning_To_Simon_ALT_Line13,Richard,Simon,2017,That's where she always goes.
+1b3f,IntroCutscene_Line4b,Unknown Voice Richard,Simon,8187,And just know... we can help you with your situation. I promise you we will get you through this.
+1b40,St.Amelia_Sign_Line4,Simon,Unknown,949,Who's there?
+1b41,Cold Open_Line6,Simon,Unknown,2165,Hey! Wait!
+1b42,Cold Open_Line0,Simon,,541,[Shocked breath]
+1b43,Saving_Yourself_Line9,Unknown Voice Richard,Simon,1068,"[Distorted] Help me, Simon."
+1b44,Saving_Yourself_Line10,Unknown Voice Richard,Simon,876,[Distorted] Help me.
+1b45,Saving_Yourself_Line11,Simon,Unknown Voice Richard,5152,How?? I want to help but- ugh!!
+1b46,Cold Open_Line1,Simon,Simon,775,What the hell?
+1b57,Elevator_Escape_Line0,Simon,,2072,"Come on, come on..."
+1b58,Elevator_Escape_Line1,Simon,,12354,[Recovering breaths]
+1b59,Otherworld Escape_4,Simon,Simon,1082,What is this?
+1b5a,Otherworld Escape_5,Simon,Simon,2488,It's locked - it won't budge.
+1b5b,Otherworld Escape_6,Simon,Simon,2790,There's more... signals on this thing.
+1b5c,Zoes House_0,Simon,Simon,2387,Ok... (sigh)... Where are you?
+1b5d,Zoes House_3,Simon,Simon,904,What the hell is that?
+1b5e,Opening_the_Organ_Transplant_Box_Line2,Simon,,911,Ugh...
+1b5f,Searching For Zoe_Line3,Simon,,5482,God dammit...
+1b60,Searching For Zoe_Line4,Simon,,2805,"There it is, her medical bag."
+1b61,Searching For Zoe_15,Simon,,986,That can't be it...
+1b63,Climbing Out to Scaffold_Line0,Simon,,1196,It's back...
+1b64,Town_Is_Gone_Line4,Simon,,12703,[Heavy breathing] - [Loud scream]
+1b65,Journey_To_Clara_Woods_Line0,Simon,,4346,[Choking] - [Cough] - No! 
+1b66,Richard_and_Simon_Finally_Talk_Line5_1,Simon,Richard,1106,Do you know what this is?
+1b67,Richard_and_Simon_Finally_Talk_Line5_2,Richard,Simon,4567,"I'm no doctor, but I know it's keeping you alive. For now."
+1b68,Richard_and_Simon_Finally_Talk_Line9b,Richard,Simon,5400,"If we're gonna make this right, we have to work together."
+1b69,Richard_and_Simon_Finally_Talk_Line11_1,Simon,Richard,978,What truth?
+1b6a,Richard_and_Simon_Finally_Talk_Line11_2,Richard,Simon,2067,That we didn't cause this.
+1b6b,Richard_Tower_Exterior_Line0,Richard,,4779,(Sigh) Guess I'm going around again.
+1b6c,Richard_Tower_Exterior_Line1,Richard,Richard,1423,Feels different this time...
+1b6d,Richard_Tower_Exterior_Line2,Richard,Richard,903,Goddamnit.
+1b6e,Richard_Tower_Exterior_Line4,Richard,Richard,2617,"Ok, getting somewhere..."
+1b6f,Richard_CEG_Tower_Line3,Richard,,1635,They're never going to leave me alone.
+1b70,Richard_CEG_Tower_Line1,Richard,,4486,This'll work. 
+1b71,Richard_CEG_Tower_Line4,Richard,,1307,Audience is waiting.
+1b72,Richard_CEG_Tower_Line5,Richard,,1724,There was an order to all this.
+1b73,Richard_CEG_Tower_Line6,Richard,,979,[Injured]
+1b74,Richard_CEG_Tower_Line7,Richard,,5398,They're going to burn the place down to find me... [Shouting] STOP! You've got it all WRONG!#nl#
+1b75,Richard_CEG_Tower_Line8,Richard,,1936,This wasn't my fault!!
+1b76,Richard_CEG_Tower_Line9,Richard,,2391,You can't do this to me!
+1b77,Richard_CEG_Tower_Line10,Richard,,1292,No. This isn't it.
+1b79,Richard_Press_Scrum_Line0,Interviewer 1,,4577,Can you tell us anything about the statement you are releasing tomorrow? 
+1b7a,Richard_Press_Scrum_Line1,Richard,,5192,It's pretty straight forward; I'll be clearing my name. 
+1b7b,Richard_Press_Scrum_Line2,Richard,,35120,"I think it's a travesty that the company would throw me out to the wolves like this.#nl#I've been a dedicated employee and engineer for over 25 years. Many of the folks in St. Amelia know me well.#nl#That CEG believes a disaster of this scale could be blamed on a single person, and then use that person as a scape goat in a public inquiry...#nl#It's as much of a scandal as the disaster itself."
+1b7c,Richard_Press_Scrum_Line3,Interviewer 2,,3480,And how exactly will you be clearing your name? 
+1b7d,Richard_Press_Scrum_Line4,Richard,,9795,"Tomorrow, the facts will speak for themselves - through someone who knows exactly what happened."
+1b7f,Coming_Around_Line23,Richard,Simon,3677,...Or I take it right back out of your chest.#nl#
+1b80,Coming_Around_Line20b,Richard,Simon,14114,"A mistake...  You're right. But listen- This looks a whole lot better for us if you are alive, and speaking our... agreed version of the truth. But if you can't... #nl#"
+1b82,Watching_The_Inquiry_Line1,Interviewer 1,Simon,16286,"While we... digest everything you just said today... In your professional opinion, do you believe that there was anything CEG - or indeed Mr. Richard Shaw - could have done to prevent the disaster of S.W.D.P.?"
+1b83,Watching_The_Inquiry_Line0,Simon,,6423,[Effort]
+1b84,Watching_The_Inquiry_Line3,Simon,,1871,"Wait, no... no--"
+1b85,Watching_The_Inquiry_Line4,Simon,,20827,[Effort]
+1b87,CEG_Basement_Line1,Simon,Simon,1021,I can fix this.
+1b88,CEG_Basement_Line0,Simon,,1283,I'm so sorry.
+1b8a,Building_1_Alarms_1_Line0,Joe McKenzie,SWDP Boss,7969,I can't get the outlet line hooked up - the whole thing is misaligned. This is the 2nd time today. Should I radio this in to Ordell?
+1b8b,Building_1_Alarms_Line1,SWDP Boss,Joe McKenzie,8236,No. I've got enough on my plate without escalating it. Last thing I need is Shaw breathing down my neck. He's warned us to keep this to ourselves.
+1b8c,Building_1_Alarms_Line2,Joe McKenzie,SWDP Boss,3822,What do I do then? The alarms are going off every few minutes?
+1b8d,Building_1_Alarms_Line3,SWDP Boss,Joe McKenzie,3892,Silence them. Just buy us time until the inspection is over. 
+1b91,Building_1_Alarms_2_Line0,Joe McKenzie,SWDP Boss,2514,Boss! Call it in!
+1b92,Building_1_Alarms_2_Line1,SWDP Boss,Joe McKenzie,1617,What's going on Joe??
+1b93,Building_1_Alarms_2_Line2,Joe McKenzie,SWDP Boss,6184,You can't just fucking snooze it - it's tripped something over on the east side. The whole place is getting hot!
+1b94,Building_1_Alarms_2_Line3,SWDP Boss,Joe McKenzie,3562,Keep it. To. Yourself. Just fix it!
+1b95,Cold Open_Line2,Simon,,5565,Hello? Anyone there?
+1b99,CEG_Atrium_Richard_Line0,Richard,CEG Receptionist,1232,I want to see them now.
+1b9a,CEG_Atrium_Richard_Line1,CEG Receptionist,Richard,2716,"I'm sorry sir, I can't do that."
+1b9b,CEG_Atrium_Richard_Line2,Richard,CEG Receptionist,6997,"Why the hell not? What could possibly be more important right now, than what they're doing to me? Huh?"
+1b9c,CEG_Atrium_Richard_Line3,Richard,CEG Receptionist,7424,You're all in on it. Using me like this. A goddamned human shield. It's a disgrace.
+1b9d,CEG_Atrium_Richard_Line4,Richard,CEG Receptionist,5707,I'm not going anywhere. Not until you fetch every last one of them from that Boardroom.#nl#
+1b9e,Reaching_The_Office_Line19b,Zoe,Simon,8002,But they did happen. I can't change that. It won't let me change that. 
+1b9f,Richard_CEG_Tower_Line0b,Richard,,3285,Well... at least it was over quick.
+1ba0,Richard_CEG_Tower_Line11,Richard,,643,Thanks...
+1ba1,Richard_CEG_Tower_Line12,Richard,,1003,There they are.
+1ba3,Bore_Hole_Descent_Line0,Richard,Simon,5394,Surely you get it now Simon? There is nothing you can do to stop it. 
+1ba4,Bore_Hole_Descent_Line1,Richard,Simon,11167,"You know, I'm still thinking about what you said, and I still can't figure it out. We had it all locked in. You were all set. Good to go. "
+1ba5,Bore_Hole_Descent_Line2,Richard,Simon,3533,I can't understand... why you would come back here.
+1ba6,Bore_Hole_Descent_Line3,Richard,Simon,7120,"Because if you think you can change things, you're dead wrong. What's done is done."
+1ba7,Bore_Hole_Descent_Line4,Simon,,1227,I can't go through with it.
+1ba8,Bore_Hole_Descent_Line5,Simon,,767,I can't.
+1bab,Building_2_VideoLink_Line0,Joe McKenzie,,6695,I don't know if anyone can hear this...  Damn it...#nl#
+1bac,Building_2_VideoLink_Line1,Joe McKenzie,,15143,"I'm stuck. I can't... free my leg. The north side RCU failed. A cracked valve maybe. I got the alarm going, but I don't know how anyone is making it up top. #nl#"
+1bad,Building_2_VideoLink_Line2,Joe McKenzie,,4845,"If you can get the central compressor back online in the Control Room, you can maybe--"
+1baf,Back_In_The_Room_Line18,Simon,Zoe,557,Zoe.
+1bb0,Final_Encounters_Line2,Richard,Simon,1581,"Where are you trying to go, Simon?"
+1bb1,Final_Encounters_Line3,Richard,Simon,3505,You can't do this. You NEED me!
+1bb2,Final_Encounters_Line4,Richard,Simon,1227,You can't fix it!!
+1bb3,Final_Encounters_Line5,Richard,Simon,713,ENOUGH!!!
+1bb5,Giving_Up_Line2,Zoe,Simon,5926,Go. Show him what you did. Back to the start.
+1bb6,Seabed_Line4,Simon,,743,Hm.
+1bb7,Seabed_Line5,Simon,Zoe,3472,I didn't know these people. What they lost.
+1bb8,Seabed_Line6,Zoe,Simon,857,You didn't have to.
+1bba,CW_Richard_Signal_1_Line0,Richard,Simon,5875,"Simon... Where are you? Get that gate open, it's not safe out there."
+1bbc,CW_Richard_Signal_2_Line0,Richard,Simon,5701,There should be supplies at the Employee Lockers. Might be something useful there. 
+1bbe,CW_Richard_Signal_3_Line0,Richard,Simon,3817,It's getting tough over here Simon. I need your help.
+1bc0,CW_Richard_Signal_4_Line0,Richard,Simon,7230,I'm not sure how much more I can wait here Simon. I need you to get here quick. Meet me at 10th Floor.
+1bc1,CW_Richard_Signal_4_Line1,Simon,Richard,2896,I'm trying I--  damnit. 
+1bca,Ending_Constant_Part_Line1,Richard,Simon,3115,I asked you before - why you're here.
+1bcb,Ending_Constant_Part_Line2,Simon,Richard,3403,You needed me. But not the way you think.
+1bcc,Ending_Constant_Part_Line3,Richard,Simon,14889,"You know, I built all of this. This town had nothing, and I gave them everything. Now they wanna tear it all down. Watch it collapse... "
+1bcd,Ending_Constant_Part_Line4,Richard,Simon,2443,I WASN'T. EVEN. THERE.
+1bce,Ending_Constant_Part_Line5,Simon,Richard,7443,You caused this. And you can't stop it. Even with my help. It doesn't change anything.#nl#
+1bcf,Ending_Constant_Part_Line6,Richard,Simon,7477,You don't get it - this place? I see through it. I know how it works. I know what it wants. 
+1bd0,Ending_Constant_Part_Line7,Richard,Simon,1960,You're not taking this from me.
+1bd1,Ending_Constant_Part_Line8,Simon,Richard,3165,You're right. I'm not.#nl#
+1bd2,Ending_Constant_Part_Line9,Simon,Richard,1133,...I'm giving it to them.
+1bd3,Ending_Constant_Part_Line10,Richard,Simon,3285,Really?! That's your answer?
+1bd4,Ending_Abandoned_Line0,Simon,,764,I can't.
+1c61,Tape_Today_Line0,Unknown,,29583,"I quietly asked a few questions this morning, and within hours CEG have asked me to leave. I have to pack up and go immediately.#nl#They gave me 48 hours to leave the company housing. (sigh) They said my actions were... ""inconsistent with the companies interests"" and that I was  ""undermining confidence in the company"".#nl#I'm not sure where I'm supposed to even go. It's not like anyone can leave this fucking island just now."
+1c63,Tape_Yesterday_Line0,Unknown,,34357,"Leaving this recording just in case. Getting nervous.#nl#I just got an anonymous message regarding the engineer being blamed for all of this.#nl#Said they found a part that keeps failing, a reciprocal compressor, but that the CEO personally bypassed inspections on it.#nl#They've asked me to bring it to the board, but... well. I don't know how I'm supposed to complain to the board about the board without hanging myself in the process."
+1c65,Tape_Tomorrow_Line0,Unknown,,39872,"I just reached out to the inquiry.#nl#The engineer needs his name cleared, and the CEO should be strung out for this.#nl#Never saw myself as a whistleblower but here we are.#nl#Maybe this Ordell can add weight - he's a safety inspector at the end of the day.#nl#All I keep thinking about is the ones that died.#nl#I was the last one to join the SWDP before the disaster.#nl#I started as staff number 239 on that project, but there isn't 239 of us anymore."
+1c67,Tape_DoNotPlay_Line0,Unknown,,29204,[Unintelligible]
+1cd,After_Death_Wake_Up_Line0,Simon,,7517,[GASP] Oh Fuck
+1ce,After_Death_Wake_Up_Line1,Simon,,6551,[GASP] [Cough]
+1d0,Choking_Line0,Simon,,2466,[Simon chokes]
+1d1,Choking_Line1,Simon,,2839,[Simon chokes]
+1d14,Observable_Dialogues_MemorialAntenatal,Zoe,,7246,He had just been to our antenatal clinc a week before. Twins. 
+1d15,Seabed_Line0,Zoe,Simon,3038,You're almost there. You know what you need to do.
+1d16,Seabed_Line1,Zoe,Simon,4643,Please don't do this Simon. It's not how this should go.
+1d17,Seabed_Line7,Zoe,Simon,11927,I need to get ready. There's more coming in. There's going to be so many. I have to get back there they need me.
+1d18,Escape_DoorPanic1,Unknown,,4674,Help! I'm stuck in here! The door is jammed!#nl#
+1d19,Escape_DoorPanic2,Unknown,,3144,Someone there?? Open this up!! 
+1d1a,Escape_DoorPanic3,Unknown,,3479,What's going on?? What's that alarm!?
+1d1b,Escape_DoorPanic4,Unknown,,2289,Hey! Hey!!!
+1d1c,Escape_DoorPanic5,Unknown,,4079,Hey - help me get this door open! Please!!
+1d1d,Escape_DoorPanic6,Unknown,,5809,This can't be happening. What the fuck.. this can't be happening.
+1d33,ManyIntoOne_Line2,Simon,,1160,Back here again...
+1d34,Ending_Forever_Line1,Zoe,Simon,3928,We'll keep trying. Together. 
+1d93,Otherworld Escape_Line0,Unknown Voice Zoe,Simon,1114,No!
+1e2c,Show_Her_You_Understand_Line0,Zoe,,4233,Temp Show Her You Understand CRTV Dialogue
+1f86,CEG_Basement_Line2,SWDP Boss,Joe McKenzie,3017,I need an update Joe...
+1f87,CEG_Basement_Line3,SWDP Boss,Joe McKenzie,5783,Joe! Report in! I can feel the bones of this place shaking!
+1f88,CEG_Basement_Line4,Joe McKenzie,SWDP Boss,4850,It's the RCU that... [static]... I told them it was junk!! 
+1f89,CEG_Basement_Line5,Joe McKenzie,,7767,"We've lost power. Emergency Lighting is on to guide people out, but we'll need that backup generator online asap if we're going to stop this.#nl#"
+1f8a,CEG_Basement_Line6,Joe McKenzie,,5017,This is getting out of hand. Someone get to that Control Room or we're f- [static]
+1f91,The_Patient_V2_Line81,Dr. Glenn,Zoe,2649,"Come on Nurse, your patient hasn't got all day."
+1f92,The_Patient_V2_Line82,Dr. Glenn,Zoe,3803,"Once you have the films printed, bring them to the light box for assessment. "
+1f94,Ending_ScifilentHill_Line0,Automated Voice,Simon,4319,Warning. Evacuation Cryo Sleep Process Interrupted. 
+1f95,Ending_ScifilentHill_Line1,Automated Voice,Simon,5086,Cryo Sleep Chamber - 1 -  for crew member - Ordell - interrupted.
+1f96,Ending_ScifilentHill_Line2,Zoe,Simon,1839,"[Static] Come back to me, Simon."
+1f97,Ending_ScifilentHill_Line3,Zoe,Simon,6174,"Don't leave me here Simon, please.#nl#Turn it around."
+1f98,Ending_ScifilentHill_Line4,Zoe,Simon,11122,I know he would have talked you into leaving.#nl#I know he would have told you we were already gone.#nl#But we're not.
+1f99,Ending_ScifilentHill_Line5,Zoe,Simon,1428,We're still here.
+1f9a,Ending_ScifilentHill_Line6,Zoe,Simon,1907,"Simon, come back for us."
+1fa9,CEG_Basement_Line7,Interviewer 1,Simon,11553,"Mr. Ordell, and if the committee will indulge me, I'd like to walk through the events of that night. Step by step, as it happened. "
+1faa,CEG_Basement_Line8,Interviewer 1,Simon,9496,"Mr. Ordell, I know you aren't feeling your best so soon after... but please, we must continue."
+1fab,CEG_Basement_Line9,Joe McKenzie,Simon,5467,Head up to the Aux Room and open up the backup lines. See if that can bring the pressure down.
+1fac,CEG_Basement_Line10,Joe McKenzie,Simon,9983,"Whoever is in that control room - whatever you did... I think it's made it worse. We need to evacuate now. Get the davits running, we need to go!!"
+1fad,CEG_Basement_Line11,Interviewer 1,Simon,10535,Hearing this back... I appreciate it's hard. But with these tragic events so clearly in mind... let me ask you that question again.
+1faf,CRTV_I_Know_Line0,Unknown,,1309,I know what you saw.
+1fb0,CRTV_I_Know_Line1,Unknown,,1990,You carry the weight on your back.
+1fb1,CRTV_I_Know_Line2,Unknown,,3210,You keep it all covered until it covers you too.
+1fb2,CRTV_I_Know_Line3,Unknown,,1671,You can't even see yourself anymore.
+1fb3,CRTV_I_Know_Line4,Unknown,,3056,I hope you feed on that 'lifeline' until you burst. 
+1fb4,CRTV_I_Know_Line5,Unknown,,1818,Until you choke. 
+1fb5,Ending_ScifilentHill_Line8,Automated Voice,Simon,5454,Cryo Sleep Chamber - 2 - for crew member - Shaw - active.
+1fb6,Ending_ScifilentHill_Line9,Automated Voice,Simon,4790,Cryo Sleep Chambers - 3 - through - 20 - Uninhabited.
+1fb9,VHF_SupermarketHandouts_Line0,Unknown Female,Unknown,23467,"I can't believe it's come to this so quickly.#nl#These are hardworking people, they deserve better.#nl#They're the ones who have kept this place going all these years, and now you want us to just.... hope for handouts? Donations from the stranded tourists and absent landlords?#nl#We need actual help. A bit of respect wouldn't go amiss either."
+1fbf,Inside_Clara_Tower_Line5,Exhibit Voice,,29926,"Standing proudly at the heart of our community, the Chapman Energy Group Headquarters is a beacon of both modern architecture and modern enterprise.#nl#From this commanding tower, our dedicated leadership team directs innovation across the island and beyond.#nl#Designed with efficiency and clarity of purpose, the building offers panoramic views of the entire campus, reminding us daily of the progress we make, together."
+1fc1,Inside_Clara_Tower_Line6,Exhibit Voice,,23333,"Here at our state-of-the-art on-site Refinery complex, the energy of tomorrow is shaped today.#nl#Perfectly positioned on the gateway to the North Sea, and uniquely linked to the SWDP facility.#nl#With its cutting-edge design and tireless workforce, the refinery stands as a shining example of British industrial excellence."
+1fc2,Inside_Clara_Tower_Line7,Exhibit Voice,,28049,"Atlas Square is the vibrant social centre of our campus. A place where employees and their families can gather, relax, and enjoy a variety of convenient shops and amenities.#nl#At its heart stands the striking Atlas Sculpture, symbolising the enduring strength and heritage of the Chapman Energy Group.#nl#It's a proud reminder of the community we've built, brick by brick."
+1fc3,Inside_Clara_Tower_Line8,Exhibit Voice,,27712,"The Brae Apartments offer comfortable, contemporary living for our valued family of employees.#nl#Thoughtfully arranged and carefully designed, these cosy modern homes provide everything a family needs to thrive in our beautiful corner of the island.#nl#From there, a short stroll brings you straight onto the main street of Atlas Way, making the morning commute as efficient as can be."
+1fc4,Inside_Clara_Tower_Line9,Exhibit Voice,,30447,"To meet the growing demand from our flourishing workforce on St. Amelia, the Bridgeburn Estate represents the next chapter in our commitment to high-quality employee accommodation.#nl#This charming residential neighbourhood features efficient layouts and a close-knit community spirit.#nl#It's the perfect setting for families who want to be part of the region's remarkable industrial future, while enjoying a slice of rural island life."
+1fc6,Protest_Audio_Clear_Line0,Protest Leader,,19008,You all know why we're here. And it's not because we want to be. Not because we like standing in the cold with signs and chants and torn up bed sheets. We're here because we have no choice.
+1fc7,Protest_Audio_Clear_Line1,Protest Leader,,28894,"Ninety Five People. Fathers, Husbands, Sons, Daughters, Friends, Colleagues. All taken. NOT by accident. NOT by fate. By negligence. By GREED. By people who thought installing some alarms and doing a regular safety check was just too much effort."
+1fc8,Protest_Audio_Clear_Line2,Protest Leader,,13581,They are trying to tell us it was unforseeable. That it was one of us that failed them. But we know better - because we LIVED IT.
+1fc9,Protest_Audio_Clear_Line3,Protest Leader,,10181,"We heard the sirens and saw the smoke. We rallied the boats and tried to save who we could, that led to even more dying. "
+1fca,Protest_Audio_Clear_Line4,Protest Leader,,18302,"But even now, when we STILL can't leave the island because of it. When fish are drowning and the birds are grounded. When they won't let us out, or anyone in. We STILL fight. "
+1fcb,Protest_Audio_Clear_Line5,Protest Leader,,12418,They might try to move on. Might use a 'star witness' to fend it all off. But they forget that WE haven't moved on. 
+1fcc,Protest_Audio_Clear_Line6,Protest Leader,,3419,We persist. 
+1fcd,Protest_Audio_Clear_Line7,Protest Leader,,10444,This isn't just about what happened - it's about what they are still doing. Still denying. Still hiding. 
+1fce,Protest_Audio_Clear_Line8,Protest Leader,,10545,This… this right here - this is THEIR version of the truth. Pages redacted. A report that came out of nowhere. 
+1fcf,Protest_Audio_Clear_Line9,Protest Leader,,6679,We won't let that happen. We can't.
+1fd0,Protest_Audio_Clear_Line10,Protest Leader,,10403,"We will show them the TRUTH. Of who we are, what we've seen, and what they've put us through!!"
+1fd2,Ending_ScifilentHill_Line10,Automated Voice,Simon,1643,"I'm sorry, Simon."
+2076,Tourist_Centre_Line0,Receptionist,,3731,Thank you for calling the St. Amelia Tourist Centre. 
+2077,Tourist_Centre_Line1,Receptionist,,8374,"Due to the ongoing situation affecting the island, we are closed for the foreseeable future and all pre-booked excursions are postponed."
+2078,Tourist_Centre_Line2,Receptionist,,7624,"We will contact customers as soon as we are able, but be advised it may be several months until we are able to do so. "
+2079,Tourist_Centre_Line3,Receptionist,,3626,"Thank you for your custom, and we hope to see you again soon."
+207b,District_Council_A_Line0,Receptionist,,3944,Thank you for calling the St. Amelia District Council.
+207c,District_Council_A_Line1,Receptionist,,4392,There is no one available to take your call at present.
+207d,District_Council_A_Line2,Receptionist,,4592,Please refer to the recently issued guidance regarding keeping safe at this time.
+207e,District_Council_A_Line3,Receptionist,,12653,"Council representatives will be conducting regular neighbourhood visits to deal with any inquiries you may have, so please see your local noticeboard for the relevant timetable. Thank you."
+2081,Haldane_Hotel_Line0,Hotel Manager,,2503,You've reached The Haldane Hotel.
+2082,Haldane_Hotel_Line1,Hotel Manager,,8547,"Please note that as we are now a dedicated support location for the ongoing crisis, we are unable to provide accommodation for the general public."
+2083,Haldane_Hotel_Line2,Hotel Manager,,9242,"All rooms are reserved for patient overflow from St. Amelia Medical Centre, until full service there can be fully restored. Thank you for your patience."
+2085,WHO_AtlasSquare_Line0,Automated Phone Service Voice,,14446,Thank you for calling W H O. The last call received to this line was from telephone number 496 0112
+2087,WHO_TownSquare_Line0,Automated Phone Service Voice,,14794,Thank you for calling W H O. The last call received to this line was from telephone number 496 0842
+2089,WHO_Else_Line0,Automated Phone Service Voice,,10117,Thank you for calling W H O. There have been no recent calls to this line in the previous 7 days. Thank you.
+208c,CEG_Lockers_Line0,Manager,,8629,"Everywhere I phone I get an answer machine message saying they are closed, so here is another for you, with a bit of advice."
+208d,CEG_Lockers_Line1,Manager,,4987,"If you ever get a chance to leave this island, take it."
+208e,CEG_Lockers_Line2,Manager,,6245,"As soon as the ferries come back on, get on the first one and never look back."
+208f,CEG_Lockers_Line3,Manager,,10649,"This place is done for, believe me. CEG has made sure of that. Shaw has made sure of that... (sigh) and now Ordell has made sure of that."
+2091,Calling_Richard_ClaraWoods_Line0,Richard,,7213,Not the worst way to go...
+2093,Calling_Richard_TownSquare_Line0,Richard,Simon,21975,"I can see you're still wrestling with this, but nothing's changed. It's still the same deal. Still the right thing. “The Last Survivor of S.W.D.P.” - they'll believe anything you say. And look. You got a brand new heart out of it.#nl#"
+20ac,Ending_Constant_Part_Line3b,Richard,Simon,1485,WHAT WAS I SUPPOSED TO DO?#nl#
+20ea,Ending_Dog_Line0,Dog,,2940,Listen. This has gone on far too long.
+20eb,Ending_Dog_Line1,Dog,,1948,Do you not think that this town has been through enough?
+20ec,Ending_Dog_Line2,Dog,,3077,Do you not think that maybe you could stop making everything about yourselves?
+20ed,Ending_Dog_Line3,Dog,,6311,Honest to god. I've been sat waiting for one of you to place a coin in my head for what feels like an eternity.
+20ee,Ending_Dog_Line4,Dog,,8590,"Watching you go back and forth on your little loops, all worried about yourselves, not even bothering with me sitting there looking at you every time you pass me by?"
+20ef,Ending_Dog_Line5,Dog,,1802,I've been freezing my arse off out here!
+20f0,Ending_Dog_Line6,Dog,,3135,"What about the dogs, eh? Think of the dogs!"
+20f1,Ending_Dog_Line7,Dog,,2334,Come on. We're putting an end to this.
+20f2,Ending_Dog_Line8,Dog,,1240,I said come on!
+20f3,Ending_Dog_Line9,Dog,,3886,"There. Now talk it out, and then shut up."
+20f4,Ending_Dog_Line10,Dog,,2267,Get your f... hands away from me.
+20f5,Ending_Dog_Line11,Dog,,5274,No no no no. Not this again. No no NO CHANCE.
+20f6,Ending_Dog_Line12,Dog,,5189,Come on to... woof woof woof! Eh? Woof woof!!
+20f8,Projector_Puzzle_Success_Line1,Exhibit Voice,,13877,"Thank you for all attending this, unfortunate meeting. We're going to touch on a few things today regarding the future of Richard at CEG, and each director has presented their top line concerns. "
+20f9,Projector_Puzzle_Success_Line2,Exhibit Voice,,10565,"The Press naturally have plenty to say already, and the unions are now foaming at the mouth, demanding resignations."
+20fa,Projector_Puzzle_Success_Line3,Exhibit Voice,,7143,Our team structure is in disarray as employees begin to question their managers.
+20fb,Projector_Puzzle_Success_Line4,Exhibit Voice,,8362,"Share price is tumbling, of course, which is to be expected, and shareholders are demanding immediate change."
+20fc,Projector_Puzzle_Success_Line5,Exhibit Voice,,10327,"Then of course, there's the upcoming tribunal, to which Richard has promised a 'star witness' to help clear his name of wrongdoing. "
+20fd,Projector_Puzzle_Success_Line6,Exhibit Voice,,14263,"This is a difficult conversation to have, and it's not often we have to assess the future of...#nl#well, the founder of the company.  "
+20fe,Projector_Puzzle_Success_Line7,Exhibit Voice,,3059,Anything you would like to add Mr. Shaw?
+21d1,Zoe_Tape_AlanDuncan_Line0,Zoe,,17948,"Male patient presents with major injuries to sternum and left side, absent of breath sounds and no movement in chest.#nl#Placed on vent. Irregular pulse.#nl#I'll do what I can but…"
+21d3,Zoe_Tape_MatthewClark_Line0,Zoe,,17351,"Male patient came in… stunned or in shock.#nl#He followed my instructions, but nothing he said made any sense.#nl#He physically seemed fine, other than a small cut on his forehead. "
+21d5,Zoe_Tape_SarahWatson_Line0,Zoe,,36945,"Female patient, severe head trauma.#nl#I… I'm not sure what I can do for her.#nl#The pulse is normal at 90 for now, and breathing is fine on 2 litres but...#nl#She's split right open.#nl#Barely holding together.#nl#I can't fix this…"
+21d7,Zoe_Tape_LesleyGreer_Line0,Zoe,,20607,"Female patient presents with head trauma and burns on the left side.#nl#Pulse and breath sounds normal, but pupils unequal and non-reactive to light or motion.#nl#She's not blind, but she's not reacting.#nl#I don't understand."
+21d9,Zoe_Tape_GeorgeMcEwan_Line0,Zoe,,38550,Male patient… he… he's still awake.#nl#There's not a patch on him that isn't 2nd or 3rd degree.#nl#He must have lost 95%.#nl#I can't cool him down.#nl#He's in agony.#nl#And I can't cool him down. 
+2a1,Painful_Vision_1_Line0,Unknown,Simon,6567,Oh the things you could do...#nl##nl#with that voice of yours.#nl##nl#The stories you could tell.
+322,Wake_Up_Line3,Simon,Unknown,9091,Hello? Someone there?
+329,Cold_Open_5,Simon,,7392,This doesn't make any sense.
+416,Answer_1_Message_Starts,Answer Machine,,4683,You have - one - new message. Message one:
+44d,Entering_Clinic_1,Simon,Zoe,7431,Zoe? Zoe Ellis? It's Simon.
+50c,Zoe_To_Jess_1_Line0,Zoe,Jessica White,16898,"Jess I spent days looking after them. I apologized over and over, but nobody would listen.... and then they just took him away. And now I don't know... and now I don't know what will happen next. No one will tell me.#nl##nl#Why won't they tell me?"
+52e,Calling_Emergency_900_Line0,Automated Phone Service Voice,,6728,The number you have dialed has not been recognised - please check and try again.
+53b,Medical_Centre_Line0,Unknown,,3572,"... we don't have the supplies or staff to deal with something on this scale.#nl#You'll need to get them over to the mainland, not here."
+53c,Medical_Centre_Line1,Unknown,,4580,(inaudible response)
+53d,Medical_Centre_Line2,Unknown,,5245,"Yes I understand that, but we do not have the capability. It's not an option."
+53e,Medical_Centre_Line3,Unknown,,2683,"There are protocols for this, why are you coming to us?"
+53f,Medical_Centre_Line4,Unknown,,1104,How many?!
+540,Medical_Centre_Line5,Unknown,,4828,Jesus Christ... I'll put out a call to all staff - but this is insanity.#nl#People ARE going to die.
+548,Observable_Memorial_Photo,Zoe,,7099,"""Joe McKenzie - husband and father.""#nl#I'm so sorry Joe."
+549,Observable_Victim_Photo_2,Zoe,,3908,No name. So young.
+559,Medical_Centre_Line6,Unknown,,3636,(inaudible response)
+55a,Medical_Centre_Line7,Unknown,,3179,(inaudible response)
+55b,Medical_Centre_Line8,Unknown,,3505,(inaudible response)
+606,Wake_Up_Line1,Simon,,8305,What the hell??
+615,Cold_Open_7,Simon,,3446,Ok... someone has to know what's going on here.
+618,Cold_Open_9,Simon,Simon,3056,Not recognized!? It's Emergency Services!
+61a,Entering_Room_204_Line1,Unknown Voice Richard,,6669,Simon. We talked about this. It's a done deal.
+61b,Entering_Room_204_Line4,Simon,,4343,What the hell?
+61c,Entering_Room_204_Line3,Unknown Voice Richard,,10218,"I know it's a difficult time for you right now, but it's important that you stay on the right side of this. That's why I'm here."
+625,Calling_Operator_Line0,Automated Operator Voice,,5399,The St. Amelia Operator Services are currently suspended until further notice.
+627,Inside_Zoes_House_2_Line3,Simon,,1029,Zoe Ellis.
+62e,Searching_for_Zoe_5,Simon,,1981,It's the same fluid that's in my IV...
+67b,Revealing_Mr_Stewart_Line3,Zoe,,563,Oh god...
+688,Apartment_Intercom_Line0,Mrs. McKenzie,Mary,3800,"Mary, I'm downstairs. Are you seeing this?? "
+6e1,Wake_Up_2_Line0,Simon,,1015,Oh my god...
+6e2,Wake_Up_2_Line1,Simon,,1411,I don't understand...
+6e4,Journey_To_Clara_Woods_3,Simon,,4090,Wait a minute... No this isn't-
+7c,Attack_Grunts_Line0,,,295,Urgh
+7d,Attack_Grunts_Line1,,,321,Urgh
+7d9,Otherworld_Escape_2,Simon,,7242,What the fuck is going on...
+7e,Attack_Grunts_Line2,,,361,Urgh
+7f,Attack_Grunts_Line3,,,402,Urgh
+80,Attack_Grunts_Line4,,,311,Urgh
+81,Attack_Grunts_Line5,,,305,Argh
+82,Attack_Grunts_Line6,,,308,Argh
+83,Attack_Grunts_Line7,,,392,Argh
+84,Attack_Grunts_Line8,,,351,Argh
+85,Attack_Grunts_Line9,,,347,Argh
+85c,Seam_Tear_Line7,Douglas,Mags,3395,"Honey it's me, we've got a big problem here."
+860,Seam_Tear_Line2,Boss,Unknown,5850,"Up you get, lads. Code red, level 1, whatever you want to call it - get up!"
+864,Seam_Tear_Line5,Comms Officer,,4483,"PSV to S.W.D.P. Radio Room, come in?"
+86c,Seam_Tear_Line12,Worker 1,,5050,"Come on, come on, come on!"
+874,Seam_Tear_Line20,Scott,Douglas,3763,They're jumping from the top deck Doug... Fucking hell.
+8f3,Playing_Richards_Tape_Line0,Richard,,5957,"Ok, this time."
+914,Answer_Eviction_1_Line0,Unknown Female,,6367,I've just had a letter through the door telling me... ...telling me that we have to leave the apartment because Harold died?
+915,Answer_Eviction_1_Line1,Unknown Female,,11533,"It says he was the one eligible for employee housing, and now that he's dead... me and the kids have to leave. Is this true?! Are they really doing this to us?!"
+a00,The_Patient_Line0,Zoe,,4295,I shouldn't be back in here. I'm not ready.
+a4e,Zoes_Journey_To_Medical_11,Zoe,,2264,"Mr. Stewart, are you there? It's Zoe."
+a4f,Zoes_Journey_To_Medical_12,Zoe,,3499,The front door was locked. Is everything ok?
+a51,Answer_Phone_Mr_Stewart_Line0,Zoe,,20813,"Hi... Mr. Stewart - listen, I'm not able to do any house visits at the moment.#nl#Do you think you could get someone to pick up your medication from the pharmacy today?#nl#I can't really... I don't think I'm going to be around for a while, is all."
+a7c,Zoes_Journey_To_Medical_21,Zoe,,2095,Oh god... there's more of them...
+a9a,Zoes_Journey_To_Medical_8,Zoe,,1050,I should check my pager.
+a9c,Zoes_Journey_To_Medical_7,Zoe,,1329,More messages coming in.
+aa2,Revealing_Mr_Stewart_Line0,Zoe,Mr.Stewart,893,Mr. Stewart?
+ab0,Zoe_Pleads_For_Simon_3_Line0,Zoe,,7828,He shouldn't have come back. Now I need to try again. I need to do it all again. Why did you come back??
+b45,Observable_Dialogues_Burnt_Out_Boat,Simon,,1517,Oh god...
+b68,Journey_To_Clara_Woods_1,Simon,,2794,This can't be happening again...
+c24,Simons_Journey_To_Medical_2,Simon,,4182,"Shit, these pipes are carving up the town."
+c27,Simons_Journey_To_Medical_3,Simon,,1561,I'll need to find another way around.
+c28,Simons_Journey_To_Medical_7,Simon,,1429,"Zoe, please, wait!"
+c5d,Answer_Call_From_Council_Line0,Unknown,,3298,"Hi, I'm calling with some more bad news I'm afraid..."
+c6c,Answer_Pull_Outs_Line0,Unknown,,14067,"This is for Frank - Anderberg and Amelia Water have pulled out of site works. Said they refuse to be a part of the process now that the truth is coming out. Don't blame them. You'll need to find someone else, but I don't fancy your chances."
+cb4,Answer_Call_From_Council_Line1,Unknown,,6102,The three months' hold that's been proposed is now considered 'minimum' - it could be much longer.
+cb5,Answer_Call_From_Council_Line2,Unknown,,5500,They are saying the long term damage is so widespread that clean up and repair could take over a YEAR.
+cb6,Answer_Call_From_Council_Line3,Unknown,,7633,"There's talk of a support fund being set up to support businesses, but no one is going to pay out until an inquiry into who is to blame is completed."
+cb7,Answer_Call_From_Council_Line4,Unknown,,4700,"So for now, I'd look elsewhere for help. Good luck."
+cdf,Apartment_Intercom_Line1,Mary,Mrs. McKenzie,4353,Seeing what Dianne it's 3 in the morning!
+ce0,Apartment_Intercom_Line2,Mrs. McKenzie,Mary,2701,Look out the window - the hospital.
+dd5,Simons_Journey_To_Medical_14,Simon,Zoe,484,Zoe?
+e0f,Confrontations_Push_Through_Line0,Richard,Simon,1233,I know what you want.
+e12,Confrontations_Push_Through_Line4,Richard,Simon,4633,"This town had nothing, and I brought them an opportunity."
+e13,Confrontations_Push_Through_Line5,Richard,Simon,2900,Then it fell apart... Literally!#nl#
+e14,Confrontations_Push_Through_Line6,Richard,Simon,4567,But when it did - do you know what they wanted next Simon?
+e15,Confrontations_Push_Through_Line7,Richard,Simon,3000,Answers. Someone to blame. 
+ec3,The_Patient_Line19,Dr. Glenn,Zoe,11589,"(Get them on red. Yes, red.)#nl#First off, we need to know what we're working with. Start with the basics. Blood pressure - what are we at?"
+ec5,Blood_Pressure_Help_4,Dr. Glenn,Zoe,6050,(sigh) Try again. You aren't reading it correctly - what's the blood pressure?
+ec6,The_Patient_Line22,Zoe,Dr. Glenn,1778,It's low - 70 over 40.
+ec8,The_Patient_Line24,Dr. Glenn,Zoe,949,What's the Pulse?
+ec9,The_Patient_Line25,Zoe,Dr. Glenn,2220,162.
+eca,The_Patient_Line26,Dr. Glenn,Zoe,2126,Ok and Blood Oxygen levels?
+ecb,The_Patient_Line27,Zoe,Dr. Glenn,2881,"Ok, very low - 80%."
+ece,Pulse_Help_1,Dr. Glenn,Zoe,5862,"We're running out of time Zoe, and you've already told me the Blood Pressure reading. I need the pulse."
+f73,The_Patient_From_Inside_Line0,Dr. Glenn,Zoe,4629,"That wasn't so hard, was it? Even for someone like you."
+f74,The_Patient_From_Inside_Line1,Zoe,Dr. Glenn,2834,What now?
+f75,The_Patient_From_Inside_Line2,Dr. Glenn,Zoe,11342,Now we make an incision. From the Chest X-Ray I feel there is enough reason to perform a median sternotomy and control the internal bleeding. Are you capable of that?
+f76,The_Patient_From_Inside_Line3,Zoe,Dr. Glenn,3498,I... yes.
+f77,The_Patient_From_Inside_Line4,Dr. Glenn,Zoe,3671,"Ok take the scalpel, and pull the drape over."
+f78,The_Patient_From_Inside_Line5,Dr. Glenn,Zoe,1013,Come on Nurse.
+f79,The_Patient_From_Inside_Line6,Dr. Glenn,Zoe,20768,"Honestly the patient would stand more of a chance if he did it himself at this rate. Why don't you put the scalpel in his hand, hmm?#nl#Or do you want to wait for me to finish up with the rest here and hold your hand?#nl#You are nothing, nurse. You're useless. They're all going to die and there's nothing you can do to stop it."
+f7a,The_Patient_From_Inside_Line7,Simon,Zoe,3533,"[A muffled, panicked plea]"
+fb1,Apartment_Intercom_Line3,Mary,Mrs. McKenzie,2066,What about it? 
+fb2,Apartment_Intercom_Line4,Mrs. McKenzie,Mary,4552,There must be 100 people here. I think Joe is in there.
+fb3,Apartment_Intercom_Line5,Mary,Mrs. McKenzie,3368,He can't be - he's miles away!
+fb4,Apartment_Intercom_Line6,Mrs. McKenzie,Mary,1762,Mary there's body bags.

@@ -1,0 +1,9 @@
+# Everything in 002_TEXT/ is Python stdlib only. Install with:
+#   pip install -r requirements.txt
+fsb5
+
+# Needed for tools/decode_sample_to_ogg.py (local Vorbis decode, no
+# FModel required). Ships prebuilt libvorbis.dll/libogg.dll for Windows -
+# fsb5's own decode path needs one of these two present, see
+# Audio_Modding_Guide.md "Known limits and gotchas" for why.
+pyogg

@@ -1,0 +1,10 @@
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_ACrimeOnOurCommunity_D
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_BringDownCEG_D
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_CPoundG_D
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_LetTheFerriesIn_D
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_LetTheFerriesIn_RED
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_NoCEG_Fossil_D
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_NoCEG_RedX_D
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_SaveOurTown_D
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_ThisTownIsOurs_D
+Townfall/Content/Townfall/Environment/Props/Misc/ProtestScans/T_Placard_WeNeedJustice_D

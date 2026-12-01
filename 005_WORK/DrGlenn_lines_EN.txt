@@ -1,0 +1,305 @@
+001. [109b] DrGlenn_StageIntros_Stage0 (Dr Glenn (Automated Line))
+You have reached the office of Dr. Glenn. Please select from the following options using your keypad.
+
+002. [109d] DrGlenn_Stage0_Options_Line1 (Dr Glenn (Automated Line))
+If you are an existing patient, and wish to arrange an appointment, please press 1.
+
+003. [109e] DrGlenn_Stage0_Options_Line2 (Dr Glenn (Automated Line))
+If you are a recent referral, please press 2.
+
+004. [109f] DrGlenn_Stage0_Options_Line3 (Dr Glenn (Automated Line))
+If you are Zoe Ellis, press 3.
+
+005. [10a0] DrGlenn_StageIntros_Stage1 (Dr Glenn (Automated Line))
+Please state your role within the St. Amelia Health Service.
+
+006. [10a1] DrGlenn_StageIntros_Stage2 (Dr Glenn (Automated Line))
+On arriving at the Stewart Residence, how would you describe your patient's condition?
+
+007. [10a2] DrGlenn_StageIntros_Stage3 (Dr Glenn (Automated Line))
+Who is to blame for the death of Mr. Stewart?
+
+008. [10a5] DrGlenn_StageFails_Stage0 (Dr Glenn (Automated Line))
+Don't pretend you are a patient Zoe, please try again.
+
+009. [10a6] DrGlenn_StageFails_Stage1 (Dr Glenn (Automated Line))
+Well that's just not true, please try again.
+
+010. [10a7] DrGlenn_StageFails_Stage2_1 (Dr Glenn (Automated Line))
+Well as expected, it sounds like your diagnosis skills are severely lacking. Try again.
+
+011. [10a8] DrGlenn_StageFails_Stage2_3 (Dr Glenn (Automated Line))
+If you want to work in this profession you need to make a call. There is no room for uncertainty.
+
+012. [10a9] DrGlenn_Complete_Line0 (Dr Glenn (Automated Line))
+Pathetic really. We expect better than that. All of us do.#nl#Anyway... We need all the help we can get I suppose.#nl#Report to surgery now... I'll open the gate. Don't waste any more time.
+
+013. [10ab] DrGlenn_Stage1_Options_Line0 (Dr Glenn (Automated Line))
+If you are a qualified Doctor, please press 1.
+
+014. [10ac] DrGlenn_Stage1_Options_Line1 (Dr Glenn (Automated Line))
+If you are just a nurse, please press 2.
+
+015. [10ae] DrGlenn_Stage2_Options_Line0 (Dr Glenn (Automated Line))
+If he was in a healthy & stable condition, press 1.
+
+016. [10af] DrGlenn_Stage2_Options_Line1 (Dr Glenn (Automated Line))
+If he died from neglect, press 2.
+
+017. [10b0] DrGlenn_Stage2_Options_Line2 (Dr Glenn (Automated Line))
+If you are unsure, press 3.
+
+018. [10b2] DrGlenn_Stage3_Options_Line0 (Dr Glenn (Automated Line))
+If you were to blame. press 1.
+
+019. [10b8] DrGlenn_Stage0_Options_Line4 (Dr Glenn (Automated Line))
+To repeat those options, press Star.
+
+020. [10b9] DrGlenn_Stage1_Options_Line2 (Dr Glenn (Automated Line))
+If you really need me to repeat those options, press Star.
+
+021. [10ba] DrGlenn_Stage2_Options_Line3 (Dr Glenn (Automated Line))
+To repeat, press Star.
+
+022. [10bb] DrGlenn_Stage3_Options_Line1 (Dr Glenn (Automated Line))
+If you need me to repeat the obvious, press Star.
+
+023. [164d] Blood_Pressure_Help_2 (Dr. Glenn)
+Are we going back to basics Nurse? Two Separate Numbers - one over the other.
+
+024. [164e] Blood_Pressure_Help_3 (Dr. Glenn)
+That's the patient's pulse. I'm not even sure it's correct either. Systolic and Diastolic - two numbers please, come on.
+
+025. [164f] Pulse_Help_2 (Dr. Glenn)
+If you give me a percentage then you are reading the blood oxygen levels NOT the pulse. Come on Zoe.
+
+026. [1650] Pulse_Help_3 (Dr. Glenn)
+Give me the correct pulse now or this is going on your record. A normal BPM is between 60 and 100 - I expect theirs to be elevated though.
+
+027. [1651] Oxygen_Help_1 (Dr. Glenn)
+Nurse, am I not coming through clearly? This is borderline malpractice, get it together. Blood Oxygen levels please - a percentage.
+
+028. [1652] Oxygen_Help_3 (Dr. Glenn)
+I don't know what that figure relates to but it's certainly not his SpO2.
+
+029. [16d4] Blood_Pressure_Help_1 (Dr. Glenn)
+Well that does sound like a blood pressure reading, but not a sensible one. Try again.
+
+030. [16d5] Blood_Pressure_Help_5 (Dr. Glenn)
+That's a completely incorrect reading. A healthy blood pressure will be something like 110 over 70.
+
+031. [16d6] Pulse_Help_4 (Dr. Glenn)
+Jesus Zoe, the Pulse. B. P. M. Single figure.
+
+032. [16d7] Pulse_Help_5 (Dr. Glenn)
+That's definitely a pulse reading, but that can't possibly be correct.
+
+033. [16d8] Oxygen_Help_4 (Dr. Glenn)
+Zoe I have got a lot going on here and could do without this nonsense. SpO2 - a simple percentage read out.
+
+034. [16d9] Oxygen_Help_5 (Dr. Glenn)
+That IS a blood oxygen reading but not a realistic one. You must be reading the wrong monitor.
+
+035. [1999] The_Patient_V2_Line0 (Dr. Glenn)
+Nurse Ellis if you are in the surgery, please use the intercom.
+
+036. [199a] The_Patient_V2_Line1 (Dr. Glenn)
+The intercom, Zoe. Talk to me.
+
+037. [199b] The_Patient_V2_Line2 (Dr. Glenn)
+(Sigh)... for christ's sake.
+
+038. [199c] The_Patient_V2_Line3 (Dr. Glenn)
+NURSE ELLIS. USE THE INTERCOM. I WON'T BE ABLE TO HELP YOU OTHERWISE.
+
+039. [199e] The_Patient_V2_Line5 (Dr. Glenn)
+Nurse. I was hoping for someone more qualified, but I suppose you'll have to do.
+
+040. [199f] The_Patient_V2_Line6 (Dr. Glenn)
+(Sigh) Well, about time. I was hoping for someone more qualified, but you'll have to do.
+
+041. [19a1] The_Patient_V2_Line8 (Dr. Glenn)
+Well, if you can give me the answers I need, I can try to... guide you through this remotely. I shouldn't have to, but here we are.
+
+042. [19a4] The_Patient_V2_Line10 (Dr. Glenn)
+Come on Zoe, Blood Pressure reading please.
+
+043. [19a5] The_Patient_V2_Line11 (Dr. Glenn)
+Nurse Ellis - Blood Oxygen levels - read the vitals and tell me what you see.
+
+044. [19a6] The_Patient_V2_Line12 (Dr. Glenn)
+I need his heart rate Zoe if I'm going to help you - surely you can do that?
+
+045. [19a7] The_Patient_V2_Line13 (Dr. Glenn)
+(Ugh) Talk to me. Tell me something!
+
+046. [19a8] The_Patient_V2_Line14 (Dr. Glenn)
+(Ugh) This is ridiculous. I can't even get a simple reading from her.
+
+047. [19a9] The_Patient_V2_Line15 (Dr. Glenn)
+Ok... (sigh)
+
+048. [19aa] The_Patient_V2_Line16 (Dr. Glenn)
+Obviously I can't tell from here, but it sounds like there has been some serious trauma that has resulted in blood loss, possibly pooling in the pleural space in the chest.
+
+049. [19ab] The_Patient_V2_Line17 (Dr. Glenn)
+First though, we need to get some of these readings under control. We'll need to hook up an infusion cocktail of, um, 2.5mg Dextracyclate, 3mg Hydroxalene and um, 11mg Tensobromide. Are you writing this down?
+
+050. [19ad] The_Patient_V2_Line19 (Dr. Glenn)
+Oh, for christ's sake!
+
+051. [19af] The_Patient_V2_Line21 (Dr. Glenn)
+Listen, we're low in supplies on this island as it is. You can check the Pharmacy Store Room, but given the situation you might need to see what you can scrounge up from other wards.#nl#Go. Now.
+
+052. [19b2] The_Patient_V2_Line24 (Dr. Glenn)
+Right, well I'm at the shorefront site now tending to patients that are coming in.#nl#We've got too many to deal with so I'm sending those in dire need to the medical centre.#nl#You should have a patient in front of you and there are more on the way.#nl#We don't know who he is, but I've arranged x-rays of the head and chest and have vitals hooked up.#nl#I need the other staff with me here on site, so you are on your own for now.#nl#Try not to bother anyone.
+
+053. [19b4] The_Patient_V2_Line26 (Dr. Glenn)
+Well, obviously you'll need X-Ray imaging to understand what's truly going on here.#nl#You'll need to go next door and use the X-Ray System to image both the Head and Chest.#nl#It's a fairly straight forward process, hopefully you can handle it.#nl#I'll have my assistant page you the pin code for the door in a moment.
+
+054. [19b5] The_Patient_V2_Line27 (Dr. Glenn)
+Once you have all the systems online, orient the camera above the head, and calibrate accordingly on the control panel.
+
+055. [19b6] The_Patient_V2_Line28 (Dr. Glenn)
+Once you've scanned the head, re-orient the lens to the chest area. Do try to speed up though.
+
+056. [19b8] The_Patient_V2_Line30 (Dr. Glenn)
+Head X-Ray first. What do you see?
+
+057. [19ba] The_Patient_V2_Line32 (Dr. Glenn)
+What else?
+
+058. [19bc] The_Patient_V2_Line34 (Dr. Glenn)
+Ok. That's not great. - (Uh Yes, over there. Orange tarp) - Chest X-Ray - talk to me.#nl#
+
+059. [19be] The_Patient_V2_Line36 (Dr. Glenn)
+Anything on the spine?
+
+060. [19c0] The_Patient_V2_Line38 (Dr. Glenn)
+I think you could probably tell that without an X-ray, nurse. Well, this is all obviously life threatening, and these injuries are going to require chest decompression, and intubation for airflow at the very least to keep him alive.
+
+061. [19c1] The_Patient_V2_Line39 (Dr. Glenn)
+That's not what I asked for Nurse, focus.
+
+062. [19c2] The_Patient_V2_Line40 (Dr. Glenn)
+The Head X-Ray, please.
+
+063. [19c3] The_Patient_V2_Line41 (Dr. Glenn)
+Nurse, pay attention!
+
+064. [19c4] The_Patient_V2_Line42 (Dr. Glenn)
+The Chest X-Ray - describe what you see, if you can do that.
+
+065. [19c6] The_Patient_V2_Line44 (Dr. Glenn)
+If you're scouring the centre for these medications, Nurse, then I recommend you try to hurry things up. Your patient won't wait forever.
+
+066. [19cc] The_Patient_V2_Line50 (Dr. Glenn)
+Is that you back finally Nurse Ellis? Your patient is getting less so.
+
+067. [19cd] The_Patient_V2_Line51 (Dr. Glenn)
+Now use the infusion pumps to administer the treatment. You'll need to load them into the pump and set a delivery rate. Once you are ready, use the central control to begin the treatment.
+
+068. [19cf] The_Patient_V2_Line53 (Dr. Glenn)
+I can't do everything for you Nurse. You have all the information you need. Don't mess up.
+
+069. [19d0] The_Patient_V2_Line54 (Dr. Glenn)
+Come on Nurse... this is the easy part.
+
+070. [19d1] The_Patient_V2_Line55 (Dr. Glenn)
+(Yes, send that one up to the centre. Although god help him the way this is going.)
+
+071. [19d2] The_Patient_V2_Line56 (Dr. Glenn)
+Remember you need to set all 3 infusion rates and ready them before you begin the treatment.
+
+072. [19d3] The_Patient_V2_Line57 (Dr. Glenn)
+What have you done Zoe?? You've messed up the delivery. Switch off the central unit now!
+
+073. [19d4] The_Patient_V2_Line58 (Dr. Glenn)
+ZOE!! DISABLE THE INFUSION CONTROL UNIT NOW!
+
+074. [19d5] The_Patient_V2_Line59 (Dr. Glenn)
+ZOE, YOU'RE GOING TO LOSE HIM!
+
+075. [19d6] The_Patient_V2_Line60 (Dr. Glenn)
+Sounds like it's working, and vital signs are stabilizing. I'd congratulate you but you're not out of the woods yet.
+
+076. [19d8] The_Patient_V2_Line62 (Dr. Glenn)
+Well... longer than you have without further intervention.
+
+077. [19d9] The_Patient_V2_Line63 (Dr. Glenn)
+No matter what we do next, we're going to have to clear the airways and make sure that we can least get oxygen in. If the cavity is filling up, pressure will mount on his lungs and heart. 
+
+078. [19db] The_Patient_V2_Line65 (Dr. Glenn)
+There should be spare kits in the basement. You'll need to call down to them to check what they have. Extension 5353 - call them from reception now please.
+
+079. [19dc] The_Patient_V2_Line66 (Dr. Glenn)
+You're taking too long Nurse. You're going to lose him. You'll lose them all.
+
+080. [19dd] The_Patient_V2_Line67 (Dr. Glenn)
+Come on! Do better than this.
+
+081. [19de] The_Patient_V2_Line68 (Dr. Glenn)
+Ok, I trust you have done this in your training at some point... but just to be sure, I'll walk you through it.
+
+082. [19df] The_Patient_V2_Line69 (Dr. Glenn)
+Open the mouth. You'll need to be firm, but try not to do any more damage.
+
+083. [19e1] The_Patient_V2_Line71 (Dr. Glenn)
+Focus, Nurse.
+
+084. [19e2] The_Patient_V2_Line72 (Dr. Glenn)
+Now visualise the vocal cords. Place the tip of the blade in the vallecula to lift the epiglottis.
+
+085. [19e4] The_Patient_V2_Line74 (Dr. Glenn)
+Come on. Find it. Lift up and expose the cords.
+
+086. [19e5] The_Patient_V2_Line75 (Dr. Glenn)
+If you can feel the cords, advance the ET tube through them.
+
+087. [19e7] The_Patient_V2_Line77 (Dr. Glenn)
+Keep your eyes on the cords and advance the tube until the cord is past them. This is medical student 101 Nurse, come on!
+
+088. [19e9] The_Patient_V2_Line79 (Dr. Glenn)
+Now hold the tube and remove the stylet.
+
+089. [19ef] Being_Zoe_Line2 (Dr. Glenn)
+Yes, well that's exactly the point. While we're not out of the woods yet by any means, things ARE improving, and we're becoming more and more mobile, and more able to help as those supplies arrive. I'm glad it's reassuring, but we're not doing it for optics of course!
+
+090. [19f1] Being_Zoe_Line4 (Dr. Glenn)
+Well, thank you for saying that! But honestly, we appreciate any and all help we get.#nl#We've had some... drama... as you know, in the immediate aftermath, but I just don't want that to deter anyone.#nl#We support all of our staff and volun- [Radio clicks off]
+
+091. [1f91] The_Patient_V2_Line81 (Dr. Glenn)
+Come on Nurse, your patient hasn't got all day.
+
+092. [1f92] The_Patient_V2_Line82 (Dr. Glenn)
+Once you have the films printed, bring them to the light box for assessment. 
+
+093. [ec3] The_Patient_Line19 (Dr. Glenn)
+(Get them on red. Yes, red.)#nl#First off, we need to know what we're working with. Start with the basics. Blood pressure - what are we at?
+
+094. [ec5] Blood_Pressure_Help_4 (Dr. Glenn)
+(sigh) Try again. You aren't reading it correctly - what's the blood pressure?
+
+095. [ec8] The_Patient_Line24 (Dr. Glenn)
+What's the Pulse?
+
+096. [eca] The_Patient_Line26 (Dr. Glenn)
+Ok and Blood Oxygen levels?
+
+097. [ece] Pulse_Help_1 (Dr. Glenn)
+We're running out of time Zoe, and you've already told me the Blood Pressure reading. I need the pulse.
+
+098. [f73] The_Patient_From_Inside_Line0 (Dr. Glenn)
+That wasn't so hard, was it? Even for someone like you.
+
+099. [f75] The_Patient_From_Inside_Line2 (Dr. Glenn)
+Now we make an incision. From the Chest X-Ray I feel there is enough reason to perform a median sternotomy and control the internal bleeding. Are you capable of that?
+
+100. [f77] The_Patient_From_Inside_Line4 (Dr. Glenn)
+Ok take the scalpel, and pull the drape over.
+
+101. [f78] The_Patient_From_Inside_Line5 (Dr. Glenn)
+Come on Nurse.
+
+102. [f79] The_Patient_From_Inside_Line6 (Dr. Glenn)
+Honestly the patient would stand more of a chance if he did it himself at this rate. Why don't you put the scalpel in his hand, hmm?#nl#Or do you want to wait for me to finish up with the rest here and hold your hand?#nl#You are nothing, nurse. You're useless. They're all going to die and there's nothing you can do to stop it.
